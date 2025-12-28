@@ -1,0 +1,8 @@
+# Minimal binding for ADS1220 connected over SPI.
+# This enables Zephyr to generate devicetree macros required by SPI_DT_SPEC_GET().
+
+description: MakeSense ADS1220 24-bit ADC (SPI)
+
+compatible: "makesense,ads1220"
+
+include: [spi-device.yaml]

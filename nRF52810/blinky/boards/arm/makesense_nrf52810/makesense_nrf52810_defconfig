@@ -1,0 +1,13 @@
+# Default configuration for MakeSense nRF52810 custom board
+
+# Use internal RC for LFCLK (no 32.768 kHz crystal required)
+CONFIG_CLOCK_CONTROL_NRF_K32SRC_RC=y
+CONFIG_CLOCK_CONTROL_NRF_K32SRC_500PPM=y
+
+# No default console on this custom board
+CONFIG_CONSOLE=n
+CONFIG_UART_CONSOLE=n
+CONFIG_STDOUT_CONSOLE=n
+
+# Keep footprint minimal
+CONFIG_GPIO=y

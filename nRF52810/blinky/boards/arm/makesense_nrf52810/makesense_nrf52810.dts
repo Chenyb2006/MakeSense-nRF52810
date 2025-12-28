@@ -1,0 +1,156 @@
+/*
+ * MakeSense custom board based on nRF52810 (QFAA).
+ */
+
+/dts-v1/;
+
+#include <nordic/nrf52810_qfaa.dtsi>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/i2c/i2c.h>
+#include <zephyr/dt-bindings/pinctrl/nrf-pinctrl.h>
+
+/ {
+    model = "MakeSense nRF52810 (custom)";
+    compatible = "makesense,makesense-nrf52810";
+
+    chosen {
+        zephyr,flash = &flash0;
+        zephyr,sram = &sram0;
+    };
+
+    aliases {
+        led0 = &led0;
+        led1 = &led1;
+        ads1220 = &ads1220;
+        lmp91000 = &lmp91000;
+    };
+
+    leds {
+        compatible = "gpio-leds";
+
+        /* E6: P0.05, active high */
+        led0: led_0 {
+            gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
+            label = "LED0";
+        };
+
+        /* D6: P0.03, active high */
+        led1: led_1 {
+            gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+            label = "LED1";
+        };
+    };
+
+    zephyr,user {
+        lmp91000-en-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
+        /* ADS1220 has a dedicated DRDY pin on this board */
+        ads1220-drdy-gpios = <&gpio0 20 GPIO_ACTIVE_LOW>;
+    };
+};
+
+&pinctrl {
+    /*
+     * I2C0 (LMP91000):
+     *  - SCL: P0.11 (F5)
+     *  - SDA: P0.08 (F6)
+     */
+    i2c0_default: i2c0_default {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SCL, 0, 11)>,
+                    <NRF_PSEL(TWIM_SDA, 0, 8)>;
+        };
+    };
+
+    i2c0_sleep: i2c0_sleep {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SCL, 0, 11)>,
+                    <NRF_PSEL(TWIM_SDA, 0, 8)>;
+            low-power-enable;
+        };
+    };
+
+    /*
+     * SPI0 (ADS1220):
+     *  - SCLK: P0.12 (G5)
+     *  - MOSI/DIN: P0.15 (G4)
+     *  - MISO/DOUT: P0.16 (G3)
+     * Note: CS is tied to GND on this board (always selected).
+     */
+    spi0_default: spi0_default {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 0, 12)>,
+                    <NRF_PSEL(SPIM_MOSI, 0, 15)>,
+                    <NRF_PSEL(SPIM_MISO, 0, 16)>;
+        };
+    };
+
+    spi0_sleep: spi0_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 0, 12)>,
+                    <NRF_PSEL(SPIM_MOSI, 0, 15)>,
+                    <NRF_PSEL(SPIM_MISO, 0, 16)>;
+            low-power-enable;
+        };
+    };
+};
+
+&i2c0 {
+    status = "okay";
+    compatible = "nordic,nrf-twim";
+    pinctrl-0 = <&i2c0_default>;
+    pinctrl-1 = <&i2c0_sleep>;
+    pinctrl-names = "default", "sleep";
+    clock-frequency = <I2C_BITRATE_STANDARD>;
+
+    lmp91000: lmp91000@48 {
+        compatible = "ti,lmp91000";
+        reg = <0x48>;
+        /* Optional: same net as zephyr,user lmp91000-en-gpios */
+        enable-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
+        /* Default config (safe): keep in deep-sleep until you set these */
+        tiacn = <0x00>;
+        refcn = <0x00>;
+        modecn = <0x00>;
+    };
+};
+
+&spi0 {
+    status = "okay";
+    compatible = "nordic,nrf-spim";
+    pinctrl-0 = <&spi0_default>;
+    pinctrl-1 = <&spi0_sleep>;
+    pinctrl-names = "default", "sleep";
+
+    /*
+     * ADS1220 is connected to SPI0.
+     * Note: CS is tied to GND on this board (always selected), so we don't
+     * model cs-gpios here. The 'reg' value is still required by spi-child
+     * conventions and is set to 0.
+     */
+    ads1220: ads1220@0 {
+        compatible = "makesense,ads1220";
+        reg = <0>;
+        /* ADS1220 supports SPI mode 1: CPOL=0, CPHA=1 */
+        spi-cpha;
+        spi-max-frequency = <5000000>;
+    };
+};
+
+/* Enable GPIO + GPIOTE so Zephyr can build the nRF GPIO driver. */
+&gpiote {
+    status = "okay";
+};
+
+&gpio0 {
+    status = "okay";
+};
+
+/* Custom board power: do not enable DCDC by default. */
+&reg {
+    regulator-initial-mode = <0>;
+};
+
+/* No default UART wiring on this custom board. */
+&uart0 {
+    status = "disabled";
+};

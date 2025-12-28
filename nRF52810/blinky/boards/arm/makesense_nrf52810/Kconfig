@@ -1,0 +1,3 @@
+# MakeSense nRF52810 (custom) board configuration
+
+# Intentionally left minimal. Board selection logic lives in Kconfig.makesense_nrf52810.

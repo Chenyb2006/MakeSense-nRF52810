@@ -1,0 +1,2185 @@
+[2025-Dec-27 00:58:28] [debug] --------------------------------------------------------------------------------
+[2025-Dec-27 00:58:28] [debug] C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.exe --snr 29734569 --recover --log 
+[2025-Dec-27 00:58:28] [debug] nrfjprog version 10.24.2 external
+[2025-Dec-27 00:58:28] [debug] --------------------------------------------------------------------------------
+[2025-Dec-27 00:58:28] [ info] Load library at C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.dll.
+[2025-Dec-27 00:58:28] [ info] Library loaded, loading member functions.
+[2025-Dec-27 00:58:28] [ info] Member functions succesfully loaded.
+[2025-Dec-27 00:58:28] [debug] [ Client] - open
+[2025-Dec-27 00:58:28] [debug] [ Client] - start
+[2025-Dec-27 00:58:28] [ info] [ Client] - stdout: Jlinkarm nRF Worker ready. Handling sequence 36f2c835-7861-4b57-a20c-767a1f99ba50.
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Logger sink registered in Segger backend logger
+[2025-Dec-27 00:58:28] [debug] [  JLink] - Logger sink registered in JLink logger
+[2025-Dec-27 00:58:28] [debug] [  nRFXX] - open
+[2025-Dec-27 00:58:28] [debug] [  nRFXX] - just_check_family
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - open_dll
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - No J-Link DLL path was provided. Attempting to auto detect.
+[2025-Dec-27 00:58:28] [ info] [SeggerBackend] - Load library at C:\Program Files\SEGGER\JLink_V876\JLink_x64.dll.
+[2025-Dec-27 00:58:28] [ info] [SeggerBackend] - Library loaded, loading member functions.
+[2025-Dec-27 00:58:28] [ info] [SeggerBackend] - Member functions succesfully loaded.
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Set batch mode
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - dll_version
+[2025-Dec-27 00:58:28] [ info] [SeggerBackend] - Segger dll version 8.76.  loaded.
+[2025-Dec-27 00:58:28] [trace] [ Worker] - Command open executed for 3 milliseconds with result 0
+[2025-Dec-27 00:58:28] [trace] [ Client] - Command open executed for 33 milliseconds with result 0
+[2025-Dec-27 00:58:28] [debug] [ Client] - config
+[2025-Dec-27 00:58:28] [trace] [ Client] - Command config executed for 15 milliseconds with result 0
+[2025-Dec-27 00:58:28] [debug] [ Client] - enum_emu_snr
+[2025-Dec-27 00:58:28] [debug] [  nRFXX] - config
+[2025-Dec-27 00:58:28] [trace] [ Client] - Command enum_emu_con_info executed for 15 milliseconds with result 0
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - enum_emu_snr
+[2025-Dec-27 00:58:28] [trace] [ Worker] - Command config executed for 2 milliseconds with result 0
+[2025-Dec-27 00:58:28] [debug] [  nRFXX] - enum_emu_con_info
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - enum_emu_con_info
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:28] [trace] [ Worker] - Command enum_emu_con_info executed for 7 milliseconds with result 0
+[2025-Dec-27 00:58:28] [debug] [ Client] - connect_to_emu_with_snr
+[2025-Dec-27 00:58:28] [debug] [  nRFXX] - connect_to_emu_with_snr
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - connect_to_emu_with_snr
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_enum_emu_snr
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_get_num_emus
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_connect_to_emu_with_snr
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_connect_to_emu_without_snr
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Segger logging enabled.
+[2025-Dec-27 00:58:28] [trace] [  JLink] - Firmware: J-Link V9 compiled Jun  1 2099 19:22:41
+[2025-Dec-27 00:58:28] [trace] [  JLink] - Firmware: J-Link V9 compiled Jun  1 2099 19:22:41
+[2025-Dec-27 00:58:28] [trace] [  JLink] - Decompressing FW timestamp took 70 us
+[2025-Dec-27 00:58:28] [trace] [  JLink] - Hardware: V9.70
+[2025-Dec-27 00:58:28] [trace] [  JLink] - S/N: 29734569
+[2025-Dec-27 00:58:28] [trace] [  JLink] - OEM: SEGGER
+[2025-Dec-27 00:58:28] [trace] [  JLink] - Feature(s): GDB, JFlash, FlashBP, FlashDL
+[2025-Dec-27 00:58:28] [trace] [  JLink] - Bootloader: (FW returned invalid version)
+[2025-Dec-27 00:58:28] [trace] [  JLink] - TELNET listener socket opened on port 19021
+[2025-Dec-27 00:58:28] [trace] [  JLink] - WEBSRV WEBSRV_Init(): Starting webserver thread(s)
+[2025-Dec-27 00:58:28] [trace] [  JLink] - WEBSRV Webserver running on local port 19080
+[2025-Dec-27 00:58:28] [trace] [  JLink] - Looking for J-Link GUI Server exe at: C:\Program Files\SEGGER\JLink_V876\JLinkGUIServer.exe 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - Forking J-Link GUI Server: C:\Program Files\SEGGER\JLink_V876\JLinkGUIServer.exe 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - J-Link GUI Server info: "J-Link GUI server V8.76 " 
+[2025-Dec-27 00:58:28] [error] [ Client] - Encountered error -102: Command connect_to_emu_with_snr executed for 109 milliseconds with result -102
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 46.414ms returns "O.K."  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_ExecCommand("SetRestartOnClose = 0", ...).   
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.001ms returns 0x01  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_ExecCommand("DisableFlashDL", ...).   
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.001ms returns 0x00  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_ExecCommand("ExcludeFlashCacheRange 0x0-0xFFFFFFFF", ...).   
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.001ms returns 0x00  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_SetHookUnsecureDialog  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_SetHookUnsecureDialog(...)
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.004ms returns 0  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_TIF_Select(JLINKARM_TIF_SWD)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 1.585ms returns 0x00  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_GetSpeedInfo()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - 12000000 Hz / n, n >= 1
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.003ms   
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Connected emulator supports SWD speeds up to 12000kHz
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_SetSpeed(2000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.343ms   
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_GetSpeed()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.003ms returns 2000  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - SWD clock set to 2000kHz
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_GetSN()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.001ms returns 29734569  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.002ms   
+[2025-Dec-27 00:58:28] [debug] [  nRFXX] - read_device_family
+[2025-Dec-27 00:58:28] [debug] [  nRFXX] - read_device_family
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.001ms returns 0x01  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - read_debug_port_idr
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - read_debug_port_register
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - coresight_configure
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_GetHWStatus(...)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.469ms returns 0  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_Configure()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 2.408ms returns 0  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - read_debug_port_idr
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - read_debug_port_register
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_select_debug_port_register
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Select AP 255, DP Bank 0, AP Bank 255
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.355ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.373ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.432ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.378ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.453ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.410ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.414ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.475ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.346ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.371ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.345ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.441ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.478ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.367ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.516ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.421ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.370ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.469ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.339ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.367ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.344ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.384ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.330ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.371ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.429ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.414ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.464ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.347ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.340ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.374ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.405ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.498ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.420ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.468ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.348ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.338ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.368ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.341ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.365ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.353ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.463ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.335ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.043ms   
+[2025-Dec-27 00:58:28] [error] [ Worker] - An unknown error.
+[2025-Dec-27 00:58:28] [trace] [ Worker] - Command connect_to_emu_with_snr executed for 96 milliseconds with result -102
+[2025-Dec-27 00:58:28] [debug] [  nRFXX] - close
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.007ms returns 0x01  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - close
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - disconnect_from_emu
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_disconnect_from_emu
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - is_connected_to_device
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_IsConnected()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.001ms returns FALSE  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_is_debug_region_powered
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_select_debug_port_register
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Select AP 255, DP Bank 0, AP Bank 255
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.375ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.377ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.338ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.375ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.332ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.380ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.339ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.352ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.357ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.363ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.349ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.354ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.375ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.340ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.356ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.442ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.428ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.476ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.346ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.362ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.363ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.337ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.357ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.371ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.350ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.376ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.368ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.471ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.473ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.358ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.376ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.454ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.352ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.347ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.432ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.394ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.399ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.476ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.548ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.396ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.359ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.345ms returns -1  
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Ignore exception An unknown error.
+[2025-Dec-27 00:58:28] [trace] [  JLink] - - 0.039ms   
+[2025-Dec-27 00:58:28] [trace] [  JLink] - JLINK_Close()  
+[2025-Dec-27 00:58:28] [debug] [SeggerBackend] - Segger Backend closed.
+[2025-Dec-27 00:58:28] [debug] [  nRFXX] - nRF family DLL closed
+[2025-Dec-27 00:58:28] [trace] [ Worker] - Command close executed for 46 milliseconds with result 0
+[2025-Dec-27 00:58:28] [trace] [ Client] - Command close executed for 61 milliseconds with result 0
+[2025-Dec-27 00:58:28] [debug] [ Client] - terminate
+[2025-Dec-27 00:58:28] [trace] [ Client] - Command terminate executed for 0 milliseconds with result 0
+[2025-Dec-27 00:58:28] [trace] [ Worker] - Command terminate executed for 0 milliseconds with result 0
+[2025-Dec-27 00:58:28] [trace] [ Worker] - Executed 6 commands for 154 milliseconds
+[2025-Dec-27 00:58:28] [debug] [ Client] - Worker process exited with code: 0
+[2025-Dec-27 00:58:28] [debug] [ Client] - Worker process exited with code: 0
+[2025-Dec-27 00:58:28] [debug] [ Client] - Child process terminated with result 0
+[2025-Dec-27 00:58:28] [trace] [ Client] - Executed 6 commands for 233 milliseconds
+[2025-Dec-27 00:58:28] [debug] [ Client] - terminate
+[2025-Dec-27 00:58:42] [debug] --------------------------------------------------------------------------------
+[2025-Dec-27 00:58:42] [debug] C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.exe --snr 29734569 --recover --family NRF52 --log 
+[2025-Dec-27 00:58:42] [debug] nrfjprog version 10.24.2 external
+[2025-Dec-27 00:58:42] [debug] --------------------------------------------------------------------------------
+[2025-Dec-27 00:58:42] [ info] Load library at C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.dll.
+[2025-Dec-27 00:58:42] [ info] Library loaded, loading member functions.
+[2025-Dec-27 00:58:42] [ info] Member functions succesfully loaded.
+[2025-Dec-27 00:58:42] [debug] [ Client] - open
+[2025-Dec-27 00:58:42] [debug] [ Client] - start
+[2025-Dec-27 00:58:42] [ info] [ Client] - stdout: Jlinkarm nRF Worker ready. Handling sequence db217558-4f21-48be-93b1-c0d752706de6.
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Logger sink registered in Segger backend logger
+[2025-Dec-27 00:58:42] [debug] [  JLink] - Logger sink registered in JLink logger
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - open
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - just_check_family
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - open_dll
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - No J-Link DLL path was provided. Attempting to auto detect.
+[2025-Dec-27 00:58:42] [ info] [SeggerBackend] - Load library at C:\Program Files\SEGGER\JLink_V876\JLink_x64.dll.
+[2025-Dec-27 00:58:42] [ info] [SeggerBackend] - Library loaded, loading member functions.
+[2025-Dec-27 00:58:42] [ info] [SeggerBackend] - Member functions succesfully loaded.
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Set batch mode
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - dll_version
+[2025-Dec-27 00:58:42] [ info] [SeggerBackend] - Segger dll version 8.76.  loaded.
+[2025-Dec-27 00:58:42] [trace] [ Worker] - Command open executed for 3 milliseconds with result 0
+[2025-Dec-27 00:58:42] [trace] [ Client] - Command open executed for 38 milliseconds with result 0
+[2025-Dec-27 00:58:42] [debug] [ Client] - config
+[2025-Dec-27 00:58:42] [trace] [ Client] - Command config executed for 15 milliseconds with result 0
+[2025-Dec-27 00:58:42] [debug] [ Client] - enum_emu_snr
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - config
+[2025-Dec-27 00:58:42] [trace] [ Client] - Command enum_emu_con_info executed for 15 milliseconds with result 0
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - enum_emu_snr
+[2025-Dec-27 00:58:42] [trace] [ Worker] - Command config executed for 1 milliseconds with result 0
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - enum_emu_con_info
+[2025-Dec-27 00:58:42] [debug] [ Client] - connect_to_emu_with_snr
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - enum_emu_con_info
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:42] [trace] [ Worker] - Command enum_emu_con_info executed for 7 milliseconds with result 0
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - connect_to_emu_with_snr
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - connect_to_emu_with_snr
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_enum_emu_snr
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_get_num_emus
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_connect_to_emu_with_snr
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_connect_to_emu_without_snr
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Segger logging enabled.
+[2025-Dec-27 00:58:42] [trace] [  JLink] - Firmware: J-Link V9 compiled Jun  1 2099 19:22:41
+[2025-Dec-27 00:58:42] [trace] [  JLink] - Firmware: J-Link V9 compiled Jun  1 2099 19:22:41
+[2025-Dec-27 00:58:42] [trace] [  JLink] - Decompressing FW timestamp took 72 us
+[2025-Dec-27 00:58:42] [trace] [  JLink] - Hardware: V9.70
+[2025-Dec-27 00:58:42] [trace] [  JLink] - S/N: 29734569
+[2025-Dec-27 00:58:42] [trace] [  JLink] - OEM: SEGGER
+[2025-Dec-27 00:58:42] [trace] [  JLink] - Feature(s): GDB, JFlash, FlashBP, FlashDL
+[2025-Dec-27 00:58:42] [trace] [  JLink] - Bootloader: (FW returned invalid version)
+[2025-Dec-27 00:58:42] [trace] [  JLink] - TELNET listener socket opened on port 19021
+[2025-Dec-27 00:58:42] [trace] [  JLink] - WEBSRV WEBSRV_Init(): Starting webserver thread(s)
+[2025-Dec-27 00:58:42] [trace] [  JLink] - WEBSRV Webserver running on local port 19080
+[2025-Dec-27 00:58:42] [trace] [  JLink] - Looking for J-Link GUI Server exe at: C:\Program Files\SEGGER\JLink_V876\JLinkGUIServer.exe 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - Forking J-Link GUI Server: C:\Program Files\SEGGER\JLink_V876\JLinkGUIServer.exe 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - J-Link GUI Server info: "J-Link GUI server V8.76 " 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 44.039ms returns "O.K."  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [ Client] - Command connect_to_emu_with_snr executed for 78 milliseconds with result 0
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_ExecCommand("SetRestartOnClose = 0", ...).   
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.001ms returns 0x01  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_ExecCommand("DisableFlashDL", ...).   
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.002ms returns 0x00  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [ Client] - read_connected_emu_snr
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_ExecCommand("ExcludeFlashCacheRange 0x0-0xFFFFFFFF", ...).   
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.002ms returns 0x00  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_SetHookUnsecureDialog  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_SetHookUnsecureDialog(...)
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.004ms returns 0  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_TIF_Select(JLINKARM_TIF_SWD)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 1.423ms returns 0x00  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_GetSpeedInfo()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - 12000000 Hz / n, n >= 1
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.003ms   
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Connected emulator supports SWD speeds up to 12000kHz
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_SetSpeed(2000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.355ms   
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_GetSpeed()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.001ms returns 2000  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - SWD clock set to 2000kHz
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_GetSN()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.001ms returns 29734569  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.002ms   
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - read_device_family
+[2025-Dec-27 00:58:42] [trace] [ Worker] - Command connect_to_emu_with_snr executed for 72 milliseconds with result 0
+[2025-Dec-27 00:58:42] [trace] [ Client] - Command read_connected_emu_snr executed for 15 milliseconds with result 0
+[2025-Dec-27 00:58:42] [debug] [ Client] - recover
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - read_connected_emu_snr
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.006ms returns 0x01  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - read_connected_emu_snr
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.002ms   
+[2025-Dec-27 00:58:42] [trace] [ Worker] - Command read_connected_emu_snr executed for 0 milliseconds with result 0
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - recover
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.006ms returns 0x01  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - Just_recover
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - Just_is_ctrl_ap_available
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - read_access_port_register
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_read_access_port_register
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - coresight_configure
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_GetHWStatus(...)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.453ms returns 0  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_Configure()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 2.172ms returns 0  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - read_debug_port_idr
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - read_debug_port_register
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_select_debug_port_register
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Select AP 255, DP Bank 0, AP Bank 255
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.349ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.381ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.442ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.345ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.480ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.465ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.375ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.450ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.355ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.348ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.364ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.362ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.347ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.377ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.320ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.389ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.468ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.342ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.430ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.407ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.342ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.377ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.365ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.371ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.350ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.379ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.337ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.383ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.529ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.422ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.345ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [error] [ Client] - Encountered error -21: Command recover executed for 31 milliseconds with result -21
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.354ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.364ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.353ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.338ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.357ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.378ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.343ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.363ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.364ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.336ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.360ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.063ms   
+[2025-Dec-27 00:58:42] [error] [ Worker] - An unknown error.
+[2025-Dec-27 00:58:42] [trace] [ Worker] - Command recover executed for 19 milliseconds with result -21
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - close
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.007ms returns 0x01  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - close
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - disconnect_from_emu
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_disconnect_from_emu
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - is_connected_to_device
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_IsConnected()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.001ms returns FALSE  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_is_debug_region_powered
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_select_debug_port_register
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Select AP 255, DP Bank 0, AP Bank 255
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.487ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.357ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.485ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.481ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.442ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.353ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.368ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.354ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.370ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.480ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.469ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.464ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.360ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.365ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.459ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.355ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.362ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.361ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.341ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.358ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.368ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.367ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.359ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.382ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.475ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.462ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.369ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.350ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.352ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.367ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.340ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.388ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.349ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.499ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.355ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.468ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.374ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.345ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.355ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.374ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.345ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.365ms returns -1  
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Ignore exception An unknown error.
+[2025-Dec-27 00:58:42] [trace] [  JLink] - - 0.027ms   
+[2025-Dec-27 00:58:42] [trace] [  JLink] - JLINK_Close()  
+[2025-Dec-27 00:58:42] [debug] [SeggerBackend] - Segger Backend closed.
+[2025-Dec-27 00:58:42] [debug] [  nRF52] - nRF family DLL closed
+[2025-Dec-27 00:58:42] [trace] [ Worker] - Command close executed for 60 milliseconds with result 0
+[2025-Dec-27 00:58:42] [trace] [ Client] - Command close executed for 78 milliseconds with result 0
+[2025-Dec-27 00:58:42] [debug] [ Client] - terminate
+[2025-Dec-27 00:58:42] [trace] [ Client] - Command terminate executed for 0 milliseconds with result 0
+[2025-Dec-27 00:58:42] [trace] [ Worker] - Command terminate executed for 0 milliseconds with result 0
+[2025-Dec-27 00:58:42] [trace] [ Worker] - Executed 8 commands for 162 milliseconds
+[2025-Dec-27 00:58:42] [debug] [ Client] - Worker process exited with code: 0
+[2025-Dec-27 00:58:42] [debug] [ Client] - Worker process exited with code: 0
+[2025-Dec-27 00:58:42] [debug] [ Client] - Child process terminated with result 0
+[2025-Dec-27 00:58:42] [trace] [ Client] - Executed 8 commands for 270 milliseconds
+[2025-Dec-27 00:58:42] [debug] [ Client] - terminate
+[2025-Dec-27 00:59:37] [debug] --------------------------------------------------------------------------------
+[2025-Dec-27 00:59:37] [debug] C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.exe --snr 29734569 --clockspeed 50 --family NRF52 --recover --log 
+[2025-Dec-27 00:59:37] [debug] nrfjprog version 10.24.2 external
+[2025-Dec-27 00:59:37] [debug] --------------------------------------------------------------------------------
+[2025-Dec-27 00:59:37] [ info] Load library at C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.dll.
+[2025-Dec-27 00:59:37] [ info] Library loaded, loading member functions.
+[2025-Dec-27 00:59:37] [ info] Member functions succesfully loaded.
+[2025-Dec-27 00:59:37] [debug] [ Client] - open
+[2025-Dec-27 00:59:37] [debug] [ Client] - start
+[2025-Dec-27 00:59:37] [ info] [ Client] - stdout: Jlinkarm nRF Worker ready. Handling sequence de541331-6324-41e2-9145-077025ae43dc.
+[2025-Dec-27 00:59:37] [trace] [ Client] - Command open executed for 29 milliseconds with result 0
+[2025-Dec-27 00:59:37] [debug] [ Client] - config
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Logger sink registered in Segger backend logger
+[2025-Dec-27 00:59:37] [debug] [  JLink] - Logger sink registered in JLink logger
+[2025-Dec-27 00:59:37] [debug] [  nRF52] - open
+[2025-Dec-27 00:59:37] [debug] [  nRF52] - just_check_family
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - open_dll
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - No J-Link DLL path was provided. Attempting to auto detect.
+[2025-Dec-27 00:59:37] [ info] [SeggerBackend] - Load library at C:\Program Files\SEGGER\JLink_V876\JLink_x64.dll.
+[2025-Dec-27 00:59:37] [ info] [SeggerBackend] - Library loaded, loading member functions.
+[2025-Dec-27 00:59:37] [ info] [SeggerBackend] - Member functions succesfully loaded.
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Set batch mode
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - dll_version
+[2025-Dec-27 00:59:37] [ info] [SeggerBackend] - Segger dll version 8.76.  loaded.
+[2025-Dec-27 00:59:37] [trace] [ Worker] - Command open executed for 3 milliseconds with result 0
+[2025-Dec-27 00:59:37] [trace] [ Client] - Command config executed for 15 milliseconds with result 0
+[2025-Dec-27 00:59:37] [debug] [ Client] - enum_emu_snr
+[2025-Dec-27 00:59:37] [debug] [  nRF52] - config
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - enum_emu_snr
+[2025-Dec-27 00:59:37] [trace] [ Worker] - Command config executed for 2 milliseconds with result 0
+[2025-Dec-27 00:59:37] [trace] [ Client] - Command enum_emu_con_info executed for 15 milliseconds with result 0
+[2025-Dec-27 00:59:37] [debug] [ Client] - connect_to_emu_with_snr
+[2025-Dec-27 00:59:37] [debug] [  nRF52] - enum_emu_con_info
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - enum_emu_con_info
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:37] [trace] [ Worker] - Command enum_emu_con_info executed for 7 milliseconds with result 0
+[2025-Dec-27 00:59:37] [debug] [  nRF52] - connect_to_emu_with_snr
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - connect_to_emu_with_snr
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_enum_emu_snr
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_get_num_emus
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_connect_to_emu_with_snr
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_connect_to_emu_without_snr
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Segger logging enabled.
+[2025-Dec-27 00:59:37] [trace] [  JLink] - Firmware: J-Link V9 compiled Jun  1 2099 19:22:41
+[2025-Dec-27 00:59:37] [trace] [  JLink] - Firmware: J-Link V9 compiled Jun  1 2099 19:22:41
+[2025-Dec-27 00:59:37] [trace] [  JLink] - Decompressing FW timestamp took 71 us
+[2025-Dec-27 00:59:37] [trace] [  JLink] - Hardware: V9.70
+[2025-Dec-27 00:59:37] [trace] [  JLink] - S/N: 29734569
+[2025-Dec-27 00:59:37] [trace] [  JLink] - OEM: SEGGER
+[2025-Dec-27 00:59:37] [trace] [  JLink] - Feature(s): GDB, JFlash, FlashBP, FlashDL
+[2025-Dec-27 00:59:37] [trace] [  JLink] - Bootloader: (FW returned invalid version)
+[2025-Dec-27 00:59:37] [trace] [  JLink] - TELNET listener socket opened on port 19021
+[2025-Dec-27 00:59:37] [trace] [  JLink] - WEBSRV WEBSRV_Init(): Starting webserver thread(s)
+[2025-Dec-27 00:59:37] [trace] [  JLink] - WEBSRV Webserver running on local port 19080
+[2025-Dec-27 00:59:37] [trace] [  JLink] - Looking for J-Link GUI Server exe at: C:\Program Files\SEGGER\JLink_V876\JLinkGUIServer.exe 
+[2025-Dec-27 00:59:37] [trace] [  JLink] - Forking J-Link GUI Server: C:\Program Files\SEGGER\JLink_V876\JLinkGUIServer.exe 
+[2025-Dec-27 00:59:37] [trace] [  JLink] - J-Link GUI Server info: "J-Link GUI server V8.76 " 
+[2025-Dec-27 00:59:37] [trace] [ Client] - Command connect_to_emu_with_snr executed for 92 milliseconds with result 0
+[2025-Dec-27 00:59:37] [debug] [ Client] - read_connected_emu_snr
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 46.743ms returns "O.K."  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [ Client] - Command read_connected_emu_snr executed for 14 milliseconds with result 0
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_ExecCommand("SetRestartOnClose = 0", ...).   
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.001ms returns 0x01  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_ExecCommand("DisableFlashDL", ...).   
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.002ms returns 0x00  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_ExecCommand("ExcludeFlashCacheRange 0x0-0xFFFFFFFF", ...).   
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.002ms returns 0x00  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_SetHookUnsecureDialog  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_SetHookUnsecureDialog(...)
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.005ms returns 0  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_TIF_Select(JLINKARM_TIF_SWD)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 1.494ms returns 0x00  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_GetSpeedInfo()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - 12000000 Hz / n, n >= 1
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.003ms   
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Connected emulator supports SWD speeds up to 12000kHz
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_SetSpeed(50)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.328ms   
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_GetSpeed()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.001ms returns 50  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - SWD clock set to 50kHz
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_GetSN()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.002ms returns 29734569  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.002ms   
+[2025-Dec-27 00:59:37] [debug] [  nRF52] - read_device_family
+[2025-Dec-27 00:59:37] [trace] [ Worker] - Command connect_to_emu_with_snr executed for 78 milliseconds with result 0
+[2025-Dec-27 00:59:37] [debug] [  nRF52] - read_connected_emu_snr
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.006ms returns 0x01  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - read_connected_emu_snr
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.002ms   
+[2025-Dec-27 00:59:37] [trace] [ Worker] - Command read_connected_emu_snr executed for 0 milliseconds with result 0
+[2025-Dec-27 00:59:37] [debug] [ Client] - recover
+[2025-Dec-27 00:59:37] [debug] [  nRF52] - recover
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.006ms returns 0x01  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:37] [debug] [  nRF52] - Just_recover
+[2025-Dec-27 00:59:37] [debug] [  nRF52] - Just_is_ctrl_ap_available
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - read_access_port_register
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_read_access_port_register
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - coresight_configure
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_GetHWStatus(...)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.402ms returns 0  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_Configure()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 14.736ms returns 0  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - read_debug_port_idr
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - read_debug_port_register
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_select_debug_port_register
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Select AP 255, DP Bank 0, AP Bank 255
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.608ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.605ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.759ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.678ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.722ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.685ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.656ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.725ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.613ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.729ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.720ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.610ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.738ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.720ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.707ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [error] [ Client] - Encountered error -21: Command recover executed for 46 milliseconds with result -21
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.616ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.621ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.599ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.598ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.633ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.721ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.715ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.612ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.603ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.663ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.683ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.713ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.748ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.716ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.729ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.600ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.687ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.684ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.688ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.735ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.731ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.580ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.630ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.616ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.720ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.714ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.603ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.062ms   
+[2025-Dec-27 00:59:37] [error] [ Worker] - An unknown error.
+[2025-Dec-27 00:59:37] [trace] [ Worker] - Command recover executed for 44 milliseconds with result -21
+[2025-Dec-27 00:59:37] [debug] [  nRF52] - close
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.006ms returns 0x01  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - close
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - disconnect_from_emu
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_disconnect_from_emu
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - is_connected_to_device
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_IsConnected()  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.001ms returns FALSE  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_is_debug_region_powered
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_select_debug_port_register
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Select AP 255, DP Bank 0, AP Bank 255
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - - 0.676ms returns -1  
+[2025-Dec-27 00:59:37] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:37] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.609ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.609ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.606ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.605ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.596ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.633ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.728ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.731ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.706ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.625ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.722ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.629ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.723ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.699ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.692ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.676ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.713ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.644ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.723ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.717ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.606ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.803ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.664ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.722ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.728ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.718ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.591ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.595ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.624ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.636ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.728ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.763ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.676ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.588ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.595ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.644ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.772ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.675ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.786ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.657ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.617ms returns -1  
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - Ignore exception An unknown error.
+[2025-Dec-27 00:59:38] [trace] [  JLink] - - 0.038ms   
+[2025-Dec-27 00:59:38] [trace] [  JLink] - JLINK_Close()  
+[2025-Dec-27 00:59:38] [debug] [SeggerBackend] - Segger Backend closed.
+[2025-Dec-27 00:59:38] [debug] [  nRF52] - nRF family DLL closed
+[2025-Dec-27 00:59:38] [trace] [ Client] - Command close executed for 77 milliseconds with result 0
+[2025-Dec-27 00:59:38] [debug] [ Client] - terminate
+[2025-Dec-27 00:59:38] [trace] [ Worker] - Command close executed for 62 milliseconds with result 0
+[2025-Dec-27 00:59:38] [trace] [ Client] - Command terminate executed for 0 milliseconds with result 0
+[2025-Dec-27 00:59:38] [trace] [ Worker] - Command terminate executed for 0 milliseconds with result 0
+[2025-Dec-27 00:59:38] [trace] [ Worker] - Executed 8 commands for 196 milliseconds
+[2025-Dec-27 00:59:38] [debug] [ Client] - Worker process exited with code: 0
+[2025-Dec-27 00:59:38] [debug] [ Client] - Worker process exited with code: 0
+[2025-Dec-27 00:59:38] [debug] [ Client] - Child process terminated with result 0
+[2025-Dec-27 00:59:38] [trace] [ Client] - Executed 8 commands for 288 milliseconds
+[2025-Dec-27 00:59:38] [debug] [ Client] - terminate
+[2025-Dec-27 00:59:46] [debug] --------------------------------------------------------------------------------
+[2025-Dec-27 00:59:46] [debug] C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.exe --snr 29734569 --clockspeed 4 --recover --log 
+[2025-Dec-27 00:59:46] [debug] nrfjprog version 10.24.2 external
+[2025-Dec-27 00:59:46] [debug] --------------------------------------------------------------------------------
+[2025-Dec-27 00:59:46] [ info] Load library at C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.dll.
+[2025-Dec-27 00:59:46] [ info] Library loaded, loading member functions.
+[2025-Dec-27 00:59:46] [ info] Member functions succesfully loaded.
+[2025-Dec-27 00:59:46] [debug] [ Client] - open
+[2025-Dec-27 00:59:46] [debug] [ Client] - start
+[2025-Dec-27 00:59:46] [ info] [ Client] - stdout: Jlinkarm nRF Worker ready. Handling sequence 1ad751cb-4305-4fc1-ab72-23049785a1df.
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - Logger sink registered in Segger backend logger
+[2025-Dec-27 00:59:46] [trace] [ Client] - Command open executed for 39 milliseconds with result 0
+[2025-Dec-27 00:59:46] [debug] [  JLink] - Logger sink registered in JLink logger
+[2025-Dec-27 00:59:46] [debug] [ Client] - config
+[2025-Dec-27 00:59:46] [debug] [  nRFXX] - open
+[2025-Dec-27 00:59:46] [debug] [  nRFXX] - just_check_family
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - open_dll
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - No J-Link DLL path was provided. Attempting to auto detect.
+[2025-Dec-27 00:59:46] [ info] [SeggerBackend] - Load library at C:\Program Files\SEGGER\JLink_V876\JLink_x64.dll.
+[2025-Dec-27 00:59:46] [ info] [SeggerBackend] - Library loaded, loading member functions.
+[2025-Dec-27 00:59:46] [ info] [SeggerBackend] - Member functions succesfully loaded.
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - Set batch mode
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - dll_version
+[2025-Dec-27 00:59:46] [ info] [SeggerBackend] - Segger dll version 8.76.  loaded.
+[2025-Dec-27 00:59:46] [trace] [ Worker] - Command open executed for 3 milliseconds with result 0
+[2025-Dec-27 00:59:46] [trace] [ Client] - Command config executed for 14 milliseconds with result 0
+[2025-Dec-27 00:59:46] [debug] [ Client] - enum_emu_snr
+[2025-Dec-27 00:59:46] [debug] [  nRFXX] - config
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - enum_emu_snr
+[2025-Dec-27 00:59:46] [trace] [ Worker] - Command config executed for 1 milliseconds with result 0
+[2025-Dec-27 00:59:46] [trace] [ Client] - Command enum_emu_con_info executed for 14 milliseconds with result 0
+[2025-Dec-27 00:59:46] [debug] [ Client] - connect_to_emu_with_snr
+[2025-Dec-27 00:59:46] [debug] [  nRFXX] - enum_emu_con_info
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - enum_emu_con_info
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:46] [trace] [ Worker] - Command enum_emu_con_info executed for 7 milliseconds with result 0
+[2025-Dec-27 00:59:46] [debug] [  nRFXX] - connect_to_emu_with_snr
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - connect_to_emu_with_snr
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - ---just_enum_emu_snr
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - ---just_get_num_emus
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - ---just_connect_to_emu_with_snr
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - ---just_connect_to_emu_without_snr
+[2025-Dec-27 00:59:46] [debug] [SeggerBackend] - Segger logging enabled.
+[2025-Dec-27 00:59:46] [trace] [  JLink] - Firmware: J-Link V9 compiled Jun  1 2099 19:22:41
+[2025-Dec-27 00:59:46] [trace] [  JLink] - Firmware: J-Link V9 compiled Jun  1 2099 19:22:41
+[2025-Dec-27 00:59:46] [trace] [  JLink] - Decompressing FW timestamp took 70 us
+[2025-Dec-27 00:59:46] [trace] [  JLink] - Hardware: V9.70
+[2025-Dec-27 00:59:46] [trace] [  JLink] - S/N: 29734569
+[2025-Dec-27 00:59:46] [trace] [  JLink] - OEM: SEGGER
+[2025-Dec-27 00:59:46] [trace] [  JLink] - Feature(s): GDB, JFlash, FlashBP, FlashDL
+[2025-Dec-27 00:59:46] [trace] [  JLink] - Bootloader: (FW returned invalid version)
+[2025-Dec-27 00:59:46] [trace] [  JLink] - TELNET listener socket opened on port 19021
+[2025-Dec-27 00:59:46] [trace] [  JLink] - WEBSRV WEBSRV_Init(): Starting webserver thread(s)
+[2025-Dec-27 00:59:46] [trace] [  JLink] - WEBSRV Webserver running on local port 19080
+[2025-Dec-27 00:59:46] [trace] [  JLink] - Looking for J-Link GUI Server exe at: C:\Program Files\SEGGER\JLink_V876\JLinkGUIServer.exe 
+[2025-Dec-27 00:59:46] [trace] [  JLink] - Forking J-Link GUI Server: C:\Program Files\SEGGER\JLink_V876\JLinkGUIServer.exe 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - J-Link GUI Server info: "J-Link GUI server V8.76 " 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 45.504ms returns "O.K."  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_ExecCommand("SetRestartOnClose = 0", ...).   
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.001ms returns 0x01  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_ExecCommand("DisableFlashDL", ...).   
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.001ms returns 0x00  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_ExecCommand("ExcludeFlashCacheRange 0x0-0xFFFFFFFF", ...).   
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.001ms returns 0x00  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_SetHookUnsecureDialog  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_SetHookUnsecureDialog(...)
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.004ms returns 0  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_TIF_Select(JLINKARM_TIF_SWD)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 1.484ms returns 0x00  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_GetSpeedInfo()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - 12000000 Hz / n, n >= 1
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.004ms   
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Connected emulator supports SWD speeds up to 12000kHz
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_SetSpeed(4)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.335ms   
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_GetSpeed()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.001ms returns 4  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - SWD clock set to 4kHz
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_GetSN()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.001ms returns 29734569  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.002ms   
+[2025-Dec-27 00:59:47] [debug] [  nRFXX] - read_device_family
+[2025-Dec-27 00:59:47] [debug] [  nRFXX] - read_device_family
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.001ms returns 0x01  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - read_debug_port_idr
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - read_debug_port_register
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - coresight_configure
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_GetHWStatus(...)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.406ms returns 0  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_Configure()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 163.916ms returns 0  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - read_debug_port_idr
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - read_debug_port_register
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_select_debug_port_register
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Select AP 255, DP Bank 0, AP Bank 255
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.718ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.730ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.695ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.734ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.694ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.773ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.677ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.690ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.729ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.806ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.649ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.721ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.728ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.773ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.682ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.699ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.726ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.779ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.666ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.724ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.737ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.771ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.682ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.722ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.706ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.801ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.658ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.722ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.730ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.781ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.660ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.721ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.735ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.783ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.645ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.716ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.732ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.727ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.718ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [error] [ Client] - Encountered error -102: Command connect_to_emu_with_snr executed for 406 milliseconds with result -102
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.732ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.731ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.794ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.053ms   
+[2025-Dec-27 00:59:47] [error] [ Worker] - An unknown error.
+[2025-Dec-27 00:59:47] [trace] [ Worker] - Command connect_to_emu_with_snr executed for 398 milliseconds with result -102
+[2025-Dec-27 00:59:47] [debug] [  nRFXX] - close
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.005ms returns 0x01  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - close
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - disconnect_from_emu
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_disconnect_from_emu
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - is_connected_to_device
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_IsConnected()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.003ms returns FALSE  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_is_debug_region_powered
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_select_debug_port_register
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Select AP 255, DP Bank 0, AP Bank 255
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.750ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.806ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.654ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.733ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.676ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.780ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.653ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.717ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.729ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.792ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.649ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.730ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.719ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.786ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.660ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.736ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.738ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.698ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.729ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.719ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.725ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.776ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.672ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.728ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.719ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.791ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.661ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.721ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.714ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.721ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.728ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.747ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.715ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.778ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.658ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.733ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.732ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.781ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.666ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.724ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.719ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 3.781ms returns -1  
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Ignore exception An unknown error.
+[2025-Dec-27 00:59:47] [trace] [  JLink] - - 0.035ms   
+[2025-Dec-27 00:59:47] [trace] [  JLink] - JLINK_Close()  
+[2025-Dec-27 00:59:47] [debug] [SeggerBackend] - Segger Backend closed.
+[2025-Dec-27 00:59:47] [debug] [  nRFXX] - nRF family DLL closed
+[2025-Dec-27 00:59:47] [trace] [ Client] - Command close executed for 204 milliseconds with result 0
+[2025-Dec-27 00:59:47] [debug] [ Client] - terminate
+[2025-Dec-27 00:59:47] [trace] [ Worker] - Command close executed for 188 milliseconds with result 0
+[2025-Dec-27 00:59:47] [trace] [ Client] - Command terminate executed for 0 milliseconds with result 0
+[2025-Dec-27 00:59:47] [trace] [ Worker] - Command terminate executed for 0 milliseconds with result 0
+[2025-Dec-27 00:59:47] [trace] [ Worker] - Executed 6 commands for 597 milliseconds
+[2025-Dec-27 00:59:47] [debug] [ Client] - Worker process exited with code: 0
+[2025-Dec-27 00:59:47] [debug] [ Client] - Worker process exited with code: 0
+[2025-Dec-27 00:59:47] [debug] [ Client] - Child process terminated with result 0
+[2025-Dec-27 00:59:47] [trace] [ Client] - Executed 6 commands for 677 milliseconds
+[2025-Dec-27 00:59:47] [debug] [ Client] - terminate
+[2025-Dec-27 13:17:33] [debug] --------------------------------------------------------------------------------
+[2025-Dec-27 13:17:33] [debug] C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.exe --snr 29734569 --recover --log 
+[2025-Dec-27 13:17:33] [debug] nrfjprog version 10.24.2 external
+[2025-Dec-27 13:17:33] [debug] --------------------------------------------------------------------------------
+[2025-Dec-27 13:17:33] [ info] Load library at C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.dll.
+[2025-Dec-27 13:17:33] [ info] Library loaded, loading member functions.
+[2025-Dec-27 13:17:33] [ info] Member functions succesfully loaded.
+[2025-Dec-27 13:17:33] [debug] [ Client] - open
+[2025-Dec-27 13:17:33] [debug] [ Client] - start
+[2025-Dec-27 13:17:33] [ info] [ Client] - stdout: Jlinkarm nRF Worker ready. Handling sequence c9c69090-560d-4ff6-b51d-ac53f2fcd4df.
+[2025-Dec-27 13:17:33] [trace] [ Client] - Command open executed for 32 milliseconds with result 0
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Logger sink registered in Segger backend logger
+[2025-Dec-27 13:17:33] [debug] [  JLink] - Logger sink registered in JLink logger
+[2025-Dec-27 13:17:33] [debug] [  nRFXX] - open
+[2025-Dec-27 13:17:33] [debug] [  nRFXX] - just_check_family
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - open_dll
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - No J-Link DLL path was provided. Attempting to auto detect.
+[2025-Dec-27 13:17:33] [ info] [SeggerBackend] - Load library at C:\Program Files\SEGGER\JLink_V876\JLink_x64.dll.
+[2025-Dec-27 13:17:33] [ info] [SeggerBackend] - Library loaded, loading member functions.
+[2025-Dec-27 13:17:33] [ info] [SeggerBackend] - Member functions succesfully loaded.
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Set batch mode
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - dll_version
+[2025-Dec-27 13:17:33] [ info] [SeggerBackend] - Segger dll version 8.76.  loaded.
+[2025-Dec-27 13:17:33] [trace] [ Worker] - Command open executed for 3 milliseconds with result 0
+[2025-Dec-27 13:17:33] [debug] [ Client] - config
+[2025-Dec-27 13:17:33] [trace] [ Client] - Command config executed for 15 milliseconds with result 0
+[2025-Dec-27 13:17:33] [debug] [ Client] - enum_emu_snr
+[2025-Dec-27 13:17:33] [debug] [  nRFXX] - config
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - enum_emu_snr
+[2025-Dec-27 13:17:33] [trace] [ Client] - Command enum_emu_con_info executed for 15 milliseconds with result 0
+[2025-Dec-27 13:17:33] [trace] [ Worker] - Command config executed for 1 milliseconds with result 0
+[2025-Dec-27 13:17:33] [debug] [  nRFXX] - enum_emu_con_info
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - enum_emu_con_info
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 13:17:33] [trace] [ Worker] - Command enum_emu_con_info executed for 8 milliseconds with result 0
+[2025-Dec-27 13:17:33] [debug] [ Client] - connect_to_emu_with_snr
+[2025-Dec-27 13:17:33] [debug] [  nRFXX] - connect_to_emu_with_snr
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - connect_to_emu_with_snr
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_enum_emu_snr
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_get_num_emus
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_connect_to_emu_with_snr
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_connect_to_emu_without_snr
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Segger logging enabled.
+[2025-Dec-27 13:17:33] [trace] [  JLink] - Firmware: J-Link V9 compiled Jun  1 2099 19:22:41
+[2025-Dec-27 13:17:33] [trace] [  JLink] - Firmware: J-Link V9 compiled Jun  1 2099 19:22:41
+[2025-Dec-27 13:17:33] [trace] [  JLink] - Decompressing FW timestamp took 89 us
+[2025-Dec-27 13:17:33] [trace] [  JLink] - Hardware: V9.70
+[2025-Dec-27 13:17:33] [trace] [  JLink] - S/N: 29734569
+[2025-Dec-27 13:17:33] [trace] [  JLink] - OEM: SEGGER
+[2025-Dec-27 13:17:33] [trace] [  JLink] - Feature(s): GDB, JFlash, FlashBP, FlashDL
+[2025-Dec-27 13:17:33] [trace] [  JLink] - Bootloader: (FW returned invalid version)
+[2025-Dec-27 13:17:33] [trace] [  JLink] - TELNET listener socket opened on port 19021
+[2025-Dec-27 13:17:33] [trace] [  JLink] - WEBSRV WEBSRV_Init(): Starting webserver thread(s)
+[2025-Dec-27 13:17:33] [trace] [  JLink] - WEBSRV Webserver running on local port 19080
+[2025-Dec-27 13:17:33] [trace] [  JLink] - Looking for J-Link GUI Server exe at: C:\Program Files\SEGGER\JLink_V876\JLinkGUIServer.exe 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - Forking J-Link GUI Server: C:\Program Files\SEGGER\JLink_V876\JLinkGUIServer.exe 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - J-Link GUI Server info: "J-Link GUI server V8.76 " 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 43.637ms returns "O.K."  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_ExecCommand("SetRestartOnClose = 0", ...).   
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.001ms returns 0x01  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_ExecCommand("DisableFlashDL", ...).   
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.002ms returns 0x00  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_ExecCommand("ExcludeFlashCacheRange 0x0-0xFFFFFFFF", ...).   
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.001ms returns 0x00  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_SetHookUnsecureDialog  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_SetHookUnsecureDialog(...)
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.004ms returns 0  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_TIF_Select(JLINKARM_TIF_SWD)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 1.495ms returns 0x00  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_GetSpeedInfo()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - 12000000 Hz / n, n >= 1
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.004ms   
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Connected emulator supports SWD speeds up to 12000kHz
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_SetSpeed(2000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.418ms   
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_GetSpeed()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.001ms returns 2000  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - SWD clock set to 2000kHz
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_GetSN()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.001ms returns 29734569  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.002ms   
+[2025-Dec-27 13:17:33] [debug] [  nRFXX] - read_device_family
+[2025-Dec-27 13:17:33] [debug] [  nRFXX] - read_device_family
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.001ms returns 0x01  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - read_debug_port_idr
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - read_debug_port_register
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - coresight_configure
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_GetHWStatus(...)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.418ms returns 0  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_Configure()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 2.114ms returns 0  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - read_debug_port_idr
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - read_debug_port_register
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_select_debug_port_register
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Select AP 255, DP Bank 0, AP Bank 255
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.427ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.403ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.365ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.467ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.463ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.368ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.369ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.452ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.347ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.365ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.467ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.365ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.365ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.471ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.411ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.420ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.369ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.462ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.353ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.349ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.381ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.474ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.357ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.470ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.366ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.356ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.353ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.348ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.353ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.369ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.366ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.370ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.348ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.344ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.373ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.356ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.369ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.322ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.382ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [error] [ Client] - Encountered error -102: Command connect_to_emu_with_snr executed for 110 milliseconds with result -102
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.347ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.361ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.340ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.034ms   
+[2025-Dec-27 13:17:33] [error] [ Worker] - An unknown error.
+[2025-Dec-27 13:17:33] [trace] [ Worker] - Command connect_to_emu_with_snr executed for 95 milliseconds with result -102
+[2025-Dec-27 13:17:33] [debug] [  nRFXX] - close
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - is_connected_to_emu
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_IsOpen()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.005ms returns 0x01  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_Lock()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - close
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - disconnect_from_emu
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_disconnect_from_emu
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - is_connected_to_device
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_IsConnected()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.001ms returns FALSE  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_is_debug_region_powered
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_read_debug_port_register
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_select_debug_port_register
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Select AP 255, DP Bank 0, AP Bank 255
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.500ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.466ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.360ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.357ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.356ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.535ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.415ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.344ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.370ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.355ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.371ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.346ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.357ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.350ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.384ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.356ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.339ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.362ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.375ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.353ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.379ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.358ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.343ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.376ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.346ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.351ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.417ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.412ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.362ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.340ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.366ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.377ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.348ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.383ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.475ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x02, 0x00000000)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.502ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - ---just_abort_debug_action
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Attempting to clear any configuration errors in debug port before closing connection. 
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.450ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.360ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.421ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.402ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.368ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_CORESIGHT_WriteAPDPReg(DP reg 0x00, 0x0000001F)  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.471ms returns -1  
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_HasError()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Ignore exception An unknown error.
+[2025-Dec-27 13:17:33] [trace] [  JLink] - - 0.038ms   
+[2025-Dec-27 13:17:33] [trace] [  JLink] - JLINK_Close()  
+[2025-Dec-27 13:17:33] [debug] [SeggerBackend] - Segger Backend closed.
+[2025-Dec-27 13:17:33] [debug] [  nRFXX] - nRF family DLL closed
+[2025-Dec-27 13:17:33] [trace] [ Client] - Command close executed for 77 milliseconds with result 0
+[2025-Dec-27 13:17:33] [debug] [ Client] - terminate
+[2025-Dec-27 13:17:33] [trace] [ Worker] - Command close executed for 60 milliseconds with result 0
+[2025-Dec-27 13:17:33] [trace] [ Client] - Command terminate executed for 0 milliseconds with result 0
+[2025-Dec-27 13:17:33] [trace] [ Worker] - Command terminate executed for 0 milliseconds with result 0
+[2025-Dec-27 13:17:33] [trace] [ Worker] - Executed 6 commands for 167 milliseconds
+[2025-Dec-27 13:17:33] [debug] [ Client] - Worker process exited with code: 0
+[2025-Dec-27 13:17:33] [debug] [ Client] - Worker process exited with code: 0
+[2025-Dec-27 13:17:33] [debug] [ Client] - Child process terminated with result 0
+[2025-Dec-27 13:17:33] [trace] [ Client] - Executed 6 commands for 249 milliseconds
+[2025-Dec-27 13:17:33] [debug] [ Client] - terminate

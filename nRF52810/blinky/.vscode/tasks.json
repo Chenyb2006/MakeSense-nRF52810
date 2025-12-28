@@ -1,0 +1,44 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "RTT: Kill Probe Holders",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "Stop-Process -Name nrfutil-device,jlinkarm_nrf_worker,nrfjprog,JLinkRTTViewer,JLinkRTTClient,JLinkRTTLogger,JLinkGDBServer,JLinkGDBServerCL -Force -ErrorAction SilentlyContinue"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "RTT: Start JLinkRTTLogger (V876) -> rtt.log",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "$log='${workspaceFolder}\\rtt.log'; Remove-Item -Force -ErrorAction SilentlyContinue $log; Start-Process -WindowStyle Hidden -FilePath 'C:\\Program Files\\SEGGER\\JLink_V876\\JLinkRTTLogger.exe' -ArgumentList ('-Device nRF52810_xxAA -If SWD -Speed 4000 -USB 29734569 -RTTChannel 0 \"' + $log + '\"'); Write-Host ('Started RTTLogger -> ' + $log)"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "RTT: Tail rtt.log (live)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "Get-Content -Path '${workspaceFolder}\\rtt.log' -Wait -Tail 200"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

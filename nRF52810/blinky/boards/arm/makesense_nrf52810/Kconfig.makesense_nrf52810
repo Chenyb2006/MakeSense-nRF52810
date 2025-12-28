@@ -1,0 +1,5 @@
+# MakeSense nRF52810 (custom) board configuration
+
+config BOARD_MAKESENSE_NRF52810
+	bool "MakeSense nRF52810 (custom)"
+	select SOC_NRF52810_QFAA

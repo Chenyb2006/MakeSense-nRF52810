@@ -1,0 +1,894 @@
+/*
+ * Copyright (c) 2016 Intel Corporation
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/kernel.h>
+#include <zephyr/drivers/gpio.h>
+#include <zephyr/drivers/i2c.h>
+#include <zephyr/drivers/spi.h>
+#include <zephyr/logging/log.h>
+#include <zephyr/logging/log_ctrl.h>
+#include <zephyr/sys/printk.h>
+#include <SEGGER_RTT.h>
+
+/* 1000 msec = 1 sec */
+#define SLEEP_TIME_MS 1000
+
+/* The devicetree node identifier for the "led0" alias. */
+#define LED0_NODE DT_ALIAS(led0)
+/* Optional second LED (led1). */
+#define LED1_NODE DT_ALIAS(led1)
+
+#define ADS1220_NODE DT_ALIAS(ads1220)
+
+#define LMP91000_NODE DT_ALIAS(lmp91000)
+
+#define ZEPHYR_USER_NODE DT_PATH(zephyr_user)
+
+#if DT_NODE_HAS_PROP(ZEPHYR_USER_NODE, lmp91000_en_gpios)
+static const struct gpio_dt_spec lmp91000_en =
+	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, lmp91000_en_gpios);
+#else
+static const struct gpio_dt_spec lmp91000_en = {0};
+#endif
+
+#define I2C0_NODE DT_NODELABEL(i2c0)
+
+#if !DT_NODE_EXISTS(LMP91000_NODE)
+#error "LMP91000 devicetree alias 'lmp91000' is missing"
+#endif
+
+static const struct i2c_dt_spec lmp91000_i2c = I2C_DT_SPEC_GET(LMP91000_NODE);
+
+static const struct gpio_dt_spec lmp91000_en_dt =
+	GPIO_DT_SPEC_GET_OR(LMP91000_NODE, enable_gpios, {0});
+#if DT_NODE_HAS_PROP(ZEPHYR_USER_NODE, ads1220_drdy_gpios)
+static const struct gpio_dt_spec ads1220_drdy =
+	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, ads1220_drdy_gpios);
+#else
+static const struct gpio_dt_spec ads1220_drdy = {0};
+#endif
+
+#if !DT_NODE_EXISTS(ADS1220_NODE)
+#error "ADS1220 devicetree alias 'ads1220' is missing"
+#endif
+
+LOG_MODULE_REGISTER(app, LOG_LEVEL_INF);
+
+/* ADS1220 command bytes (please confirm with datasheet if comm looks wrong) */
+#define ADS1220_CMD_RESET 0x06
+#define ADS1220_CMD_RREG(reg, n) (0x20u | (((reg) & 0x03u) << 2) | (((n) - 1u) & 0x03u))
+#define ADS1220_CMD_WREG(reg, n) (0x40u | (((reg) & 0x03u) << 2) | (((n) - 1u) & 0x03u))
+/* Common ADS1220 commands (verify with datasheet if needed) */
+#define ADS1220_CMD_START_SYNC 0x08
+#define ADS1220_CMD_RDATA 0x10
+
+/* nRF SPIM lowest supported frequency is typically 125 kHz. */
+#define ADS1220_SLOW_FREQ_HZ 125000u
+
+static const struct spi_dt_spec ads1220_spi = SPI_DT_SPEC_GET(
+	ADS1220_NODE,
+	SPI_OP_MODE_MASTER | SPI_WORD_SET(8) | SPI_TRANSFER_MSB | SPI_MODE_CPHA,
+	0);
+
+static int ads1220_read_regs_custom(uint8_t start_reg,
+									uint8_t *out,
+									size_t out_len,
+									uint8_t dummy_byte,
+									uint32_t freq_hz)
+{
+	if (out == NULL || out_len == 0 || out_len > 4)
+	{
+		return -EINVAL;
+	}
+
+	struct spi_config cfg = ads1220_spi.config;
+	if (freq_hz != 0)
+	{
+		cfg.frequency = freq_hz;
+	}
+
+	uint8_t tx[1 + 4] = {0};
+	uint8_t rx[1 + 4] = {0};
+
+	tx[0] = ADS1220_CMD_RREG(start_reg, (uint8_t)out_len);
+	for (size_t i = 0; i < out_len; i++)
+	{
+		tx[1 + i] = dummy_byte;
+	}
+
+	struct spi_buf tx_buf = {.buf = tx, .len = 1 + out_len};
+	struct spi_buf rx_buf = {.buf = rx, .len = 1 + out_len};
+	struct spi_buf_set tx_set = {.buffers = &tx_buf, .count = 1};
+	struct spi_buf_set rx_set = {.buffers = &rx_buf, .count = 1};
+
+	int ret = spi_transceive(ads1220_spi.bus, &cfg, &tx_set, &rx_set);
+	if (ret != 0)
+	{
+		return ret;
+	}
+
+	for (size_t i = 0; i < out_len; i++)
+	{
+		out[i] = rx[1 + i];
+	}
+
+	return 0;
+}
+
+static int ads1220_read_regs(uint8_t start_reg, uint8_t *out, size_t out_len)
+{
+	return ads1220_read_regs_custom(start_reg, out, out_len, 0x00, 0);
+}
+
+static int ads1220_write_regs_custom(uint8_t start_reg,
+									 const uint8_t *in,
+									 size_t in_len,
+									 uint32_t freq_hz)
+{
+	if (in == NULL || in_len == 0 || in_len > 4)
+	{
+		return -EINVAL;
+	}
+
+	struct spi_config cfg = ads1220_spi.config;
+	if (freq_hz != 0)
+	{
+		cfg.frequency = freq_hz;
+	}
+
+	uint8_t tx[1 + 4] = {0};
+	tx[0] = ADS1220_CMD_WREG(start_reg, (uint8_t)in_len);
+	for (size_t i = 0; i < in_len; i++)
+	{
+		tx[1 + i] = in[i];
+	}
+
+	struct spi_buf tx_buf = {.buf = tx, .len = 1 + in_len};
+	struct spi_buf_set tx_set = {.buffers = &tx_buf, .count = 1};
+
+	return spi_write(ads1220_spi.bus, &cfg, &tx_set);
+}
+
+static bool ads1220_wait_drdy_low(uint32_t timeout_ms)
+{
+	if (ads1220_drdy.port == NULL || !gpio_is_ready_dt(&ads1220_drdy))
+	{
+		return false;
+	}
+
+	/* DRDY pulses can be short; poll in 50us steps. */
+	uint32_t loops = (timeout_ms * 1000u) / 50u;
+	for (uint32_t i = 0; i < loops; i++)
+	{
+		if (gpio_pin_get_dt(&ads1220_drdy) == 0)
+		{
+			return true;
+		}
+		k_busy_wait(50);
+	}
+	return false;
+}
+
+static int ads1220_read_data_once(uint32_t freq_hz, int32_t *out_sample)
+{
+	if (out_sample == NULL)
+	{
+		return -EINVAL;
+	}
+
+	struct spi_config cfg = ads1220_spi.config;
+	if (freq_hz != 0)
+	{
+		cfg.frequency = freq_hz;
+	}
+
+	uint8_t tx[4] = {ADS1220_CMD_RDATA, 0x00, 0x00, 0x00};
+	uint8_t rx[4] = {0};
+	struct spi_buf txb = {.buf = tx, .len = sizeof(tx)};
+	struct spi_buf rxb = {.buf = rx, .len = sizeof(rx)};
+	struct spi_buf_set txs = {.buffers = &txb, .count = 1};
+	struct spi_buf_set rxs = {.buffers = &rxb, .count = 1};
+
+	int ret = spi_transceive(ads1220_spi.bus, &cfg, &txs, &rxs);
+	if (ret != 0)
+	{
+		return ret;
+	}
+
+	uint32_t raw24 = ((uint32_t)rx[1] << 16) | ((uint32_t)rx[2] << 8) | (uint32_t)rx[3];
+	int32_t signed32 = (int32_t)raw24;
+	if (raw24 & 0x00800000u)
+	{
+		signed32 |= (int32_t)0xFF000000u;
+	}
+	*out_sample = signed32;
+	return 0;
+}
+
+static void dump_regs(const char *tag, const uint8_t regs[4])
+{
+	printk("%s %02x %02x %02x %02x\n", tag, regs[0], regs[1], regs[2], regs[3]);
+	LOG_INF("%s %02x %02x %02x %02x", tag, regs[0], regs[1], regs[2], regs[3]);
+}
+
+static bool bytes_all_equal(const uint8_t *buf, size_t len, uint8_t v)
+{
+	for (size_t i = 0; i < len; i++)
+	{
+		if (buf[i] != v)
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+static bool bytes_all_same(const uint8_t *buf, size_t len, uint8_t v)
+{
+	for (size_t i = 0; i < len; i++)
+	{
+		if (buf[i] != v)
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+static void blink_pattern(const struct gpio_dt_spec *led_spec, int blinks, int on_ms, int off_ms)
+{
+	if (led_spec == NULL || led_spec->port == NULL)
+	{
+		return;
+	}
+
+	for (int i = 0; i < blinks; i++)
+	{
+		(void)gpio_pin_set_dt(led_spec, 1);
+		k_msleep(on_ms);
+		(void)gpio_pin_set_dt(led_spec, 0);
+		k_msleep(off_ms);
+	}
+}
+
+static void fail_forever(const struct gpio_dt_spec *led_spec, int code)
+{
+	/*
+	 * Error code via LED:
+	 *  1: SPI device not ready
+	 *  2: RESET command write failed
+	 *  3: RREG transceive failed
+	 *  4: RREG readback all 0xFF/0x00
+	 */
+	while (1)
+	{
+		/* Keep emitting something so late-attaching RTT viewers still see it. */
+		char msg[48];
+		snprintk(msg, sizeof(msg), "FAIL code=%d\n", code);
+		SEGGER_RTT_WriteString(0, msg);
+		printk("FAIL code=%d\n", code);
+		blink_pattern(led_spec, code, 120, 120);
+		k_msleep(700);
+	}
+}
+
+static int ads1220_smoke_test(void)
+{
+	printk("ADS1220 smoke test start\n");
+	LOG_INF("ADS1220 smoke test start");
+
+	/*
+	 * Electrical sanity check (software-only): sample raw GPIO levels with pull-ups.
+	 * This helps detect "MISO stuck low" or "wrong pin" without instruments.
+	 */
+	{
+		const struct device *gpio0 = DEVICE_DT_GET(DT_NODELABEL(gpio0));
+		if (device_is_ready(gpio0))
+		{
+			(void)gpio_pin_configure(gpio0, 16, GPIO_INPUT | GPIO_PULL_UP);
+			(void)gpio_pin_configure(gpio0, 20, GPIO_INPUT | GPIO_PULL_UP);
+			int p16 = gpio_pin_get(gpio0, 16);
+			int p20 = gpio_pin_get(gpio0, 20);
+			printk("GPIO probe: P0.16=%d P0.20=%d (pull-up)\n", p16, p20);
+			LOG_INF("GPIO probe: P0.16=%d P0.20=%d (pull-up)", p16, p20);
+		}
+	}
+
+	/* Dedicated DRDY pin (active-low). */
+	if (ads1220_drdy.port != NULL && gpio_is_ready_dt(&ads1220_drdy))
+	{
+		(void)gpio_pin_configure_dt(&ads1220_drdy, GPIO_INPUT | GPIO_PULL_UP);
+		int drdy = gpio_pin_get_dt(&ads1220_drdy);
+		printk("ADS1220 DRDY=%d (active-low)\n", drdy);
+		LOG_INF("ADS1220 DRDY=%d (active-low)", drdy);
+	}
+
+	if (!spi_is_ready_dt(&ads1220_spi))
+	{
+		printk("ADS1220 SPI not ready\n");
+		LOG_ERR("ADS1220 SPI device not ready");
+		return 1;
+	}
+
+	/* DRDY is separate from SPI MISO on this board. */
+
+	/* RESET */
+	{
+		uint8_t cmd = ADS1220_CMD_RESET;
+		struct spi_buf tx_buf = {.buf = &cmd, .len = 1};
+		struct spi_buf_set tx_set = {.buffers = &tx_buf, .count = 1};
+
+		int ret = spi_write_dt(&ads1220_spi, &tx_set);
+		if (ret != 0)
+		{
+			printk("ADS1220 RESET failed: %d\n", ret);
+			LOG_ERR("ADS1220 RESET failed: %d", ret);
+			return 2;
+		}
+	}
+
+	/* Give ADS1220 some time after reset */
+	k_msleep(10);
+
+	/*
+	 * Datasheet note: after power-up/reset, in default single-shot mode,
+	 * the device performs a conversion and DRDY should pulse low when ready.
+	 * Without instruments we just poll for a low within a timeout.
+	 */
+	if (ads1220_drdy.port != NULL && gpio_is_ready_dt(&ads1220_drdy))
+	{
+		bool saw_low = false;
+		for (int i = 0; i < 200; i++)
+		{
+			int v = gpio_pin_get_dt(&ads1220_drdy);
+			if (v == 0)
+			{
+				saw_low = true;
+				break;
+			}
+			k_msleep(1);
+		}
+		printk("ADS1220 DRDY saw_low=%d\n", saw_low ? 1 : 0);
+		LOG_INF("ADS1220 DRDY saw_low=%d", saw_low ? 1 : 0);
+		if (!saw_low)
+		{
+			printk("HINT: DRDY never went low after RESET (timeout)\n");
+			LOG_ERR("HINT: DRDY never went low after RESET (timeout)");
+		}
+	}
+
+	uint8_t regs[4] = {0};
+	int ret = ads1220_read_regs(0, regs, sizeof(regs));
+	if (ret != 0)
+	{
+		printk("ADS1220 RREG failed: %d\n", ret);
+		LOG_ERR("ADS1220 RREG failed: %d", ret);
+		return 3;
+	}
+
+	dump_regs("ADS1220 RREG @dtfreq dummy00:", regs);
+
+	/*
+	 * Sanity sweep: try all SPI modes at slow speed and show the raw bytes.
+	 * If exactly one mode gives non-trivial bytes, mode/polarity is likely wrong.
+	 */
+	{
+		uint8_t cmd = ADS1220_CMD_RREG(0, 4);
+		for (int mode = 0; mode < 4; mode++)
+		{
+			uint8_t rx[5] = {0};
+			uint8_t tx[5] = {cmd, 0x00, 0x00, 0x00, 0x00};
+			struct spi_buf txb = {.buf = tx, .len = sizeof(tx)};
+			struct spi_buf_set txs = {.buffers = &txb, .count = 1};
+			struct spi_buf rxb = {.buf = rx, .len = sizeof(rx)};
+			struct spi_buf_set rxs = {.buffers = &rxb, .count = 1};
+
+			struct spi_config cfg = ads1220_spi.config;
+			cfg.frequency = ADS1220_SLOW_FREQ_HZ;
+			cfg.operation &= ~(SPI_MODE_CPOL | SPI_MODE_CPHA);
+			if (mode & 0x01)
+			{
+				cfg.operation |= SPI_MODE_CPHA;
+			}
+			if (mode & 0x02)
+			{
+				cfg.operation |= SPI_MODE_CPOL;
+			}
+
+			int sret = spi_transceive(ads1220_spi.bus, &cfg, &txs, &rxs);
+			if (sret == 0)
+			{
+				printk("ADS1220 RREG mode%d @%ukHz: %02x %02x %02x %02x\n",
+					   mode,
+					   (unsigned)(ADS1220_SLOW_FREQ_HZ / 1000u),
+					   rx[1],
+					   rx[2],
+					   rx[3],
+					   rx[4]);
+				LOG_INF("ADS1220 RREG mode%d @%ukHz: %02x %02x %02x %02x",
+						mode,
+						(unsigned)(ADS1220_SLOW_FREQ_HZ / 1000u),
+						rx[1],
+						rx[2],
+						rx[3],
+						rx[4]);
+			}
+			else
+			{
+				printk("ADS1220 RREG mode%d @%ukHz failed: %d\n",
+					   mode,
+					   (unsigned)(ADS1220_SLOW_FREQ_HZ / 1000u),
+					   sret);
+				LOG_ERR("ADS1220 RREG mode%d @%ukHz failed: %d",
+						mode,
+						(unsigned)(ADS1220_SLOW_FREQ_HZ / 1000u),
+						sret);
+			}
+		}
+	}
+
+	/*
+	 * Datasheet note: default configuration registers may legitimately be 0x00.
+	 * So treat all-0 as "inconclusive" and run a write-then-readback test.
+	 * All-0xFF is still a strong sign of broken comms/floating MISO.
+	 */
+	if (bytes_all_same(regs, sizeof(regs), 0xFF))
+	{
+		/* Strong diagnostic #1: lower SPI frequency */
+		uint8_t regs_100k[4] = {0};
+		int ret2 = ads1220_read_regs_custom(0, regs_100k, sizeof(regs_100k), 0x00, ADS1220_SLOW_FREQ_HZ);
+		if (ret2 == 0)
+		{
+			dump_regs("ADS1220 RREG @slow dummy00:", regs_100k);
+		}
+		else
+		{
+			printk("ADS1220 RREG @slow failed: %d\n", ret2);
+			LOG_ERR("ADS1220 RREG @slow failed: %d", ret2);
+		}
+
+		/* Strong diagnostic #2: change dummy bytes to 0xFF */
+		uint8_t regs_ff[4] = {0};
+		int ret3 = ads1220_read_regs_custom(0, regs_ff, sizeof(regs_ff), 0xFF, 0);
+		if (ret3 == 0)
+		{
+			dump_regs("ADS1220 RREG @dtfreq dummyFF:", regs_ff);
+		}
+		else
+		{
+			printk("ADS1220 RREG dummyFF failed: %d\n", ret3);
+			LOG_ERR("ADS1220 RREG dummyFF failed: %d", ret3);
+		}
+
+		/*
+		 * Interpretation hints:
+		 *  - Always 00 00 00 00 (both speeds, both dummies): MISO likely held low / chip unpowered.
+		 *  - dummyFF readback becomes FF FF FF FF: MISO likely tied to MOSI or floating with pull-ups.
+		 *  - 100kHz returns non-trivial bytes while dtfreq fails: signal integrity / too-fast SCK.
+		 */
+		if (bytes_all_equal(regs_ff, 4, 0xFF))
+		{
+			printk("HINT: readback all FF w/ dummyFF\n");
+			LOG_ERR("HINT: readback all FF with dummyFF");
+		}
+		else if (ret2 == 0 && !(bytes_all_same(regs_100k, 4, 0x00) || bytes_all_same(regs_100k, 4, 0xFF)))
+		{
+			printk("HINT: 100kHz better; lower spi-max-frequency\n");
+			LOG_ERR("HINT: 100kHz looks better than dtfreq");
+		}
+
+		printk("ADS1220 readback invalid (all 0x%02x)\n", regs[0]);
+		LOG_ERR("ADS1220 readback looks invalid (all 0x%02x)", regs[0]);
+		return 4;
+	}
+
+	/* If all-0, verify comms by doing a minimal write-then-readback on reg0. */
+	if (bytes_all_same(regs, sizeof(regs), 0x00))
+	{
+		printk("INFO: regs all 00 can be default; doing WREG/RREG check\n");
+		LOG_INF("INFO: regs all 00 can be default; doing WREG/RREG check");
+
+		uint8_t orig0 = regs[0];
+		uint8_t new0 = (uint8_t)(orig0 ^ 0x01u);
+		int wret = ads1220_write_regs_custom(0, &new0, 1, ADS1220_SLOW_FREQ_HZ);
+		{
+			char msg[80];
+			snprintk(msg, sizeof(msg), "ADS1220 WREG reg0 wrote=%02x wret=%d\n", new0, wret);
+		}
+		if (wret != 0)
+		{
+			printk("ADS1220 WREG reg0 failed: %d\n", wret);
+			LOG_ERR("ADS1220 WREG reg0 failed: %d", wret);
+			k_msleep(50);
+			return 4;
+		}
+		k_msleep(2);
+
+		uint8_t rd0[1] = {0};
+		int rret = ads1220_read_regs_custom(0, rd0, 1, 0x00, ADS1220_SLOW_FREQ_HZ);
+		{
+			char msg[96];
+			snprintk(msg,
+					 sizeof(msg),
+					 "ADS1220 RREG reg0 after WREG rret=%d read=%02x\n",
+					 rret,
+					 rd0[0]);
+		}
+		if (rret != 0)
+		{
+			printk("ADS1220 RREG reg0 (post-WREG) failed: %d\n", rret);
+			LOG_ERR("ADS1220 RREG reg0 (post-WREG) failed: %d", rret);
+			k_msleep(50);
+			return 4;
+		}
+		printk("ADS1220 reg0 orig=%02x wrote=%02x read=%02x\n", orig0, new0, rd0[0]);
+		LOG_INF("ADS1220 reg0 orig=%02x wrote=%02x read=%02x", orig0, new0, rd0[0]);
+
+		/* Restore defaults via RESET to avoid leaving device configured. */
+		{
+			uint8_t cmd = ADS1220_CMD_RESET;
+			struct spi_buf txb = {.buf = &cmd, .len = 1};
+			struct spi_buf_set txs = {.buffers = &txb, .count = 1};
+			(void)spi_write_dt(&ads1220_spi, &txs);
+		}
+		k_msleep(10);
+
+		if (rd0[0] != new0)
+		{
+			printk("HINT: WREG did not change readback; comm still suspect\n");
+			LOG_ERR("HINT: WREG did not change readback; comm still suspect");
+			k_msleep(50);
+			return 4;
+		}
+
+		printk("ADS1220 WREG/RREG check OK\n");
+		LOG_INF("ADS1220 WREG/RREG check OK");
+		/* Fall through to conversion read test. */
+	}
+
+	/*
+	 * Conversion smoke test (default config): trigger a new conversion and read one sample.
+	 * This validates more than just register I/O.
+	 */
+	{
+		uint8_t cmd = ADS1220_CMD_START_SYNC;
+		struct spi_buf txb = {.buf = &cmd, .len = 1};
+		struct spi_buf_set txs = {.buffers = &txb, .count = 1};
+		(void)spi_write_dt(&ads1220_spi, &txs);
+	}
+
+	bool drdy2 = ads1220_wait_drdy_low(200);
+	printk("ADS1220 DRDY after START saw_low=%d\n", drdy2 ? 1 : 0);
+	LOG_INF("ADS1220 DRDY after START saw_low=%d", drdy2 ? 1 : 0);
+
+	int32_t sample = 0;
+	int dret = ads1220_read_data_once(ADS1220_SLOW_FREQ_HZ, &sample);
+	if (dret != 0)
+	{
+		printk("ADS1220 RDATA failed: %d\n", dret);
+		LOG_ERR("ADS1220 RDATA failed: %d", dret);
+		return 5;
+	}
+	printk("ADS1220 RDATA sample=%ld\n", (long)sample);
+	LOG_INF("ADS1220 RDATA sample=%ld", (long)sample);
+
+	printk("ADS1220 smoke test OK\n");
+	LOG_INF("ADS1220 smoke test OK");
+	return 0;
+}
+
+static void i2c_scan_and_probe_basic(const struct device *i2c)
+{
+	int found = 0;
+	printk("I2C scan start\n");
+	LOG_INF("I2C scan start");
+
+	for (uint8_t addr = 0x03; addr <= 0x77; addr++)
+	{
+		/*
+		 * Probe with a zero-length write. This is commonly supported by Zephyr
+		 * I2C drivers and avoids sending arbitrary bytes to unknown devices.
+		 */
+		int ret = i2c_write(i2c, NULL, 0, addr);
+		if (ret == 0)
+		{
+			found++;
+			printk("I2C device @0x%02x\n", addr);
+			LOG_INF("I2C device @0x%02x", addr);
+		}
+	}
+
+	printk("I2C scan done (found=%d)\n", found);
+	LOG_INF("I2C scan done (found=%d)", found);
+}
+
+/* LMP91000 register map (TI datasheet) */
+#define LMP91000_REG_STATUS 0x00
+#define LMP91000_REG_LOCK 0x01
+#define LMP91000_REG_TIACN 0x10
+#define LMP91000_REG_REFCN 0x11
+#define LMP91000_REG_MODECN 0x12
+
+static int lmp91000_reg_read(uint8_t reg, uint8_t *val)
+{
+	if (val == NULL)
+	{
+		return -EINVAL;
+	}
+	return i2c_reg_read_byte_dt(&lmp91000_i2c, reg, val);
+}
+
+static int lmp91000_reg_write(uint8_t reg, uint8_t val)
+{
+	return i2c_reg_write_byte_dt(&lmp91000_i2c, reg, val);
+}
+
+static void lmp91000_dump_regs(const char *tag)
+{
+	uint8_t v = 0;
+	printk("%s\n", tag);
+	LOG_INF("%s", tag);
+
+	if (lmp91000_reg_read(LMP91000_REG_STATUS, &v) == 0)
+	{
+		printk("  STATUS 0x%02x\n", v);
+		LOG_INF("  STATUS 0x%02x", v);
+	}
+	if (lmp91000_reg_read(LMP91000_REG_LOCK, &v) == 0)
+	{
+		printk("  LOCK   0x%02x\n", v);
+		LOG_INF("  LOCK   0x%02x", v);
+	}
+	if (lmp91000_reg_read(LMP91000_REG_TIACN, &v) == 0)
+	{
+		printk("  TIACN  0x%02x\n", v);
+		LOG_INF("  TIACN  0x%02x", v);
+	}
+	if (lmp91000_reg_read(LMP91000_REG_REFCN, &v) == 0)
+	{
+		printk("  REFCN  0x%02x\n", v);
+		LOG_INF("  REFCN  0x%02x", v);
+	}
+	if (lmp91000_reg_read(LMP91000_REG_MODECN, &v) == 0)
+	{
+		printk("  MODECN 0x%02x\n", v);
+		LOG_INF("  MODECN 0x%02x", v);
+	}
+}
+
+static void lmp91000_apply_dt_config(void)
+{
+	const uint8_t tiacn = (uint8_t)DT_PROP(LMP91000_NODE, tiacn);
+	const uint8_t refcn = (uint8_t)DT_PROP(LMP91000_NODE, refcn);
+	const uint8_t modecn = (uint8_t)DT_PROP(LMP91000_NODE, modecn);
+
+	printk("LMP91000 DT cfg: TIACN=0x%02x REFCN=0x%02x MODECN=0x%02x\n", tiacn, refcn, modecn);
+	LOG_INF("LMP91000 DT cfg: TIACN=0x%02x REFCN=0x%02x MODECN=0x%02x", tiacn, refcn, modecn);
+
+	/* Unlock registers (datasheet: write 0x00 to LOCK to unlock). */
+	int uret = lmp91000_reg_write(LMP91000_REG_LOCK, 0x00);
+	if (uret != 0)
+	{
+		printk("LMP91000 unlock failed: %d\n", uret);
+		LOG_ERR("LMP91000 unlock failed: %d", uret);
+		return;
+	}
+
+	/* Apply configuration from devicetree. */
+	(void)lmp91000_reg_write(LMP91000_REG_TIACN, tiacn);
+	(void)lmp91000_reg_write(LMP91000_REG_REFCN, refcn);
+	(void)lmp91000_reg_write(LMP91000_REG_MODECN, modecn);
+
+	/* Read-back check. */
+	uint8_t r_tiacn = 0, r_refcn = 0, r_modecn = 0;
+	int r1 = lmp91000_reg_read(LMP91000_REG_TIACN, &r_tiacn);
+	int r2 = lmp91000_reg_read(LMP91000_REG_REFCN, &r_refcn);
+	int r3 = lmp91000_reg_read(LMP91000_REG_MODECN, &r_modecn);
+	if (r1 == 0 && r2 == 0 && r3 == 0)
+	{
+		printk("LMP91000 readback: TIACN=0x%02x REFCN=0x%02x MODECN=0x%02x\n", r_tiacn, r_refcn, r_modecn);
+		LOG_INF("LMP91000 readback: TIACN=0x%02x REFCN=0x%02x MODECN=0x%02x", r_tiacn, r_refcn, r_modecn);
+		if (r_tiacn != tiacn || r_refcn != refcn || r_modecn != modecn)
+		{
+			printk("LMP91000 cfg mismatch (maybe still locked?)\n");
+			LOG_WRN("LMP91000 cfg mismatch (maybe still locked?)");
+		}
+	}
+}
+
+static void startup_simultaneous_blink(const struct gpio_dt_spec *a, const struct gpio_dt_spec *b, int cycles, int ms)
+{
+	if (a == NULL || a->port == NULL || b == NULL || b->port == NULL)
+	{
+		return;
+	}
+
+	for (int i = 0; i < cycles; i++)
+	{
+		(void)gpio_pin_set_dt(a, 1);
+		(void)gpio_pin_set_dt(b, 1);
+		k_msleep(ms);
+		(void)gpio_pin_set_dt(a, 0);
+		(void)gpio_pin_set_dt(b, 0);
+		k_msleep(ms);
+	}
+}
+
+static void afe_i2c_bringup(void)
+{
+	printk("AFE(LMP91000) bring-up start (addr=0x%02x)\n", lmp91000_i2c.addr);
+	LOG_INF("AFE(LMP91000) bring-up start (addr=0x%02x)", lmp91000_i2c.addr);
+
+	if (!device_is_ready(lmp91000_i2c.bus))
+	{
+		printk("I2C bus not ready\n");
+		LOG_ERR("I2C bus not ready");
+		return;
+	}
+
+	/* Prefer enable-gpios on the device node; fall back to zephyr,user if present. */
+	const struct gpio_dt_spec *en = NULL;
+	if (lmp91000_en_dt.port != NULL && gpio_is_ready_dt(&lmp91000_en_dt))
+	{
+		en = &lmp91000_en_dt;
+	}
+	else if (lmp91000_en.port != NULL && gpio_is_ready_dt(&lmp91000_en))
+	{
+		en = &lmp91000_en;
+	}
+
+	if (en != NULL)
+	{
+		(void)gpio_pin_configure_dt(en, GPIO_OUTPUT_INACTIVE);
+		k_msleep(2);
+		/* Logical '1' means active, even if GPIO_ACTIVE_LOW. */
+		(void)gpio_pin_set_dt(en, 1);
+		k_msleep(10);
+		printk("LMP91000 enable asserted\n");
+		LOG_INF("LMP91000 enable asserted");
+	}
+
+	/* Optional bus scan to confirm the address wiring. */
+	i2c_scan_and_probe_basic(lmp91000_i2c.bus);
+
+	/* Probe the target device explicitly. */
+	int pret = i2c_write(lmp91000_i2c.bus, NULL, 0, lmp91000_i2c.addr);
+	if (pret != 0)
+	{
+		printk("LMP91000 probe failed @0x%02x: %d\n", lmp91000_i2c.addr, pret);
+		LOG_ERR("LMP91000 probe failed @0x%02x: %d", lmp91000_i2c.addr, pret);
+		return;
+	}
+
+	lmp91000_dump_regs("LMP91000 regs (before cfg)");
+	lmp91000_apply_dt_config();
+	lmp91000_dump_regs("LMP91000 regs (after cfg)");
+}
+
+/*
+ * A build error on this line means your board is unsupported.
+ * See the sample documentation for information on how to fix this.
+ */
+static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
+static const struct gpio_dt_spec led1 = GPIO_DT_SPEC_GET_OR(LED1_NODE, gpios, {0});
+
+int main(void)
+{
+	int ret;
+	bool led_state = true;
+	bool led1_state = false;
+
+	/*
+	 * RTT sanity probe: should show up even if Zephyr console/log isn't working.
+	 * Try both channel 0 and 1 so we can diagnose viewer channel selection.
+	 */
+	/* no boot RTT banner to avoid duplicate viewers */
+	/* Short boot pause (no busy RTT loop) */
+	k_msleep(200);
+
+	/* Give the debugger a chance to attach after reset/power-up. */
+	k_msleep(2000);
+
+	if (!gpio_is_ready_dt(&led))
+	{
+		while (1)
+		{
+			k_msleep(1000);
+		}
+	}
+
+	ret = gpio_pin_configure_dt(&led, GPIO_OUTPUT_INACTIVE);
+	if (ret < 0)
+	{
+		while (1)
+		{
+			k_msleep(1000);
+		}
+	}
+
+	if (led1.port != NULL && gpio_is_ready_dt(&led1))
+	{
+		(void)gpio_pin_configure_dt(&led1, GPIO_OUTPUT_INACTIVE);
+	}
+
+	/* Startup simultaneous blink to indicate detection starting */
+	startup_simultaneous_blink(&led, &led1, 3, 200);
+
+	/* Quick health checks: ADS1220 (SPI) and LMP91000 (I2C). */
+	bool ads_ok = false;
+	bool lmp_ok = false;
+
+	/* ADS1220: quick probe — check SPI ready and DRDY line if present */
+	if (spi_is_ready_dt(&ads1220_spi))
+	{
+		ads_ok = true;
+		if (ads1220_drdy.port != NULL && gpio_is_ready_dt(&ads1220_drdy))
+		{
+			(void)gpio_pin_configure_dt(&ads1220_drdy, GPIO_INPUT | GPIO_PULL_UP);
+			int d = gpio_pin_get_dt(&ads1220_drdy);
+			/* treat non-error read as OK; DRDY active-low may be 1 until conversion */
+			if (d < 0)
+			{
+				ads_ok = false;
+			}
+		}
+	}
+
+	/* LMP91000: quick I2C probe */
+	if (device_is_ready(lmp91000_i2c.bus))
+	{
+		int pret = i2c_write(lmp91000_i2c.bus, NULL, 0, lmp91000_i2c.addr);
+		if (pret == 0)
+		{
+			/* try a single status read */
+			uint8_t s = 0;
+			if (lmp91000_reg_read(LMP91000_REG_STATUS, &s) == 0)
+			{
+				lmp_ok = true;
+			}
+		}
+	}
+
+	/* Only two concise debug lines as requested: print to console and RTT ch0 */
+	char msg[48];
+	/* single RTT write with both status lines to avoid duplication */
+	char combined[96];
+	snprintk(combined, sizeof(combined), "ADS1220 %s\nLMP91000 %s\n", ads_ok ? "OK" : "FAIL", lmp_ok ? "OK" : "FAIL");
+	SEGGER_RTT_WriteString(0, combined);
+
+	/* Blink only failing-device LEDs: OK => LED off, FAIL => blink 500 ms */
+	const k_timeout_t blink_delay = K_MSEC(500);
+	bool led_blink_state = false;
+	bool led1_blink_state = false;
+	while (1)
+	{
+		if (!ads_ok)
+		{
+			led_blink_state = !led_blink_state;
+			(void)gpio_pin_set_dt(&led, led_blink_state ? 1 : 0);
+		}
+		else
+		{
+			(void)gpio_pin_set_dt(&led, 0);
+		}
+
+		if (led1.port != NULL)
+		{
+			if (!lmp_ok)
+			{
+				led1_blink_state = !led1_blink_state;
+				(void)gpio_pin_set_dt(&led1, led1_blink_state ? 1 : 0);
+			}
+			else
+			{
+				(void)gpio_pin_set_dt(&led1, 0);
+			}
+		}
+
+		k_msleep(500);
+	}
+	return 0;
+}

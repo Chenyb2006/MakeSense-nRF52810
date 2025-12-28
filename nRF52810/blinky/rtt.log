@@ -1,0 +1,231 @@
+*** Booting nRF Connect SDK v3.2.1-d8887f6f32df ***
+*** Using Zephyr OS v4.2.99-ec78104f1569 ***
+[RTT ch0] app boot
+[RTT ch0] boot wait 0
+[RTT ch0] boot wait 1
+[RTT ch0] boot wait 2
+[RTT ch0] boot wait 3
+[RTT ch0] boot wait 4
+[RTT ch0] boot wait 5
+[RTT ch0] boot wait 6
+[RTT ch0] boot wait 7
+[RTT ch0] boot wait 8
+[RTT ch0] boot wait 9
+[RTT ch0] boot wait 10
+[RTT ch0] boot wait 11
+[RTT ch0] boot wait 12
+[RTT ch0] boot wait 13
+[RTT ch0] boot wait 14
+[RTT ch0] boot wait 15
+[RTT ch0] boot wait 16
+[RTT ch0] boot wait 17
+[RTT ch0] boot wait 18
+[RTT ch0] boot wait 19
+ADS1220 smoke test start
+[00:00:04.004,302] [0m<inf> app: ADS1220 smoke test start[0m
+GPIO probe: P0.16=1 P0.20=0 (pull-up)
+[00:00:04.004,943] [0m<inf> app: GPIO probe: P0.16=1 P0.20=0 (pull-up)[0m
+ADS1220 DRDY=1 (active-low)
+[00:00:04.005,554] [0m<inf> app: ADS1220 DRDY=1 (active-low)[0m
+ADS1220 DRDY saw_low=1
+[00:00:04.016,235] [0m<inf> app: ADS1220 DRDY saw_low=1[0m
+ADS1220 RREG @dtfreq dummy00: 00 00 00 00
+[00:00:04.017,150] [0m<*** Booting nRF Connect SDK v3.2.1-d8887f6f32df ***
+*** Using Zephyr OS v4.2.99-ec78104f1569 ***
+[RTT ch0] app boot
+[RTT ch0] boot wait 0
+[RTT ch0] boot wait 1
+[RTT ch0] boot wait 2
+[RTT ch0] boot wait 3
+[RTT ch0] boot wait 4
+[RTT ch0] boot wait 5
+[RTT ch0] boot wait 7
+[RTT ch0] boot wait 8
+[RTT ch0] boot wait 9
+[RTT ch0] boot wait 10
+[RTT ch0] boot wait 11
+[RTT ch0] boot wait 12
+[RTT ch0] boot wait 13
+[RTT ch0] boot wait 14
+[RTT ch0] boot wait 15
+[RTT ch0] boot wait 16
+[RTT ch0] boot wait 17
+[RTT ch0] boot wait 18
+[RTT ch0] boot wait 19
+ADS1220 smoke test start
+[00:00:04.003,967] [0m<inf> app: ADS1220 smoke test start[0m
+GPIO probe: P0.16=1 P0.20=0 (pull-up)
+[00:00:04.004,608] [0m<inf> app: GPIO probe: P0.16=1 P0.20=0 (pull-up)[0m
+ADS1220 DRDY=1 (active-low)
+[00:00:04.005,218] [0m<inf> app: ADS1220 DRDY=1 (active-low)[0m
+ADS1220 DRDY saw_low=1
+[00:00:04.015,869] [0m<inf> app: ADS1220 DRDY saw_low=1[0m
+ADS1220 RREG @dtfreq dummy00: 00 00 00 00
+[00:00:04.016,662] [0m<inf> app: ADS1220 RREG @dtfreq dummy00: 00 00 00 00[0m
+ADS1220 RREG mode0 @125kHz: 80 00 00 00
+[00:00:04.018,005] [0m<inf> app: ADS1220 RREG mode0 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode1 @125kHz: 80 00 00 00
+[00:00:04.019,226] [0m<inf> app: ADS1220 RREG mode1 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode2 @125kHz: 80 00 00 00
+[00:00:04.020,446] [0m<inf> app: ADS1220 RREG mode2 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode3 @125kHz: 80 00 00 00
+[00:00:04.021,667] [0m<inf> app: ADS1220 RREG mode3 @125kHz: 80 00 00 00[0m
+INFO: regs all 00 can be default; doing WREG/RREG check
+INFO: regs all 00 can be default; doing WREG/RREG check
+[00:00:04.022,491] [0m<inf> app: INFO: regs all 00 can be default; doing WREG/RREG check[0m
+ADS1220 WREG reg0 wrote=01 wret=0
+ADS1220 RREG reg0 after WREG rret=0 read=01
+ADS1220 reg0 orig=00 wrote=01 read=01
+[00:00:04.025,939] [0m<inf> app: ADS1220 reg0 orig=00 wrote=01 read=01[0m
+ADS1220 WREG/RREG check OK
+ADS1220 WREG/RREG check OK
+[00:00:04.036,712] [0m<inf> app: ADS1220 WREG/RREG check OK[0m
+*** Booting nRF Connect SDK v3.2.1-d8887f6f32df ***
+*** Using Zephyr OS v4.2.99-ec78104f1569 ***
+[RTT ch0] app boot
+[RTT ch0] boot wait 0
+[RTT ch0] boot wait 1
+[RTT ch0] boot wait 2
+[RTT ch0] boot wait 3
+[RTT ch0] boot wait 4
+[RTT ch0] boot wait 5
+[RTT ch0] boot wait 6
+[RTT ch0] boot wait 7
+[RTT ch0] boot wait 8
+[RTT ch0] boot wait 9
+[RTT ch0] boot wait 10
+[RTT ch0] boot wait 14
+[RTT ch0] boot wait 15
+[RTT ch0] boot wait 16
+[RTT ch0] boot wait 17
+[RTT ch0] boot wait 18
+[RTT ch0] boot wait 19
+ADS1220 smoke test start
+[00:00:04.003,967] [0m<inf> app: ADS1220 smoke test start[0m
+GPIO probe: P0.16=1 P0.20=0 (pull-up)
+[00:00:04.004,577] [0m<inf> app: GPIO probe: P0.16=1 P0.20=0 (pull-up)[0m
+ADS1220 DRDY=1 (active-low)
+[00:00:04.005,218] [0m<inf> app: ADS1220 DRDY=1 (active-low)[0m
+ADS1220 DRDY saw_low=1
+[00:00:04.015,869] [0m<inf> app: ADS1220 DRDY saw_low=1[0m
+ADS1220 RREG @dtfreq dummy00: 00 00 00 00
+[00:00:04.016,662] [0m<inf> app: ADS1220 RREG @dtfreq dummy00: 00 00 00 00[0m
+ADS1220 RREG mode0 @125kHz: 80 00 00 00
+[00:00:04.018,005] [0m<inf> app: ADS1220 RREG mode0 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode1 @125kHz: 80 00 00 00
+[00:00:04.019,195] [0m<inf> app: ADS1220 RREG mode1 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode2 @125kHz: 80 00 00 00
+[00:00:04.020,416] [0m<inf> app: ADS1220 RREG mode2 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode3 @125kHz: 80 00 00 00
+[00:00:04.021,606] [0m<inf> app: ADS1220 RREG mode3 @125kHz: 80 00 00 00[0m
+INFO: regs all 00 can be default; doing WREG/RREG check
+INFO: regs all 00 can be default; doing WREG/RREG check
+[00:00:04.022,399] [0m<inf> app: INFO: regs all 00 can be default; doing WREG/RREG check[0m
+ADS1220 WREG reg0 wrote=01 wret=0
+ADS1220 RREG reg0 after WREG rret=0 read=01
+ADS1220 reg0 orig=00 wrote=01 read=01
+[00:00:04.025,817] [0m<inf> app: ADS1220 reg0 orig=00 wrote=01 read=01[0m
+ADS1220 WREG/RREG check OK
+ADS1220 WREG/RREG check OK
+[00:00:04.036,560] [0m<inf> app: ADS1220 WREG/RREG check OK[0m
+*** Booting nRF Connect SDK v3.2.1-d8887f6f32df ***
+*** Using Zephyr OS v4.2.99-ec78104f1569 ***
+[RTT ch0] app boot
+[RTT ch0] boot wait 0
+[RTT ch0] boot wait 1
+[RTT ch0] boot wait 2
+[RTT ch0] boot wait 3
+[RTT ch0] boot wait 4
+[RTT ch0] boot wait 6
+[RTT ch0] boot wait 7
+[RTT ch0] boot wait 8
+[RTT ch0] boot wait 9
+[RTT ch0] boot wait 10
+[RTT ch0] boot wait 11
+[RTT ch0] boot wait 12
+[RTT ch0] boot wait 13
+[RTT ch0] boot wait 14
+[RTT ch0] boot wait 15
+[RTT ch0] boot wait 16
+[RTT ch0] boot wait 17
+[RTT ch0] boot wait 18
+[RTT ch0] boot wait 19
+ADS1220 smoke test start
+[00:00:04.003,967] [0m<inf> app: ADS1220 smoke test start[0m
+GPIO probe: P0.16=1 P0.20=0 (pull-up)
+[00:00:04.004,577] [0m<inf> app: GPIO probe: P0.16=1 P0.20=0 (pull-up)[0m
+ADS1220 DRDY=1 (active-low)
+[00:00:04.005,218] [0m<inf> app: ADS1220 DRDY=1 (active-low)[0m
+ADS1220 DRDY saw_low=1
+[00:00:04.015,869] [0m<inf> app: ADS1220 DRDY saw_low=1[0m
+ADS1220 RREG @dtfreq dummy00: 00 00 00 00
+[00:00:04.016,662] [0m<inf> app: ADS1220 RREG @dtfreq dummy00: 00 00 00 00[0m
+ADS1220 RREG mode0 @125kHz: 80 00 00 00
+[00:00:04.018,005] [0m<inf> app: ADS1220 RREG mode0 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode1 @125kHz: 80 00 00 00
+[00:00:04.019,195] [0m<inf> app: ADS1220 RREG mode1 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode2 @125kHz: 80 00 00 00
+[00:00:04.020,385] [0m<inf> app: ADS1220 RREG mode2 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode3 @125kHz: 80 00 00 00
+[00:00:04.021,606] [0m<inf> app: ADS1220 RREG mode3 @125kHz: 80 00 00 00[0m
+INFO: regs all 00 can be default; doing WREG/RREG check
+INFO: regs all 00 can be default; doing WREG/RREG check
+[00:00:04.022,399] [0m<inf> app: INFO: regs all 00 can be default; doing WREG/RREG check[0m
+ADS1220 WREG reg0 wrote=01 wret=0
+ADS1220 RREG reg0 after WREG rret=0 read=01
+ADS1220 reg0 orig=00 wrote=01 read=01
+[00:00:04.025,817] [0m<inf> app: ADS1220 reg0 orig=00 wrote=01 read=01[0m
+ADS1220 WREG/RREG check OK
+ADS1220 WREG/RREG check OK
+[00:00:04.036,560] [0m<inf> app: ADS1220 WREG/RREG check OK[0m
+*** Booting nRF Connect SDK v3.2.1-d8887f6f32df ***
+*** Using Zephyr OS v4.2.99-ec78104f1569 ***
+[RTT ch0] app boot
+[RTT ch0] boot wait 0
+[RTT ch0] boot wait 1
+[RTT ch0] boot wait 2
+[RTT ch0] boot wait 3
+[RTT ch0] boot wait 4
+[RTT ch0] boot wait 5
+[RTT ch0] boot wait 6
+[RTT ch0] boot wait 7
+[RTT ch0] boot wait 8
+[RTT ch0] boot wait 9
+[RTT ch0] boot wait 10
+[RTT ch0] boot wait 11
+[RTT ch0] boot wait 12
+[RTT ch0] boot wait 13
+[RTT ch0] boot wait 14
+[RTT ch0] boot wait 15
+[RTT ch0] boot wait 16
+[RTT ch0] boot wait 17
+[RTT ch0] boot wait 18
+[RTT ch0] boot wait 19
+ADS1220 smoke test start
+[00:00:04.004,364] [0m<inf> app: ADS1220 smoke test start[0m
+GPIO probe: P0.16=1 P0.20=0 (pull-up)
+[00:00:04.005,004] [0m<inf> app: GPIO probe: P0.16=1 P0.20=0 (pull-up)[0m
+ADS1220 DRDY=1 (active-low)
+[00:00:04.005,615] [0m<inf> app: ADS1220 DRDY=1 (active-low)[0m
+ADS1220 DRDY saw_low=1
+[00:00:04.016,296] [0m<inf> app: ADS1220 DRDY saw_low=1[0m
+ADS1220 RREG @dtfreq dummy00: 00 00 00 00
+[00:00:04.017,211] [0m<inf> app: ADS1220 RREG @dtfreq dummy00: 00 00 00 00[0m
+ADS1220 RREG mode0 @125kHz: 80 00 00 00
+[00:00:04.018,432] [0m<inf> app: ADS1220 RREG mode0 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode1 @125kHz: 80 00 00 00
+[00:00:04.019,653] [0m<inf> app: ADS1220 RREG mode1 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode2 @125kHz: 80 00 00 00
+[00:00:04.020,843] [0m<inf> app: ADS1220 RREG mode2 @125kHz: 80 00 00 00[0m
+ADS1220 RREG mode3 @125kHz: 80 00 00 00
+[00:00:04.022,064] [0m<inf> app: ADS1220 RREG mode3 @125kHz: 80 00 00 00[0m
+INFO: regs all 00 can be default; doing WREG/RREG check
+INFO: regs all 00 can be default; doing WREG/RREG check
+[00:00:04.022,888] [0m<inf> app: INFO: regs all 00 can be default; doing WREG/RREG check[0m
+ADS1220 WREG reg0 wrote=01 wret=0
+ADS1220 RREG reg0 after WREG rret=0 read=01
+ADS1220 reg0 orig=00 wrote=01 read=01
+[00:00:04.026,336] [0m<inf> app: ADS1220 reg0 orig=00 wrote=01 read=01[0m
+ADS1220 WREG/RREG check OK
+ADS1220 WREG/RREG check OK
+[00:00:04.037,078] [0m<inf> app: ADS1220 WREG/RREG check OK[0m

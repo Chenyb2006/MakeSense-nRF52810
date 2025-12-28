@@ -1,0 +1,38 @@
+# Copyright (c) 2025
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Texas Instruments LMP91000 potentiostat AFE.
+
+compatible: "ti,lmp91000"
+
+include: [i2c-device.yaml]
+
+properties:
+  enable-gpios:
+    type: phandle-array
+    required: false
+    description: Optional enable pin for powering/enabling the AFE.
+
+  int-gpios:
+    type: phandle-array
+    required: false
+    description: Optional interrupt output GPIO.
+
+  tiacn:
+    type: int
+    required: false
+    default: 0
+    description: Value to write to TIACN register (0x10).
+
+  refcn:
+    type: int
+    required: false
+    default: 0
+    description: Value to write to REFCN register (0x11).
+
+  modecn:
+    type: int
+    required: false
+    default: 0
+    description: Value to write to MODECN register (0x12).

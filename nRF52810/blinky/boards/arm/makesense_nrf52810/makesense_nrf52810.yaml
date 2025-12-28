@@ -1,0 +1,10 @@
+identifier: makesense_nrf52810
+name: MakeSense nRF52810 (custom)
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+supported:
+  - gpio
+  - i2c
+  - spi

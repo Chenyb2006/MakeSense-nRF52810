@@ -1,0 +1,6 @@
+if BOARD_MAKESENSE_NRF52810
+
+config BOARD
+	default "makesense_nrf52810"
+
+endif

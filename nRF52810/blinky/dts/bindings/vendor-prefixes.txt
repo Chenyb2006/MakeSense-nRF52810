@@ -1,0 +1,4 @@
+# Project-local vendor prefixes
+# Format: <prefix><TAB or spaces><vendor name>
+
+makesense	MakeSense

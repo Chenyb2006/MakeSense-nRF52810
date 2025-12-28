@@ -1,0 +1,6 @@
+board:
+  name: makesense_nrf52810
+  full_name: MakeSense nRF52810 (custom)
+  vendor: makesense
+  socs:
+    - name: nrf52810
