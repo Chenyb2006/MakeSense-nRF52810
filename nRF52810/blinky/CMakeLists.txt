@@ -12,3 +12,5 @@ find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(MakeSense_nRF52810)
 
 target_sources(app PRIVATE src/main.c)
+zephyr_include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_sources(app PRIVATE src/lib/ads1220/ads1220.c)

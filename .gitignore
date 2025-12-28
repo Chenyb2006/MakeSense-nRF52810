@@ -48,3 +48,8 @@ venv/
 # Misc
 *.tmp
 *.bak
+
+# added to ignore all build outputs anywhere in tree
+**/build/
+/nRF52810/blinky/build/
+nRF52810/blinky/build/

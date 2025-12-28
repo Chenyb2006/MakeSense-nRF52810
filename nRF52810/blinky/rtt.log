@@ -1,231 +1,313 @@
-*** Booting nRF Connect SDK v3.2.1-d8887f6f32df ***
-*** Using Zephyr OS v4.2.99-ec78104f1569 ***
-[RTT ch0] app boot
-[RTT ch0] boot wait 0
-[RTT ch0] boot wait 1
-[RTT ch0] boot wait 2
-[RTT ch0] boot wait 3
-[RTT ch0] boot wait 4
-[RTT ch0] boot wait 5
-[RTT ch0] boot wait 6
-[RTT ch0] boot wait 7
-[RTT ch0] boot wait 8
-[RTT ch0] boot wait 9
-[RTT ch0] boot wait 10
-[RTT ch0] boot wait 11
-[RTT ch0] boot wait 12
-[RTT ch0] boot wait 13
-[RTT ch0] boot wait 14
-[RTT ch0] boot wait 15
-[RTT ch0] boot wait 16
-[RTT ch0] boot wait 17
-[RTT ch0] boot wait 18
-[RTT ch0] boot wait 19
-ADS1220 smoke test start
-[00:00:04.004,302] [0m<inf> app: ADS1220 smoke test start[0m
-GPIO probe: P0.16=1 P0.20=0 (pull-up)
-[00:00:04.004,943] [0m<inf> app: GPIO probe: P0.16=1 P0.20=0 (pull-up)[0m
-ADS1220 DRDY=1 (active-low)
-[00:00:04.005,554] [0m<inf> app: ADS1220 DRDY=1 (active-low)[0m
-ADS1220 DRDY saw_low=1
-[00:00:04.016,235] [0m<inf> app: ADS1220 DRDY saw_low=1[0m
-ADS1220 RREG @dtfreq dummy00: 00 00 00 00
-[00:00:04.017,150] [0m<*** Booting nRF Connect SDK v3.2.1-d8887f6f32df ***
-*** Using Zephyr OS v4.2.99-ec78104f1569 ***
-[RTT ch0] app boot
-[RTT ch0] boot wait 0
-[RTT ch0] boot wait 1
-[RTT ch0] boot wait 2
-[RTT ch0] boot wait 3
-[RTT ch0] boot wait 4
-[RTT ch0] boot wait 5
-[RTT ch0] boot wait 7
-[RTT ch0] boot wait 8
-[RTT ch0] boot wait 9
-[RTT ch0] boot wait 10
-[RTT ch0] boot wait 11
-[RTT ch0] boot wait 12
-[RTT ch0] boot wait 13
-[RTT ch0] boot wait 14
-[RTT ch0] boot wait 15
-[RTT ch0] boot wait 16
-[RTT ch0] boot wait 17
-[RTT ch0] boot wait 18
-[RTT ch0] boot wait 19
-ADS1220 smoke test start
-[00:00:04.003,967] [0m<inf> app: ADS1220 smoke test start[0m
-GPIO probe: P0.16=1 P0.20=0 (pull-up)
-[00:00:04.004,608] [0m<inf> app: GPIO probe: P0.16=1 P0.20=0 (pull-up)[0m
-ADS1220 DRDY=1 (active-low)
-[00:00:04.005,218] [0m<inf> app: ADS1220 DRDY=1 (active-low)[0m
-ADS1220 DRDY saw_low=1
-[00:00:04.015,869] [0m<inf> app: ADS1220 DRDY saw_low=1[0m
-ADS1220 RREG @dtfreq dummy00: 00 00 00 00
-[00:00:04.016,662] [0m<inf> app: ADS1220 RREG @dtfreq dummy00: 00 00 00 00[0m
-ADS1220 RREG mode0 @125kHz: 80 00 00 00
-[00:00:04.018,005] [0m<inf> app: ADS1220 RREG mode0 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode1 @125kHz: 80 00 00 00
-[00:00:04.019,226] [0m<inf> app: ADS1220 RREG mode1 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode2 @125kHz: 80 00 00 00
-[00:00:04.020,446] [0m<inf> app: ADS1220 RREG mode2 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode3 @125kHz: 80 00 00 00
-[00:00:04.021,667] [0m<inf> app: ADS1220 RREG mode3 @125kHz: 80 00 00 00[0m
-INFO: regs all 00 can be default; doing WREG/RREG check
-INFO: regs all 00 can be default; doing WREG/RREG check
-[00:00:04.022,491] [0m<inf> app: INFO: regs all 00 can be default; doing WREG/RREG check[0m
-ADS1220 WREG reg0 wrote=01 wret=0
-ADS1220 RREG reg0 after WREG rret=0 read=01
-ADS1220 reg0 orig=00 wrote=01 read=01
-[00:00:04.025,939] [0m<inf> app: ADS1220 reg0 orig=00 wrote=01 read=01[0m
-ADS1220 WREG/RREG check OK
-ADS1220 WREG/RREG check OK
-[00:00:04.036,712] [0m<inf> app: ADS1220 WREG/RREG check OK[0m
-*** Booting nRF Connect SDK v3.2.1-d8887f6f32df ***
-*** Using Zephyr OS v4.2.99-ec78104f1569 ***
-[RTT ch0] app boot
-[RTT ch0] boot wait 0
-[RTT ch0] boot wait 1
-[RTT ch0] boot wait 2
-[RTT ch0] boot wait 3
-[RTT ch0] boot wait 4
-[RTT ch0] boot wait 5
-[RTT ch0] boot wait 6
-[RTT ch0] boot wait 7
-[RTT ch0] boot wait 8
-[RTT ch0] boot wait 9
-[RTT ch0] boot wait 10
-[RTT ch0] boot wait 14
-[RTT ch0] boot wait 15
-[RTT ch0] boot wait 16
-[RTT ch0] boot wait 17
-[RTT ch0] boot wait 18
-[RTT ch0] boot wait 19
-ADS1220 smoke test start
-[00:00:04.003,967] [0m<inf> app: ADS1220 smoke test start[0m
-GPIO probe: P0.16=1 P0.20=0 (pull-up)
-[00:00:04.004,577] [0m<inf> app: GPIO probe: P0.16=1 P0.20=0 (pull-up)[0m
-ADS1220 DRDY=1 (active-low)
-[00:00:04.005,218] [0m<inf> app: ADS1220 DRDY=1 (active-low)[0m
-ADS1220 DRDY saw_low=1
-[00:00:04.015,869] [0m<inf> app: ADS1220 DRDY saw_low=1[0m
-ADS1220 RREG @dtfreq dummy00: 00 00 00 00
-[00:00:04.016,662] [0m<inf> app: ADS1220 RREG @dtfreq dummy00: 00 00 00 00[0m
-ADS1220 RREG mode0 @125kHz: 80 00 00 00
-[00:00:04.018,005] [0m<inf> app: ADS1220 RREG mode0 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode1 @125kHz: 80 00 00 00
-[00:00:04.019,195] [0m<inf> app: ADS1220 RREG mode1 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode2 @125kHz: 80 00 00 00
-[00:00:04.020,416] [0m<inf> app: ADS1220 RREG mode2 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode3 @125kHz: 80 00 00 00
-[00:00:04.021,606] [0m<inf> app: ADS1220 RREG mode3 @125kHz: 80 00 00 00[0m
-INFO: regs all 00 can be default; doing WREG/RREG check
-INFO: regs all 00 can be default; doing WREG/RREG check
-[00:00:04.022,399] [0m<inf> app: INFO: regs all 00 can be default; doing WREG/RREG check[0m
-ADS1220 WREG reg0 wrote=01 wret=0
-ADS1220 RREG reg0 after WREG rret=0 read=01
-ADS1220 reg0 orig=00 wrote=01 read=01
-[00:00:04.025,817] [0m<inf> app: ADS1220 reg0 orig=00 wrote=01 read=01[0m
-ADS1220 WREG/RREG check OK
-ADS1220 WREG/RREG check OK
-[00:00:04.036,560] [0m<inf> app: ADS1220 WREG/RREG check OK[0m
-*** Booting nRF Connect SDK v3.2.1-d8887f6f32df ***
-*** Using Zephyr OS v4.2.99-ec78104f1569 ***
-[RTT ch0] app boot
-[RTT ch0] boot wait 0
-[RTT ch0] boot wait 1
-[RTT ch0] boot wait 2
-[RTT ch0] boot wait 3
-[RTT ch0] boot wait 4
-[RTT ch0] boot wait 6
-[RTT ch0] boot wait 7
-[RTT ch0] boot wait 8
-[RTT ch0] boot wait 9
-[RTT ch0] boot wait 10
-[RTT ch0] boot wait 11
-[RTT ch0] boot wait 12
-[RTT ch0] boot wait 13
-[RTT ch0] boot wait 14
-[RTT ch0] boot wait 15
-[RTT ch0] boot wait 16
-[RTT ch0] boot wait 17
-[RTT ch0] boot wait 18
-[RTT ch0] boot wait 19
-ADS1220 smoke test start
-[00:00:04.003,967] [0m<inf> app: ADS1220 smoke test start[0m
-GPIO probe: P0.16=1 P0.20=0 (pull-up)
-[00:00:04.004,577] [0m<inf> app: GPIO probe: P0.16=1 P0.20=0 (pull-up)[0m
-ADS1220 DRDY=1 (active-low)
-[00:00:04.005,218] [0m<inf> app: ADS1220 DRDY=1 (active-low)[0m
-ADS1220 DRDY saw_low=1
-[00:00:04.015,869] [0m<inf> app: ADS1220 DRDY saw_low=1[0m
-ADS1220 RREG @dtfreq dummy00: 00 00 00 00
-[00:00:04.016,662] [0m<inf> app: ADS1220 RREG @dtfreq dummy00: 00 00 00 00[0m
-ADS1220 RREG mode0 @125kHz: 80 00 00 00
-[00:00:04.018,005] [0m<inf> app: ADS1220 RREG mode0 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode1 @125kHz: 80 00 00 00
-[00:00:04.019,195] [0m<inf> app: ADS1220 RREG mode1 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode2 @125kHz: 80 00 00 00
-[00:00:04.020,385] [0m<inf> app: ADS1220 RREG mode2 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode3 @125kHz: 80 00 00 00
-[00:00:04.021,606] [0m<inf> app: ADS1220 RREG mode3 @125kHz: 80 00 00 00[0m
-INFO: regs all 00 can be default; doing WREG/RREG check
-INFO: regs all 00 can be default; doing WREG/RREG check
-[00:00:04.022,399] [0m<inf> app: INFO: regs all 00 can be default; doing WREG/RREG check[0m
-ADS1220 WREG reg0 wrote=01 wret=0
-ADS1220 RREG reg0 after WREG rret=0 read=01
-ADS1220 reg0 orig=00 wrote=01 read=01
-[00:00:04.025,817] [0m<inf> app: ADS1220 reg0 orig=00 wrote=01 read=01[0m
-ADS1220 WREG/RREG check OK
-ADS1220 WREG/RREG check OK
-[00:00:04.036,560] [0m<inf> app: ADS1220 WREG/RREG check OK[0m
-*** Booting nRF Connect SDK v3.2.1-d8887f6f32df ***
-*** Using Zephyr OS v4.2.99-ec78104f1569 ***
-[RTT ch0] app boot
-[RTT ch0] boot wait 0
-[RTT ch0] boot wait 1
-[RTT ch0] boot wait 2
-[RTT ch0] boot wait 3
-[RTT ch0] boot wait 4
-[RTT ch0] boot wait 5
-[RTT ch0] boot wait 6
-[RTT ch0] boot wait 7
-[RTT ch0] boot wait 8
-[RTT ch0] boot wait 9
-[RTT ch0] boot wait 10
-[RTT ch0] boot wait 11
-[RTT ch0] boot wait 12
-[RTT ch0] boot wait 13
-[RTT ch0] boot wait 14
-[RTT ch0] boot wait 15
-[RTT ch0] boot wait 16
-[RTT ch0] boot wait 17
-[RTT ch0] boot wait 18
-[RTT ch0] boot wait 19
-ADS1220 smoke test start
-[00:00:04.004,364] [0m<inf> app: ADS1220 smoke test start[0m
-GPIO probe: P0.16=1 P0.20=0 (pull-up)
-[00:00:04.005,004] [0m<inf> app: GPIO probe: P0.16=1 P0.20=0 (pull-up)[0m
-ADS1220 DRDY=1 (active-low)
-[00:00:04.005,615] [0m<inf> app: ADS1220 DRDY=1 (active-low)[0m
-ADS1220 DRDY saw_low=1
-[00:00:04.016,296] [0m<inf> app: ADS1220 DRDY saw_low=1[0m
-ADS1220 RREG @dtfreq dummy00: 00 00 00 00
-[00:00:04.017,211] [0m<inf> app: ADS1220 RREG @dtfreq dummy00: 00 00 00 00[0m
-ADS1220 RREG mode0 @125kHz: 80 00 00 00
-[00:00:04.018,432] [0m<inf> app: ADS1220 RREG mode0 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode1 @125kHz: 80 00 00 00
-[00:00:04.019,653] [0m<inf> app: ADS1220 RREG mode1 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode2 @125kHz: 80 00 00 00
-[00:00:04.020,843] [0m<inf> app: ADS1220 RREG mode2 @125kHz: 80 00 00 00[0m
-ADS1220 RREG mode3 @125kHz: 80 00 00 00
-[00:00:04.022,064] [0m<inf> app: ADS1220 RREG mode3 @125kHz: 80 00 00 00[0m
-INFO: regs all 00 can be default; doing WREG/RREG check
-INFO: regs all 00 can be default; doing WREG/RREG check
-[00:00:04.022,888] [0m<inf> app: INFO: regs all 00 can be default; doing WREG/RREG check[0m
-ADS1220 WREG reg0 wrote=01 wret=0
-ADS1220 RREG reg0 after WREG rret=0 read=01
-ADS1220 reg0 orig=00 wrote=01 read=01
-[00:00:04.026,336] [0m<inf> app: ADS1220 reg0 orig=00 wrote=01 read=01[0m
-ADS1220 WREG/RREG check OK
-ADS1220 WREG/RREG check OK
-[00:00:04.037,078] [0m<inf> app: ADS1220 WREG/RREG check OK[0m
+[00:20:51.563,446] [0m<inf> app: ADS sample raw=-722 uv=-215[0m
+[00:20:52.569,946] [0m<inf> app: ADS sample raw=-782 uv=-233[0m
+[00:20:53.576,446] [0m<inf> app: ADS sample raw=-892 uv=-265[0m
+[00:20:54.582,916] [0m<inf> app: ADS sample raw=-743 uv=-221[0m
+[00:20:55.589,416] [0m<inf> app: ADS sample raw=-673 uv=-200[0m
+[00:20:56.595,916] [0m<inf> app: ADS sample raw=-694 uv=-206[0m
+[00:20:57.602,416] [0m<inf> app: ADS sample raw=-664 uv=-197[0m
+[00:20:58.608,886] [0m<inf> app: ADS sample raw=-462 uv=-137[0m
+[00:20:59.615,386] [0m<inf> app: ADS sample raw=-517 uv=-154[0m
+[00:21:00.621,887] [0m<inf> app: ADS sample raw=-518 uv=-154[0m
+[00:21:01.628,387] [0m<inf> app: ADS sample raw=-471 uv=-140[0m
+[00:21:02.634,857] [0m<inf> app: ADS sample raw=-417 uv=-124[0m
+[00:21:03.641,357] [0m<inf> app: ADS sample raw=-476 uv=-141[0m
+[00:21:04.647,857] [0m<inf> app: ADS sample raw=-299 uv=-89[0m
+[00:21:05.654,357] [0m<inf> app: ADS sample raw=-309 uv=-92[0m
+[00:21:06.660,827] [0m<inf> app: ADS sample raw=-329 uv=-98[0m
+[00:21:07.667,327] [0m<inf> app: ADS sample raw=-274 uv=-81[0m
+[00:21:08.673,828] [0m<inf> app: ADS sample raw=-285 uv=-84[0m
+[00:21:09.680,328] [0m<inf> app: ADS sample raw=-197 uv=-58[0m
+[00:21:10.686,798] [0m<inf> app: ADS sample raw=-63 uv=-18[0m
+[00:21:11.693,298] [0m<inf> app: ADS sample raw=-165 uv=-49[0m
+[00:21:12.699,798] [0m<inf> app: ADS sample raw=-104 uv=-30[0m
+[00:21:13.706,298] [0m<inf> app: ADS sample raw=40 uv=11[0m
+[00:21:14.712,768] [0m<inf> app: ADS sample raw=-80 uv=-23[0m
+[00:21:15.719,268] [0m<inf> app: ADS sample raw=-2 uv=0[0m
+[00:21:16.719,726] [0m<inf> app: ADS1220: periodic recalibration triggered[0m
+[00:21:16.960,906] [0m<inf> ads1220: ADS1220 calibration done: samples=32 avg_code=75232 offset_uv=22420[0m
+[00:21:16.961,517] [0m<inf> app: ADS1220: recalibration OK[0m
+[00:21:16.967,926] [0m<inf> app: ADS sample raw=-1683 uv=-501[0m
+[00:21:17.974,456] [0m<inf> app: ADS sample raw=-2649 uv=-789[0m
+[00:21:18.980,957] [0m<inf> app: ADS sample raw=-2467 uv=-735[0m
+[00:21:19.987,457] [0m<inf> app: ADS sample raw=-2421 uv=-721[0m
+[00:21:20.993,957] [0m<inf> app: ADS sample raw=-2319 uv=-691[0m
+[00:21:22.000,457] [0m<inf> app: ADS sample raw=-2302 uv=-686[0m
+[00:21:23.006,958] [0m<inf> app: ADS sample raw=-2279 uv=-679[0m
+[00:21:24.013,458] [0m<inf> app: ADS sample raw=-2107 uv=-627[0m
+[00:21:25.019,958] [0m<inf> app: ADS sample raw=-2070 uv=-616[0m
+[00:21:26.026,458] [0m<inf> app: ADS sample raw=-2247 uv=-669[0m
+[00:21:27.032,958] [0m<inf> app: ADS sample raw=-1985 uv=-591[0m
+[00:21:28.039,459] [0m<inf> app: ADS sample raw=-2019 uv=-601[0m
+[00:21:29.045,959] [0m<inf> app: ADS sample raw=-1894 uv=-564[0m
+[00:21:30.052,459] [0m<inf> app: ADS sample raw=-1796 uv=-535[0m
+[00:21:31.058,959] [0m<inf> app: ADS sample raw=-1914 uv=-570[0m
+[00:21:32.065,460] [0m<inf> app: ADS sample raw=-1814 uv=-540[0m
+[00:21:33.071,960] [0m<inf> app: ADS sample raw=-1653 uv=-492[0m
+[00:21:34.078,460] [0m<inf> app: ADS sample raw=-1633 uv=-486[0m
+[00:21:35.084,960] [0m<inf> app: ADS sample raw=-1673 uv=-498[0m
+[00:21:36.091,461] [0m<inf> app: ADS sample raw=-1449 uv=-431[0m
+[00:21:37.097,961] [0m<inf> app: ADS sample raw=-1460 uv=-435[0m
+[00:21:38.104,461] [0m<inf> app: ADS sample raw=-1446 uv=-430[0m
+[00:21:39.110,961] [0m<inf> app: ADS sample raw=-1293 uv=-385[0m
+[00:21:40.117,462] [0m<inf> app: ADS sample raw=-1422 uv=-423[0m
+[00:21:41.123,962] [0m<inf> app: ADS sample raw=-1331 uv=-396[0m
+[00:21:42.130,462] [0m<inf> app: ADS sample raw=-1133 uv=-337[0m
+[00:21:43.136,962] [0m<inf> app: ADS sample raw=-1285 uv=-382[0m
+[00:21:44.143,463] [0m<inf> app: ADS sample raw=-1323 uv=-394[0m
+[00:21:45.149,963] [0m<inf> app: ADS sample raw=-1010 uv=-301[0m
+[00:21:46.156,463] [0m<inf> app: ADS sample raw=-1141 uv=-340[0m
+[00:21:47.162,963] [0m<inf> app: ADS sample raw=-1157 uv=-344[0m
+[00:21:48.169,464] [0m<inf> app: ADS sample raw=-943 uv=-281[0m
+[00:21:49.175,964] [0m<inf> app: ADS sample raw=-1022 uv=-304[0m
+[00:21:50.182,464] [0m<inf> app: ADS sample raw=-840 uv=-250[0m
+[00:21:51.188,964] [0m<inf> app: ADS sample raw=-757 uv=-225[0m
+[00:21:52.195,465] [0m<inf> app: ADS sample raw=-764 uv=-227[0m
+[00:21:53.201,965] [0m<inf> app: ADS sample raw=-896 uv=-267[0m
+[00:21:54.208,465] [0m<inf> app: ADS sample raw=-723 uv=-215[0m
+[00:21:55.214,965] [0m<inf> app: ADS sample raw=-785 uv=-233[0m
+[00:21:56.221,466] [0m<inf> app: ADS sample raw=-751 uv=-223[0m
+[00:21:57.227,966] [0m<inf> app: ADS sample raw=-711 uv=-211[0m
+[00:21:58.234,466] [0m<inf> app: ADS sample raw=-538 uv=-160[0m
+[00:21:59.240,966] [0m<inf> app: ADS sample raw=-695 uv=-207[0m
+[00:22:00.247,467] [0m<inf> app: ADS sample raw=-546 uv=-162[0m
+[00:22:01.253,967] [0m<inf> app: ADS sample raw=-403 uv=-120[0m
+[00:22:02.260,467] [0m<inf> app: ADS sample raw=-473 uv=-140[0m
+[00:22:03.266,967] [0m<inf> app: ADS sample raw=-309 uv=-92[0m
+[00:22:04.273,468] [0m<inf> app: ADS sample raw=-286 uv=-85[0m
+[00:22:05.279,968] [0m<inf> app: ADS sample raw=-357 uv=-106[0m
+[00:22:06.286,468] [0m<inf> app: ADS sample raw=-335 uv=-99[0m
+[00:22:07.292,968] [0m<inf> app: ADS sample raw=-225 uv=-67[0m
+[00:22:08.299,468] [0m<inf> app: ADS sample raw=-120 uv=-35[0m
+[00:22:09.305,969] [0m<inf> app: ADS sample raw=-181 uv=-53[0m
+[00:22:10.312,469] [0m<inf> app: ADS sample raw=-148 uv=-44[0m
+[00:22:11.318,969] [0m<inf> app: ADS sample raw=-42 uv=-12[0m
+[00:22:12.325,469] [0m<inf> app: ADS sample raw=-40 uv=-11[0m
+[00:22:13.331,970] [0m<inf> app: ADS sample raw=-139 uv=-41[0m
+[00:22:14.338,470] [0m<inf> app: ADS sample raw=48 uv=14[0m
+[00:22:15.344,940] [0m<inf> app: ADS sample raw=145 uv=43[0m
+[00:22:16.351,440] [0m<inf> app: ADS sample raw=102 uv=30[0m
+[00:22:17.351,928] [0m<inf> app: ADS1220: periodic recalibration triggered[0m
+[00:22:17.593,109] [0m<inf> ads1220: ADS1220 calibration done: samples=32 avg_code=75315 offset_uv=22445[0m
+[00:22:17.593,719] [0m<inf> app: ADS1220: recalibration OK[0m
+[00:22:17.600,128] [0m<inf> app: ADS sample raw=-1584 uv=-472[0m
+[00:22:18.606,658] [0m<inf> app: ADS sample raw=-2414 uv=-719[0m
+[00:22:19.613,159] [0m<inf> app: ADS sample raw=-2540 uv=-756[0m
+[00:22:20.619,659] [0m<inf> app: ADS sample raw=-2528 uv=-753[0m
+[00:22:21.626,159] [0m<inf> app: ADS sample raw=-2295 uv=-683[0m
+[00:22:22.632,659] [0m<inf> app: ADS sample raw=-2330 uv=-694[0m
+[00:22:23.639,160] [0m<inf> app: ADS sample raw=-2256 uv=-672[0m
+[00:22:24.645,660] [0m<inf> app: ADS sample raw=-2122 uv=-632[0m
+[00:22:25.652,160] [0m<inf> app: ADS sample raw=-2220 uv=-661[0m
+[00:22:26.658,660] [0m<inf> app: ADS sample raw=-2238 uv=-666[0m
+[00:22:27.665,161] [0m<inf> app: ADS sample raw=-1999 uv=-595[0m
+[00:22:28.671,661] [0m<inf> app: ADS sample raw=-1924 uv=-573[0m
+[00:22:29.678,161] [0m<inf> app: ADS sample raw=-1868 uv=-556[0m
+[00:22:30.684,661] [0m<inf> app: ADS sample raw=-1759 uv=-524[0m
+[00:22:31.691,162] [0m<inf> app: ADS sample raw=-1799 uv=-536[0m
+[00:22:32.697,662] [0m<inf> app: ADS sample raw=-1739 uv=-518[0m
+[00:22:33.704,162] [0m<inf> app: ADS sample raw=-1660 uv=-494[0m
+[00:22:34.710,632] [0m<inf> app: ADS sample raw=-1611 uv=-480[0m
+[00:22:35.717,132] [0m<inf> app: ADS sample raw=-1628 uv=-485[0m
+[00:22:36.723,632] [0m<inf> app: ADS sample raw=-1485 uv=-442[0m
+[00:22:37.730,133] [0m<inf> app: ADS sample raw=-1544 uv=-460[0m
+[00:22:38.736,602] [0m<inf> app: ADS sample raw=-1411 uv=-420[0m
+[00:22:39.743,103] [0m<inf> app: ADS sample raw=-1408 uv=-419[0m
+[00:22:40.749,603] [0m<inf> app: ADS sample raw=-1428 uv=-425[0m
+[00:22:41.756,103] [0m<inf> app: ADS sample raw=-1284 uv=-382[0m
+[00:22:42.762,573] [0m<inf> app: ADS sample raw=-1292 uv=-385[0m
+[00:22:43.769,073] [0m<inf> app: ADS sample raw=-1268 uv=-377[0m
+[00:22:44.775,573] [0m<inf> app: ADS sample raw=-1114 uv=-331[0m
+[00:22:45.782,073] [0m<inf> app: ADS sample raw=-1191 uv=-354[0m
+[00:22:46.788,543] [0m<inf> app: ADS sample raw=-1126 uv=-335[0m
+[00:22:47.795,043] [0m<inf> app: ADS sample raw=-1063 uv=-316[0m
+[00:22:48.801,544] [0m<inf> app: ADS sample raw=-1044 uv=-311[0m
+[00:22:49.808,044] [0m<inf> app: ADS sample raw=-971 uv=-289[0m
+[00:22:50.814,514] [0m<inf> app: ADS sample raw=-903 uv=-269[0m
+[00:22:51.821,014] [0m<inf> app: ADS sample raw=-970 uv=-289[0m
+[00:22:52.827,514] [0m<inf> app: ADS sample raw=-771 uv=-229[0m
+[00:22:53.834,014] [0m<inf> app: ADS sample raw=-809 uv=-241[0m
+[00:22:54.840,484] [0m<inf> app: ADS sample raw=-801 uv=-238[0m
+[00:22:55.846,984] [0m<inf> app: ADS sample raw=-674 uv=-200[0m
+[00:22:56.853,485] [0m<inf> app: ADS sample raw=-633 uv=-188[0m
+[00:22:57.859,985] [0m<inf> app: ADS sample raw=-713 uv=-212[0m
+[00:22:58.866,455] [0m<inf> app: ADS sample raw=-490 uv=-146[0m
+[00:22:59.872,955] [0m<inf> app: ADS sample raw=-644 uv=-191[0m
+[00:23:00.879,455] [0m<inf> app: ADS sample raw=-527 uv=-157[0m
+[00:23:01.885,955] [0m<inf> app: ADS sample raw=-371 uv=-110[0m
+[00:23:02.892,425] [0m<inf> app: ADS sample raw=-483 uv=-143[0m
+[00:23:03.898,925] [0m<inf> app: ADS sample raw=-380 uv=-113[0m
+[00:23:04.905,426] [0m<inf> app: ADS sample raw=-352 uv=-104[0m
+[00:23:05.911,926] [0m<inf> app: ADS sample raw=-441 uv=-131[0m
+[00:23:06.918,395] [0m<inf> app: ADS sample raw=-238 uv=-70[0m
+[00:23:07.924,896] [0m<inf> app: ADS sample raw=-162 uv=-48[0m
+[00:23:08.931,396] [0m<inf> app: ADS sample raw=-271 uv=-80[0m
+[00:23:09.937,896] [0m<inf> app: ADS sample raw=-189 uv=-56[0m
+[00:23:10.944,366] [0m<inf> app: ADS sample raw=-179 uv=-53[0m
+[00:23:11.950,866] [0m<inf> app: ADS sample raw=-124 uv=-36[0m
+[00:23:12.957,366] [0m<inf> app: ADS sample raw=-45 uv=-13[0m
+[00:23:13.963,867] [0m<inf> app: ADS sample raw=27 uv=8[0m
+[00:23:14.970,306] [0m<inf> app: ADS sample raw=-121 uv=-36[0m
+[00:23:15.976,806] [0m<inf> app: ADS sample raw=24 uv=7[0m
+[00:23:16.983,276] [0m<inf> app: ADS sample raw=-3 uv=0[0m
+[00:23:17.983,734] [0m<inf> app: ADS1220: periodic recalibration triggered[0m
+[00:23:18.224,914] [0m<inf> ads1220: ADS1220 calibration done: samples=32 avg_code=75368 offset_uv=22461[0m
+[00:23:18.225,524] [0m<inf> app: ADS1220: recalibration OK[0m
+[00:23:18.231,933] [0m<inf> app: ADS sample raw=-1687 uv=-502[0m
+[00:23:19.238,433] [0m<inf> app: ADS sample raw=-2493 uv=-742[0m
+[00:23:20.244,934] [0m<inf> app: ADS sample raw=-2556 uv=-761[0m
+[00:23:21.251,434] [0m<inf> app: ADS sample raw=-2472 uv=-736[0m
+[00:23:22.257,934] [0m<inf> app: ADS sample raw=-2348 uv=-699[0m
+[00:23:23.264,434] [0m<inf> app: ADS sample raw=-2377 uv=-708[0m
+[00:23:24.270,935] [0m<inf> app: ADS sample raw=-2191 uv=-652[0m
+[00:23:25.277,435] [0m<inf> app: ADS sample raw=-2066 uv=-615[0m
+[00:23:26.283,935] [0m<inf> app: ADS sample raw=-2250 uv=-670[0m
+[00:23:27.290,435] [0m<inf> app: ADS sample raw=-2133 uv=-635[0m
+[00:23:28.296,936] [0m<inf> app: ADS sample raw=-1923 uv=-573[0m
+[00:23:29.303,436] [0m<inf> app: ADS sample raw=-1960 uv=-584[0m
+[00:23:30.309,936] [0m<inf> app: ADS sample raw=-1975 uv=-588[0m
+[00:23:31.316,436] [0m<inf> app: ADS sample raw=-1869 uv=-557[0m
+[00:23:32.322,937] [0m<inf> app: ADS sample raw=-1767 uv=-526[0m
+[00:23:33.329,437] [0m<inf> app: ADS sample raw=-1733 uv=-516[0m
+[00:23:34.335,937] [0m<inf> app: ADS sample raw=-1768 uv=-526[0m
+[00:23:35.342,437] [0m<inf> app: ADS sample raw=-1518 uv=-452[0m
+[00:23:36.348,937] [0m<inf> app: ADS sample raw=-1685 uv=-502[0m
+[00:23:37.355,438] [0m<inf> app: ADS sample raw=-1667 uv=-496[0m
+[00:23:38.361,938] [0m<inf> app: ADS sample raw=-1514 uv=-451[0m
+[00:23:39.368,438] [0m<inf> app: ADS sample raw=-1459 uv=-434[0m
+[00:23:40.374,938] [0m<inf> app: ADS sample raw=-1564 uv=-466[0m
+[00:23:41.381,439] [0m<inf> app: ADS sample raw=-1460 uv=-435[0m
+[00:23:42.387,939] [0m<inf> app: ADS sample raw=-1144 uv=-340[0m
+[00:23:43.394,439] [0m<inf> app: ADS sample raw=-1298 uv=-386[0m
+[00:23:44.400,939] [0m<inf> app: ADS sample raw=-1315 uv=-391[0m
+[00:23:45.407,440] [0m<inf> app: ADS sample raw=-1252 uv=-373[0m
+[00:23:46.413,940] [0m<inf> app: ADS sample raw=-1026 uv=-305[0m
+[00:23:47.420,440] [0m<inf> app: ADS sample raw=-1177 uv=-350[0m
+[00:23:48.426,940] [0m<inf> app: ADS sample raw=-1021 uv=-304[0m
+[00:23:49.433,441] [0m<inf> app: ADS sample raw=-923 uv=-275[0m
+[00:23:50.439,941] [0m<inf> app: ADS sample raw=-983 uv=-292[0m
+[00:23:51.446,441] [0m<inf> app: ADS sample raw=-959 uv=-285[0m
+[00:23:52.452,941] [0m<inf> app: ADS sample raw=-887 uv=-264[0m
+[00:23:53.459,442] [0m<inf> app: ADS sample raw=-821 uv=-244[0m
+[00:23:54.465,942] [0m<inf> app: ADS sample raw=-937 uv=-279[0m
+[00:23:55.472,442] [0m<inf> app: ADS sample raw=-864 uv=-257[0m
+[00:23:56.478,942] [0m<inf> app: ADS sample raw=-708 uv=-211[0m
+[00:23:57.485,443] [0m<inf> app: ADS sample raw=-850 uv=-253[0m
+[00:23:58.491,943] [0m<inf> app: ADS sample raw=-641 uv=-191[0m
+[00:23:59.498,443] [0m<inf> app: ADS sample raw=-594 uv=-177[0m
+[00:24:00.504,943] [0m<inf> app: ADS sample raw=-622 uv=-185[0m
+[00:24:01.511,444] [0m<inf> app: ADS sample raw=-448 uv=-133[0m
+[00:24:02.517,944] [0m<inf> app: ADS sample raw=-463 uv=-137[0m
+[00:24:03.524,444] [0m<inf> app: ADS sample raw=-542 uv=-161[0m
+[00:24:04.530,944] [0m<inf> app: ADS sample raw=-471 uv=-140[0m
+[00:24:05.537,445] [0m<inf> app: ADS sample raw=-341 uv=-101[0m
+[00:24:06.543,945] [0m<inf> app: ADS sample raw=-393 uv=-117[0m
+[00:24:07.550,445] [0m<inf> app: ADS sample raw=-418 uv=-124[0m
+[00:24:08.556,945] [0m<inf> app: ADS sample raw=-184 uv=-54[0m
+[00:24:09.563,446] [0m<inf> app: ADS sample raw=-459 uv=-136[0m
+[00:24:10.569,946] [0m<inf> app: ADS sample raw=-199 uv=-59[0m
+[00:24:11.576,446] [0m<inf> app: ADS sample raw=-155 uv=-46[0m
+[00:24:12.582,946] [0m<inf> app: ADS sample raw=-329 uv=-98[0m
+[00:24:13.589,447] [0m<inf> app: ADS sample raw=34 uv=10[0m
+[00:24:14.595,947] [0m<inf> app: ADS sample raw=-209 uv=-62[0m
+[00:24:15.602,447] [0m<inf> app: ADS sample raw=-63 uv=-18[0m
+[00:24:16.608,947] [0m<inf> app: ADS sample raw=87 uv=25[0m
+[00:24:17.615,447] [0m<inf> app: ADS sample raw=-50 uv=-14[0m
+[00:24:18.615,936] [0m<inf> app: ADS1220: periodic recalibration triggered[0m
+[00:24:18.857,116] [0m<inf> ads1220: ADS1220 calibration done: samples=32 avg_code=75414 offset_uv=22475[0m
+[00:24:18.857,727] [0m<inf> app: ADS1220: recalibration OK[0m
+[00:24:18.864,135] [0m<inf> app: ADS sample raw=-1658 uv=-494[0m
+[00:24:19.870,635] [0m<inf> app: ADS sample raw=-2556 uv=-761[0m
+[00:24:20.877,136] [0m<inf> app: ADS sample raw=-2571 uv=-766[0m
+[00:24:21.883,636] [0m<inf> app: ADS sample raw=-2309 uv=-688[0m
+[00:24:22.890,136] [0m<inf> app: ADS sample raw=-2525 uv=-752[0m
+[00:24:23.896,636] [0m<inf> app: ADS sample raw=-2327 uv=-693[0m
+[00:24:24.903,137] [0m<inf> app: ADS sample raw=-2144 uv=-638[0m
+[00:24:25.909,637] [0m<inf> app: ADS sample raw=-2265 uv=-675[0m
+[00:24:26.916,137] [0m<inf> app: ADS sample raw=-2186 uv=-651[0m
+[00:24:27.922,637] [0m<inf> app: ADS sample raw=-2081 uv=-620[0m
+[00:24:28.929,138] [0m<inf> app: ADS sample raw=-2176 uv=-648[0m
+[00:24:29.935,638] [0m<inf> app: ADS sample raw=-1952 uv=-581[0m
+[00:24:30.942,138] [0m<inf> app: ADS sample raw=-1947 uv=-580[0m
+[00:24:31.948,638] [0m<inf> app: ADS sample raw=-1995 uv=-594[0m
+[00:24:32.955,139] [0m<inf> app: ADS sample raw=-1834 uv=-546[0m
+[00:24:33.961,639] [0m<inf> app: ADS sample raw=-1848 uv=-550[0m
+[00:24:34.968,109] [0m<inf> app: ADS sample raw=-1744 uv=-519[0m
+[00:24:35.974,609] [0m<inf> app: ADS sample raw=-1520 uv=-452[0m
+[00:24:36.981,109] [0m<inf> app: ADS sample raw=-1696 uv=-505[0m
+[00:24:37.987,609] [0m<inf> app: ADS sample raw=-1483 uv=-441[0m
+[00:24:38.994,079] [0m<inf> app: ADS sample raw=-1466 uv=-436[0m
+[00:24:40.000,579] [0m<inf> app: ADS sample raw=-1506 uv=-448[0m
+[00:24:41.007,080] [0m<inf> app: ADS sample raw=-1518 uv=-452[0m
+[00:24:42.013,580] [0m<inf> app: ADS sample raw=-1349 uv=-402[0m
+[00:24:43.020,050] [0m<inf> app: ADS sample raw=-1432 uv=-426[0m
+[00:24:44.026,550] [0m<inf> app: ADS sample raw=-1288 uv=-383[0m
+[00:24:45.033,050] [0m<inf> app: ADS sample raw=-1172 uv=-349[0m
+[00:24:46.039,550] [0m<inf> app: ADS sample raw=-1219 uv=-363[0m
+[00:24:47.046,020] [0m<inf> app: ADS sample raw=-1198 uv=-357[0m
+[00:24:48.052,520] [0m<inf> app: ADS sample raw=-1186 uv=-353[0m
+[00:24:49.059,020] [0m<inf> app: ADS sample raw=-1131 uv=-337[0m
+[00:24:50.065,521] [0m<inf> app: ADS sample raw=-1019 uv=-303[0m
+[00:24:51.071,990] [0m<inf> app: ADS sample raw=-1115 uv=-332[0m
+[00:24:52.078,491] [0m<inf> app: ADS sample raw=-995 uv=-296[0m
+[00:24:53.084,991] [0m<inf> app: ADS sample raw=-765 uv=-227[0m
+[00:24:54.091,491] [0m<inf> app: ADS sample raw=-1054 uv=-314[0m
+[00:24:55.097,961] [0m<inf> app: ADS sample raw=-896 uv=-267[0m
+[00:24:56.104,461] [0m<inf> app: ADS sample raw=-716 uv=-213[0m
+[00:24:57.110,961] [0m<inf> app: ADS sample raw=-797 uv=-237[0m
+[00:24:58.117,462] [0m<inf> app: ADS sample raw=-711 uv=-211[0m
+[00:24:59.123,931] [0m<inf> app: ADS sample raw=-546 uv=-162[0m
+[00:25:00.130,432] [0m<inf> app: ADS sample raw=-651 uv=-194[0m
+[00:25:01.136,932] [0m<inf> app: ADS sample raw=-576 uv=-171[0m
+[00:25:02.143,432] [0m<inf> app: ADS sample raw=-636 uv=-189[0m
+[00:25:03.149,902] [0m<inf> app: ADS sample raw=-578 uv=-172[0m
+[00:25:04.156,402] [0m<inf> app: ADS sample raw=-412 uv=-122[0m
+[00:25:05.162,902] [0m<inf> app: ADS sample raw=-340 uv=-101[0m
+[00:25:06.169,403] [0m<inf> app: ADS sample raw=-436 uv=-129[0m
+[00:25:07.175,872] [0m<inf> app: ADS sample raw=-286 uv=-85[0m
+[00:25:08.182,373] [0m<inf> app: ADS sample raw=-406 uv=-120[0m
+[00:25:09.188,873] [0m<inf> app: ADS sample raw=-404 uv=-120[0m
+[00:25:10.195,373] [0m<inf> app: ADS sample raw=-72 uv=-21[0m
+[00:25:11.201,843] [0m<inf> app: ADS sample raw=-209 uv=-62[0m
+[00:25:12.208,343] [0m<inf> app: ADS sample raw=-201 uv=-59[0m
+[00:25:13.214,843] [0m<inf> app: ADS sample raw=24 uv=7[0m
+[00:25:14.221,313] [0m<inf> app: ADS sample raw=-29 uv=-8[0m
+[00:25:15.227,752] [0m<inf> app: ADS sample raw=-92 uv=-27[0m
+[00:25:16.234,252] [0m<inf> app: ADS sample raw=-55 uv=-16[0m
+[00:25:17.240,753] [0m<inf> app: ADS sample raw=32 uv=9[0m
+[00:25:18.247,222] [0m<inf> app: ADS sample raw=-110 uv=-32[0m
+[00:25:19.247,711] [0m<inf> app: ADS1220: periodic recalibration triggered[0m
+[00:25:19.488,830] [0m<inf> ads1220: ADS1220 calibration done: samples=32 avg_code=75497 offset_uv=22499[0m
+[00:25:19.489,440] [0m<inf> app: ADS1220: recalibration OK[0m
+[00:25:19.495,849] [0m<inf> app: ADS sample raw=-1641 uv=-489[0m
+[00:25:20.502,380] [0m<inf> app: ADS sample raw=-2601 uv=-775[0m
+[00:25:21.508,880] [0m<inf> app: ADS sample raw=-2597 uv=-773[0m
+[00:25:22.515,380] [0m<inf> app: ADS sample raw=-2465 uv=-734[0m
+[00:25:23.521,881] [0m<inf> app: ADS sample raw=-2346 uv=-699[0m
+[00:25:24.528,381] [0m<inf> app: ADS sample raw=-2292 uv=-683[0m
+[00:25:25.534,881] [0m<inf> app: ADS sample raw=-2209 uv=-658[0m
+[00:25:26.541,381] [0m<inf> app: ADS sample raw=-2109 uv=-628[0m
+[00:25:27.547,882] [0m<inf> app: ADS sample raw=-2167 uv=-645[0m
+[00:25:28.554,382] [0m<inf> app: ADS sample raw=-2241 uv=-667[0m
+[00:25:29.560,882] [0m<inf> app: ADS sample raw=-2001 uv=-596[0m
+[00:25:30.567,382] [0m<inf> app: ADS sample raw=-1903 uv=-567[0m
+[00:25:31.573,883] [0m<inf> app: ADS sample raw=-1994 uv=-594[0m
+[00:25:32.580,383] [0m<inf> app: ADS sample raw=-1920 uv=-572[0m
+[00:25:33.586,883] [0m<inf> app: ADS sample raw=-1780 uv=-530[0m
+[00:25:34.593,383] [0m<inf> app: ADS sample raw=-1764 uv=-525[0m
+[00:25:35.599,884] [0m<inf> app: ADS sample raw=-1801 uv=-536[0m
+[00:25:36.606,414] [0m<inf> app: ADS sample raw=-1514 uv=-451[0m
+[00:25:37.612,945] [0m<inf> app: ADS sample raw=-1511 uv=-450[0m
+[00:25:38.619,476] [0m<inf> app: ADS sample raw=-1611 uv=-480[0m
+[00:25:39.626,037] [0m<inf> app: ADS sample raw=-1486 uv=-442[0m
+[00:25:40.632,568] [0m<inf> app: ADS sample raw=-1496 uv=-445[0m
+[00:25:41.639,099] [0m<inf> app: ADS sample raw=-1500 uv=-447[0m
+[00:25:42.645,629] [0m<inf> app: ADS sample raw=-1471 uv=-438[0m
+[00:25:43.652,191] [0m<inf> app: ADS sample raw=-1259 uv=-375[0m
+[00:25:44.658,721] [0m<inf> app: ADS sample raw=-1284 uv=-382[0m
+[00:25:45.665,252] [0m<inf> app: ADS sample raw=-1231 uv=-366[0m
+[00:25:46.671,783] [0m<inf> app: ADS sample raw=-1144 uv=-340[0m
+[00:25:47.678,344] [0m<inf> app: ADS sample raw=-1036 uv=-308[0m
+[00:25:48.684,875] [0m<inf> app: ADS sample raw=-1077 uv=-320[0m
+[00:25:49.691,406] [0m<inf> app: ADS sample raw=-994 uv=-296[0m
+[00:25:50.697,937] [0m<inf> app: ADS sample raw=-929 uv=-276[0m
+[00:25:51.704,498] [0m<inf> app: ADS sample raw=-1051 uv=-313[0m

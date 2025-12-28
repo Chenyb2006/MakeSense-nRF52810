@@ -13,6 +13,8 @@
 #include <zephyr/sys/printk.h>
 #include <SEGGER_RTT.h>
 
+#include <ads1220.h>
+
 /* 1000 msec = 1 sec */
 #define SLEEP_TIME_MS 1000
 
@@ -118,7 +120,7 @@ static int ads1220_read_regs_custom(uint8_t start_reg,
 	return 0;
 }
 
-static int ads1220_read_regs(uint8_t start_reg, uint8_t *out, size_t out_len)
+static int ads1220_probe_read_regs(uint8_t start_reg, uint8_t *out, size_t out_len)
 {
 	return ads1220_read_regs_custom(start_reg, out, out_len, 0x00, 0);
 }
@@ -361,7 +363,7 @@ static int ads1220_smoke_test(void)
 	}
 
 	uint8_t regs[4] = {0};
-	int ret = ads1220_read_regs(0, regs, sizeof(regs));
+	int ret = ads1220_probe_read_regs(0, regs, sizeof(regs));
 	if (ret != 0)
 	{
 		printk("ADS1220 RREG failed: %d\n", ret);
@@ -858,6 +860,52 @@ int main(void)
 	char combined[96];
 	snprintk(combined, sizeof(combined), "ADS1220 %s\nLMP91000 %s\n", ads_ok ? "OK" : "FAIL", lmp_ok ? "OK" : "FAIL");
 	SEGGER_RTT_WriteString(0, combined);
+
+	/* If ADS1220 probe succeeded, initialize our lightweight ADS1220 library
+	 * and perform calibration + periodic sampling. This uses the DT alias
+	 * 'ads1220' and the zephyr,user ads1220-drdy-gpios we already declared.
+	 */
+	if (ads_ok)
+	{
+		struct ads1220_dev *adsdev = NULL;
+		struct ads1220_config acfg = {0};
+		static const struct spi_dt_spec ads_spi = SPI_DT_SPEC_GET(ADS1220_NODE,
+																  SPI_OP_MODE_MASTER | SPI_WORD_SET(8) | SPI_TRANSFER_MSB | SPI_MODE_CPHA, 0);
+		acfg.spi = &ads_spi;
+		acfg.drdy = &ads1220_drdy;
+		/* External VREF on this board is 2.5 V */
+		acfg.vref_uv = 2500000u;
+		int ainit = ads1220_lib_init(&adsdev, &acfg);
+		if (ainit == 0 && adsdev != NULL)
+		{
+			LOG_INF("ADS1220 library initialized and calibrated (VREF=2.5V)");
+			/* print offset info was already logged by ads1220_calibrate */
+			/* Store adsdev pointer in a static for use in main loop */
+			static struct ads1220_dev *s_adsdev;
+			s_adsdev = adsdev;
+
+			/* Replace simple LED loop with sampling when ads is OK */
+			while (1)
+			{
+				int32_t raw = 0, uv = 0;
+				int rc = ads1220_lib_read_sample(s_adsdev, &raw, &uv, K_MSEC(500));
+				if (rc == 0)
+				{
+					LOG_INF("ADS sample raw=%d uv=%d", raw, uv);
+				}
+				else
+				{
+					LOG_WRN("ads read failed: %d", rc);
+				}
+				k_msleep(5000);
+			}
+		}
+		else
+		{
+			LOG_WRN("ads1220_init failed: %d - sampling disabled", ainit);
+			/* Do not enter sampling loop when initialization/calibration failed */
+		}
+	}
 
 	/* Blink only failing-device LEDs: OK => LED off, FAIL => blink 500 ms */
 	const k_timeout_t blink_delay = K_MSEC(500);

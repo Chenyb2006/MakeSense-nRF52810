@@ -40,5 +40,22 @@
             ],
             "problemMatcher": []
         }
+        ,
+        {
+            "label": "RTT: Live (start+tail)",
+            "dependsOn": [
+                "RTT: Kill Probe Holders",
+                "RTT: Start JLinkRTTLogger (V876) -> rtt.log",
+                "RTT: Tail rtt.log (live)"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": [],
+            "presentation": {
+                "panel": "shared",
+                "reveal": "always",
+                "focus": false,
+                "clear": false
+            }
+        }
     ]
 }
