@@ -39,7 +39,8 @@
                 "Get-Content -Path '${workspaceFolder}\\rtt.log' -Wait -Tail 200"
             ],
             "problemMatcher": []
-        },
+        }
+        ,
         {
             "label": "RTT: Live (start+tail)",
             "dependsOn": [

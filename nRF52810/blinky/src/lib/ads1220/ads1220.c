@@ -59,7 +59,7 @@ int ads1220_lib_init(struct ads1220_dev **out_dev, const struct ads1220_config *
     dev->offset_code = 0;
     k_sem_init(&dev->drdy_sem, 0, 1);
     /* setup DRDY interrupt if available */
-    if (dev->drdy && gpio_is_ready_dt(dev->drdy))
+        if (dev->drdy && gpio_is_ready_dt(dev->drdy))
     {
         gpio_pin_configure_dt(dev->drdy, GPIO_INPUT);
         gpio_pin_interrupt_configure_dt(dev->drdy, GPIO_INT_EDGE_TO_ACTIVE);
@@ -205,7 +205,7 @@ int ads1220_lib_calibrate(struct ads1220_dev *dev, size_t sample_count)
          * semaphore times out fall back to polling. Some boards/DT setups may
          * not generate interrupts reliably, so polling increases robustness. */
         bool drdy_ok = false;
-        if (dev->drdy && gpio_is_ready_dt(dev->drdy))
+            if (dev->drdy && gpio_is_ready_dt(dev->drdy))
         {
             if (k_sem_take(&dev->drdy_sem, K_MSEC(200)) == 0)
             {
@@ -223,7 +223,7 @@ int ads1220_lib_calibrate(struct ads1220_dev *dev, size_t sample_count)
             const int max_attempts = (500 * 1000) / 50;
             while (attempts++ < max_attempts)
             {
-                if (dev->drdy && gpio_is_ready_dt(dev->drdy))
+                    if (dev->drdy && gpio_is_ready_dt(dev->drdy))
                 {
                     if (gpio_pin_get_dt(dev->drdy) == 0)
                     {
@@ -270,8 +270,7 @@ int ads1220_lib_read_sample(struct ads1220_dev *dev, int32_t *raw_code, int32_t 
     struct spi_buf txs = {.buf = &start, .len = 1};
     const struct spi_buf_set tx_set = {.buffers = &txs, .count = 1};
     int rc = spi_write_dt(dev->spi, &tx_set);
-    if (rc)
-    {
+    if (rc) {
         return rc;
     }
 
@@ -280,39 +279,29 @@ int ads1220_lib_read_sample(struct ads1220_dev *dev, int32_t *raw_code, int32_t 
 
     /* derive timeout in ms from k_timeout_t; fall back to 500 ms if zero */
     int64_t timeout_ms = 500;
-    if (timeout.ticks == K_TICKS_FOREVER)
-    {
+    if (timeout.ticks == K_TICKS_FOREVER) {
         timeout_ms = 5000;
-    }
-    else
-    {
+    } else {
         timeout_ms = (int64_t)k_ticks_to_ms_floor64(timeout.ticks);
-        if (timeout_ms <= 0)
-            timeout_ms = 500;
+        if (timeout_ms <= 0) timeout_ms = 500;
     }
 
     bool drdy_ok = false;
     /* try semaphore first, but limit single sem wait to 200 ms */
-    if (dev->drdy && gpio_is_ready_dt(dev->drdy))
-    {
+    if (dev->drdy && gpio_is_ready_dt(dev->drdy)) {
         k_timeout_t sem_to = K_MSEC(timeout_ms > 200 ? 200 : (uint32_t)timeout_ms);
-        if (k_sem_take(&dev->drdy_sem, sem_to) == 0)
-        {
+        if (k_sem_take(&dev->drdy_sem, sem_to) == 0) {
             drdy_ok = true;
         }
     }
 
-    if (!drdy_ok)
-    {
+    if (!drdy_ok) {
         /* poll in 50us steps until timeout_ms */
         int attempts = 0;
         const int max_attempts = (int)((timeout_ms * 1000) / 50);
-        while (attempts++ < max_attempts)
-        {
-            if (dev->drdy && gpio_is_ready_dt(dev->drdy))
-            {
-                if (gpio_pin_get_dt(dev->drdy) == 0)
-                {
+        while (attempts++ < max_attempts) {
+            if (dev->drdy && gpio_is_ready_dt(dev->drdy)) {
+                if (gpio_pin_get_dt(dev->drdy) == 0) {
                     drdy_ok = true;
                     break;
                 }
@@ -321,8 +310,7 @@ int ads1220_lib_read_sample(struct ads1220_dev *dev, int32_t *raw_code, int32_t 
         }
     }
 
-    if (!drdy_ok)
-    {
+    if (!drdy_ok) {
         return -ETIMEDOUT;
     }
 
