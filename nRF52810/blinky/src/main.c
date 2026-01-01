@@ -13,6 +13,8 @@
 #include <zephyr/sys/printk.h>
 #include <SEGGER_RTT.h>
 
+#include <stdint.h>
+
 #include <ads1220.h>
 
 /* 1000 msec = 1 sec */
@@ -72,6 +74,40 @@ static uint64_t g_last_log_ts = 0;
 /* Calibration offsets (software zero) */
 static int32_t g_ads_raw_offset = 0;
 static int32_t g_ads_uv_offset = 0;
+
+/* =====================
+ * App tuning parameters
+ * =====================
+ * Keep these near the top so you can quickly tune behavior.
+ */
+static const uint32_t APP_CH_TICK_MS = 10;          /* channel sampling tick (~100Hz) */
+static const uint32_t APP_RTT_INTERVAL_MS = 5000;  /* RTT/log interval */
+static const uint32_t APP_ADS_READ_TIMEOUT_MS = 100;
+
+/* Channel stability detection before one-time zeroing */
+static const uint32_t APP_STABLE_WINDOW_MS = 500;  /* window length */
+static const int APP_REQUIRED_STABLE_WINDOWS = 5;  /* consecutive windows */
+static const int APP_MIN_SAMPLES_PER_WINDOW = 10;  /* avoid false-stable */
+static const int32_t APP_STABLE_SPAN_UV = 100;     /* allowed peak-to-peak span in uV (100uV = 0.1mV) */
+
+/* One-time zeroing (software offset) */
+static const uint32_t APP_ZERO_DURATION_MS = 3000;
+static const uint32_t APP_ZERO_PERIOD_MS = 20;
+
+/* Startup temperature-only phase */
+static const uint32_t APP_TEMP_SETTLE_TIMEOUT_MS = 15000;
+static const uint32_t APP_TEMP_WINDOW_MS = 500;
+static const int APP_REQUIRED_TEMP_STABLE_WINDOWS = 3;
+static const int32_t APP_TEMP_STABLE_SPAN_CENTI_C = 20; /* 0.20C peak-to-peak */
+static const uint32_t APP_TEMP_AVG_DURATION_MS = 3000;
+static const uint32_t APP_TEMP_PERIOD_MS = 50; /* 20 Hz */
+
+/* Post-temperature recovery (Scheme 2 + Scheme 3)
+ * After reading ADS internal temperature (TS mode), re-enter channel mode and
+ * let the delta-sigma filter/input settle before running the stability window.
+ */
+static const uint32_t APP_POST_TEMP_SETTLE_MS = 2000;
+static const int APP_POST_TEMP_DISCARD_SAMPLES = 50;
 
 /* ADS1220 command bytes (please confirm with datasheet if comm looks wrong) */
 #define ADS1220_CMD_RESET 0x06
@@ -794,8 +830,15 @@ static const struct gpio_dt_spec led1 = GPIO_DT_SPEC_GET_OR(LED1_NODE, gpios, {0
 int main(void)
 {
 	int ret;
-	bool led_state = true;
-	bool led1_state = false;
+	/* Keep optional debug helpers referenced so they don't trigger -Wunused-function.
+	 * This block is never executed.
+	 */
+	if (0)
+	{
+		afe_i2c_bringup();
+		(void)ads1220_smoke_test();
+		fail_forever(&led, 0);
+	}
 
 	/*
 	 * RTT sanity probe: should show up even if Zephyr console/log isn't working.
@@ -869,7 +912,6 @@ int main(void)
 	}
 
 	/* Only two concise debug lines as requested: print to console and RTT ch0 */
-	char msg[48];
 	/* single RTT write with both status lines to avoid duplication */
 	char combined[96];
 	snprintk(combined, sizeof(combined), "ADS1220 %s\nLMP91000 %s\n", ads_ok ? "OK" : "FAIL", lmp_ok ? "OK" : "FAIL");
@@ -900,95 +942,294 @@ int main(void)
 			/* Power-on settle: wait 2 seconds before starting calibration sampling */
 			k_msleep(2000);
 
-			/* Calibration sampling: collect samples for 3 seconds to compute offsets */
+			/* Phase 1: temperature measurement first (stable -> average -> output once).
+			 * After this phase we will NOT read temperature again to avoid TS switching
+			 * disturbing the channel measurements.
+			 */
 			{
-				const uint32_t calib_duration_ms = 3000;   /* 3 seconds */
-				const uint32_t calib_period_ms = 20;       /* ~50 Hz */
-				uint64_t calib_end = k_uptime_get() + calib_duration_ms;
-				int64_t sum_raw = 0;
-				int64_t sum_uv = 0;
-				int64_t count = 0;
+				LOG_INF("Temp phase: waiting for stability");
+				uint64_t deadline = k_uptime_get() + APP_TEMP_SETTLE_TIMEOUT_MS;
+				uint64_t window_start = k_uptime_get();
+				int stable_windows = 0;
+				int got = 0;
+				int32_t min_cc = INT32_MAX;
+				int32_t max_cc = INT32_MIN;
+				float last_temp = 0.0f;
 
-				while (k_uptime_get() < calib_end)
+				while (k_uptime_get() < deadline && stable_windows < APP_REQUIRED_TEMP_STABLE_WINDOWS)
 				{
-					int32_t tmp_raw = 0;
-					int32_t tmp_uv = 0;
-					int rc = ads1220_lib_read_sample(s_adsdev, &tmp_raw, &tmp_uv, K_MSEC(calib_period_ms));
-					if (rc == 0)
+					float t = 0.0f;
+					if (ads1220_read_temp_c(s_adsdev, &t) == 0)
 					{
-						sum_raw += tmp_raw;
-						sum_uv += tmp_uv;
-						count++;
-					}
-					/* modest delay to maintain approx period */
-					k_msleep(calib_period_ms);
-				}
-
-				if (count > 0)
-				{
-					/* store integer average as offset */
-					g_ads_raw_offset = (int32_t)(sum_raw / count);
-					g_ads_uv_offset = (int32_t)(sum_uv / count);
-					LOG_INF("Calibration done: raw_offset=%d uv_offset=%d (samples=%lld)", g_ads_raw_offset, g_ads_uv_offset, count);
-				}
-				else
-				{
-					LOG_WRN("Calibration collected no samples");
-				}
-			}
-
-			/* Replace simple LED loop with sampling when ads is OK */
-				{
-					const uint32_t sample_period_ms = 10;   // 100 Hz
-					const uint32_t rtt_interval_ms = 5000;  // RTT/log every 5s
-					g_last_log_ts = k_uptime_get();
-
-					while (1)
-					{
-						/* sample (timeout equal to period) */
-						int32_t tmp_raw = 0;
-						int32_t tmp_uv = 0;
-						int rc = ads1220_lib_read_sample(s_adsdev, &tmp_raw, &tmp_uv, K_MSEC(sample_period_ms));
-						if (rc == 0)
+						last_temp = t;
+						int32_t cc = (int32_t)(t * 100.0f);
+						if (cc < min_cc)
 						{
-							g_ads_raw = tmp_raw;
-							g_ads_uv = tmp_uv;
+							min_cc = cc;
+						}
+						if (cc > max_cc)
+						{
+							max_cc = cc;
+						}
+						got++;
+					}
+					k_msleep(APP_TEMP_PERIOD_MS);
+
+					uint64_t now = k_uptime_get();
+					if ((now - window_start) >= APP_TEMP_WINDOW_MS)
+					{
+						if (got > 0 && (max_cc - min_cc) <= APP_TEMP_STABLE_SPAN_CENTI_C)
+						{
+							stable_windows++;
 						}
 						else
 						{
-							LOG_DBG("ads read failed: %d", rc);
+							stable_windows = 0;
 						}
 
-						/* Read temperature (fast switch TS mode internally) and store in global */
+						window_start = now;
+						got = 0;
+						min_cc = INT32_MAX;
+						max_cc = INT32_MIN;
+					}
+				}
+
+				if (stable_windows >= APP_REQUIRED_TEMP_STABLE_WINDOWS)
+				{
+					LOG_INF("Temp stabilized; averaging");
+				}
+				else
+				{
+					LOG_WRN("Temp not stable before timeout; averaging anyway");
+				}
+
+				/* Average temperature for a fixed duration */
+				{
+					uint64_t end = k_uptime_get() + APP_TEMP_AVG_DURATION_MS;
+					double sum = 0.0;
+					int cnt = 0;
+					while (k_uptime_get() < end)
+					{
+						float t = 0.0f;
+						if (ads1220_read_temp_c(s_adsdev, &t) == 0)
 						{
-							float temp = 0.0f;
-							int trc = ads1220_read_temp_c(s_adsdev, &temp);
-							if (trc == 0)
+							sum += (double)t;
+							cnt++;
+							last_temp = t;
+						}
+						k_msleep(APP_TEMP_PERIOD_MS);
+					}
+
+					if (cnt > 0)
+					{
+						g_ads1220_temperature_c = (float)(sum / (double)cnt);
+					}
+					else
+					{
+						g_ads1220_temperature_c = last_temp;
+					}
+
+					int32_t temp_centi_c = (int32_t)(g_ads1220_temperature_c * 100.0f);
+					LOG_INF("ADS temp_centiC=%d", temp_centi_c);
+					char rtt_buf[96];
+					snprintk(rtt_buf, sizeof(rtt_buf), "ADS temp_centiC=%d\n", temp_centi_c);
+					SEGGER_RTT_WriteString(0, rtt_buf);
+				}
+			}
+
+			/* Scheme 2 + Scheme 3:
+			 *  - Force channel mode (TS=0)
+			 *  - RESET + re-write channel config + re-calibrate internal offset
+			 *  - Discard conversions for a short settling period
+			 */
+			{
+				LOG_INF("Post-temp: reset/reconfigure channel + settle");
+
+				/* Ensure TS is off (paranoia: temp routine restores it, but keep deterministic). */
+				(void)ads1220_enable_temperature(s_adsdev, false);
+
+				/* Soft reset the ADS1220, then restore our channel config. */
+				(void)ads1220_lib_reset(s_adsdev);
+				k_msleep(5);
+
+				/* Match ads1220_lib_init() defaults: MUX=AIN0/AVSS, gain=1, DR=175SPS, MODE=Turbo, CM=continuous */
+				uint8_t reg0 = ((0x08u << ADS1220_REG0_MUX_SHIFT) & ADS1220_REG0_MUX_MASK) |
+						((ADS1220_DEFAULT_GAIN << ADS1220_REG0_GAIN_SHIFT) & ADS1220_REG0_GAIN_MASK);
+				uint8_t reg1 = ((ADS1220_DEFAULT_DR_INDEX << ADS1220_REG1_DR_SHIFT) & ADS1220_REG1_DR_MASK) |
+						((ADS1220_DEFAULT_MODE << ADS1220_REG1_MODE_SHIFT) & ADS1220_REG1_MODE_MASK);
+				reg1 |= ADS1220_REG1_CM;
+				uint8_t regs[2] = {reg0, reg1};
+				(void)ads1220_lib_write_regs(s_adsdev, ADS1220_REG0_ADDR, regs, 2);
+
+				/* Re-calibrate internal offset code (fast, and helps after mode switching). */
+				(void)ads1220_lib_calibrate(s_adsdev, ADS1220_DEFAULT_CAL_SAMPLES);
+
+				/* Discard conversions until settle time elapses and we have enough samples. */
+				uint64_t settle_end = k_uptime_get() + APP_POST_TEMP_SETTLE_MS;
+				int discarded = 0;
+				while (k_uptime_get() < settle_end || discarded < APP_POST_TEMP_DISCARD_SAMPLES)
+				{
+					int32_t d_raw = 0;
+					int32_t d_uv = 0;
+					(void)ads1220_lib_read_sample(s_adsdev, &d_raw, &d_uv, K_MSEC(APP_ADS_READ_TIMEOUT_MS));
+					discarded++;
+					k_msleep(APP_CH_TICK_MS);
+				}
+
+				LOG_INF("Post-temp settle done: discarded=%d", discarded);
+			}
+
+			/* Phase 2: channel mode. Detect stable window -> do one-time zeroing. */
+			g_ads_raw_offset = 0;
+			g_ads_uv_offset = 0;
+			LOG_INF("Channel phase: will zero once input is stable");
+
+			/* Phase 3: continuous ~100Hz channel sampling, RTT every 5 seconds. */
+			{
+				g_last_log_ts = k_uptime_get();
+				bool zeroed = false;
+				/* Stability detection (channel samples only, time-based window) */
+				int stable_windows = 0;
+				uint64_t window_start_ts = k_uptime_get();
+				int window_got = 0;
+				int32_t window_min_uv = INT32_MAX;
+				int32_t window_max_uv = INT32_MIN;
+				uint64_t next_tick = k_uptime_get();
+
+				while (1)
+				{
+					/* Channel sample */
+					int32_t tmp_raw = 0;
+					int32_t tmp_uv = 0;
+					int rc = ads1220_lib_read_sample(s_adsdev, &tmp_raw, &tmp_uv, K_MSEC(APP_ADS_READ_TIMEOUT_MS));
+					if (rc == 0)
+					{
+						g_ads_raw = tmp_raw;
+						g_ads_uv = tmp_uv;
+
+						if (!zeroed)
+						{
+							if (tmp_uv < window_min_uv)
 							{
-								g_ads1220_temperature_c = temp;
+								window_min_uv = tmp_uv;
+							}
+							if (tmp_uv > window_max_uv)
+							{
+								window_max_uv = tmp_uv;
+							}
+							window_got++;
+						}
+					}
+					else
+					{
+						LOG_DBG("ads read failed: %d", rc);
+					}
+
+					/* Stable-window check and one-time zeroing */
+					if (!zeroed)
+					{
+						uint64_t now2 = k_uptime_get();
+						if ((now2 - window_start_ts) >= APP_STABLE_WINDOW_MS)
+						{
+							if (window_got >= APP_MIN_SAMPLES_PER_WINDOW)
+							{
+								int32_t span = window_max_uv - window_min_uv;
+								if (span <= APP_STABLE_SPAN_UV)
+								{
+									stable_windows++;
+									LOG_INF("Stable window ok: got=%d span_uv=%d stable=%d/%d",
+											window_got,
+											span,
+											stable_windows,
+											APP_REQUIRED_STABLE_WINDOWS);
+								}
+								else
+								{
+									stable_windows = 0;
+									LOG_INF("Stable window fail: got=%d span_uv=%d (reset)", window_got, span);
+								}
 							}
 							else
 							{
-								LOG_DBG("temp read failed: %d", trc);
+								stable_windows = 0;
+								LOG_INF("Stable window insufficient samples: got=%d (need>=%d)", window_got, APP_MIN_SAMPLES_PER_WINDOW);
+							}
+
+							window_start_ts = now2;
+							window_got = 0;
+							window_min_uv = INT32_MAX;
+							window_max_uv = INT32_MIN;
+
+							if (stable_windows >= APP_REQUIRED_STABLE_WINDOWS)
+							{
+								LOG_INF("Input stabilized; performing one-time zeroing");
+								uint64_t calib_end = k_uptime_get() + APP_ZERO_DURATION_MS;
+								int64_t sum_raw = 0;
+								int64_t sum_uv = 0;
+								int64_t count = 0;
+
+								while (k_uptime_get() < calib_end)
+								{
+									int32_t z_raw = 0;
+									int32_t z_uv = 0;
+									int zrc = ads1220_lib_read_sample(s_adsdev, &z_raw, &z_uv, K_MSEC(APP_ADS_READ_TIMEOUT_MS));
+									if (zrc == 0)
+									{
+										sum_raw += z_raw;
+										sum_uv += z_uv;
+										count++;
+									}
+									k_msleep(APP_ZERO_PERIOD_MS);
+								}
+
+								if (count > 0)
+								{
+									g_ads_raw_offset = (int32_t)(sum_raw / count);
+									g_ads_uv_offset = (int32_t)(sum_uv / count);
+									LOG_INF("Zeroing done: raw_offset=%d uv_offset=%d (samples=%lld)",
+											g_ads_raw_offset,
+											g_ads_uv_offset,
+											count);
+								}
+								else
+								{
+									LOG_WRN("Zeroing collected no samples; leaving offsets unchanged");
+								}
+
+								zeroed = true;
+								stable_windows = 0;
 							}
 						}
-						/* RTT/log only every rtt_interval_ms (use offset-corrected values) */
-						uint64_t now = k_uptime_get();
-						if (now - g_last_log_ts >= rtt_interval_ms)
-						{
-							g_last_log_ts = now;
-							int32_t adj_raw = g_ads_raw - g_ads_raw_offset;
-							int32_t adj_uv = g_ads_uv - g_ads_uv_offset;
-							float temp_local = g_ads1220_temperature_c;
-							int32_t temp_centi_c = (int32_t)(temp_local * 100.0f);
-							LOG_INF("ADS sample raw_adj=%d uv_adj=%d temp_centiC=%d", adj_raw, adj_uv, temp_centi_c);
-							char rtt_buf[128];
-							snprintk(rtt_buf, sizeof(rtt_buf), "ADS sample raw=%d uv=%d temp_centiC=%d\n", adj_raw, adj_uv, temp_centi_c);
-							SEGGER_RTT_WriteString(0, rtt_buf);
-						}
-						k_msleep(sample_period_ms);
+					}
+
+					/* RTT/log only every rtt_interval_ms (use offset-corrected values) */
+					uint64_t now = k_uptime_get();
+					if (zeroed && (now - g_last_log_ts >= APP_RTT_INTERVAL_MS))
+					{
+						g_last_log_ts = now;
+						int32_t adj_raw = g_ads_raw - g_ads_raw_offset;
+						int32_t adj_uv = g_ads_uv - g_ads_uv_offset;
+						int32_t temp_centi_c = (int32_t)(g_ads1220_temperature_c * 100.0f);
+						LOG_INF("ADS sample raw_adj=%d uv_adj=%d temp_centiC=%d", adj_raw, adj_uv, temp_centi_c);
+						char rtt_buf[128];
+						snprintk(rtt_buf, sizeof(rtt_buf), "ADS sample raw=%d uv=%d temp_centiC=%d\n", adj_raw, adj_uv, temp_centi_c);
+						SEGGER_RTT_WriteString(0, rtt_buf);
+					}
+
+					/* Best-effort 100Hz pacing */
+					next_tick += APP_CH_TICK_MS;
+					int32_t sleep_ms = (int32_t)(next_tick - k_uptime_get());
+					if (sleep_ms > 0)
+					{
+						k_msleep((uint32_t)sleep_ms);
+					}
+					else
+					{
+						/* behind schedule; don't sleep */
+						next_tick = k_uptime_get();
 					}
 				}
+			}
 		}
 		else
 		{
@@ -998,7 +1239,6 @@ int main(void)
 	}
 
 	/* Blink only failing-device LEDs: OK => LED off, FAIL => blink 500 ms */
-	const k_timeout_t blink_delay = K_MSEC(500);
 	bool led_blink_state = false;
 	bool led1_blink_state = false;
 	while (1)

@@ -28,14 +28,6 @@ struct ads1220_dev
 static struct ads1220_dev ads1220_static_dev;
 static bool ads1220_static_in_use = false;
 
-static void drdy_callback(const struct device *gpiodev, struct gpio_callback *cb, uint32_t pins)
-{
-    struct ads1220_dev *drv = CONTAINER_OF(cb, struct ads1220_dev, drdy_cb);
-    ARG_UNUSED(gpiodev);
-    ARG_UNUSED(pins);
-    k_sem_give(&drv->drdy_sem);
-}
-
 int ads1220_lib_init(struct ads1220_dev **out_dev, const struct ads1220_config *cfg)
 {
     if (!out_dev || !cfg || !cfg->spi)
@@ -72,7 +64,8 @@ int ads1220_lib_init(struct ads1220_dev **out_dev, const struct ads1220_config *
     ads1220_lib_reset(dev);
 
     /* Write default registers (simplified) */
-    uint8_t reg0 = ((0x00 << ADS1220_REG0_MUX_SHIFT) & ADS1220_REG0_MUX_MASK) |
+    /* MUX=0b1000: AINp=AIN0, AINn=AVSS (single-ended AIN0-to-GND style) */
+    uint8_t reg0 = ((0x08 << ADS1220_REG0_MUX_SHIFT) & ADS1220_REG0_MUX_MASK) |
                    ((ADS1220_DEFAULT_GAIN << ADS1220_REG0_GAIN_SHIFT) & ADS1220_REG0_GAIN_MASK);
     uint8_t reg1 = ((ADS1220_DEFAULT_DR_INDEX << ADS1220_REG1_DR_SHIFT) & ADS1220_REG1_DR_MASK) |
                    ((ADS1220_DEFAULT_MODE << ADS1220_REG1_MODE_SHIFT) & ADS1220_REG1_MODE_MASK);
