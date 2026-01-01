@@ -62,6 +62,10 @@ LOG_MODULE_REGISTER(app, LOG_LEVEL_INF);
 // Add global variables for ADS1220 sample storage
 static int32_t g_ads_raw = 0;
 static int32_t g_ads_uv = 0;
+/* Global temperature in Celsius (updated by 100Hz task) */
+volatile float g_ads1220_temperature_c = 0.0f;
+/* ADS device pointer used by temperature thread */
+static struct ads1220_dev *s_adsdev = NULL;
 /* Last RTT/log timestamp (ms) */
 static uint64_t g_last_log_ts = 0;
 
@@ -890,8 +894,7 @@ int main(void)
 		{
 			LOG_INF("ADS1220 library initialized and calibrated (VREF=2.5V)");
 			/* print offset info was already logged by ads1220_calibrate */
-			/* Store adsdev pointer in a static for use in main loop */
-			static struct ads1220_dev *s_adsdev;
+			/* Store adsdev pointer in a file-scope variable for use in main loop */
 			s_adsdev = adsdev;
 
 			/* Power-on settle: wait 2 seconds before starting calibration sampling */
@@ -935,37 +938,57 @@ int main(void)
 			}
 
 			/* Replace simple LED loop with sampling when ads is OK */
-			{
-				const uint32_t sample_period_ms = 10;   // 100 Hz
-				const uint32_t rtt_interval_ms = 5000;  // RTT/log every 5s
-				g_last_log_ts = k_uptime_get();
-
-				while (1)
 				{
-					/* sample (timeout equal to period) */
-					int rc = ads1220_lib_read_sample(s_adsdev, &g_ads_raw, &g_ads_uv, K_MSEC(sample_period_ms));
-					if (rc != 0)
-					{
-						/* don't spam RTT every sample; keep as debug/warn (only useful if enabled) */
-						LOG_DBG("ads read failed: %d", rc);
-					}
+					const uint32_t sample_period_ms = 10;   // 100 Hz
+					const uint32_t rtt_interval_ms = 5000;  // RTT/log every 5s
+					g_last_log_ts = k_uptime_get();
 
-					/* RTT/log only every rtt_interval_ms (use offset-corrected values) */
-					uint64_t now = k_uptime_get();
-					if (now - g_last_log_ts >= rtt_interval_ms)
+					while (1)
 					{
-						g_last_log_ts = now;
-						int32_t adj_raw = g_ads_raw - g_ads_raw_offset;
-						int32_t adj_uv = g_ads_uv - g_ads_uv_offset;
-						LOG_INF("ADS sample raw_adj=%d uv_adj=%d", adj_raw, adj_uv);
-						char rtt_buf[64];
-						snprintk(rtt_buf, sizeof(rtt_buf), "ADS sample raw=%d uv=%d\n", adj_raw, adj_uv);
-						SEGGER_RTT_WriteString(0, rtt_buf);
-					}
+						/* sample (timeout equal to period) */
+						int32_t tmp_raw = 0;
+						int32_t tmp_uv = 0;
+						int rc = ads1220_lib_read_sample(s_adsdev, &tmp_raw, &tmp_uv, K_MSEC(sample_period_ms));
+						if (rc == 0)
+						{
+							g_ads_raw = tmp_raw;
+							g_ads_uv = tmp_uv;
+						}
+						else
+						{
+							LOG_DBG("ads read failed: %d", rc);
+						}
 
-					k_msleep(sample_period_ms);
+						/* Read temperature (fast switch TS mode internally) and store in global */
+						{
+							float temp = 0.0f;
+							int trc = ads1220_read_temp_c(s_adsdev, &temp);
+							if (trc == 0)
+							{
+								g_ads1220_temperature_c = temp;
+							}
+							else
+							{
+								LOG_DBG("temp read failed: %d", trc);
+							}
+						}
+						/* RTT/log only every rtt_interval_ms (use offset-corrected values) */
+						uint64_t now = k_uptime_get();
+						if (now - g_last_log_ts >= rtt_interval_ms)
+						{
+							g_last_log_ts = now;
+							int32_t adj_raw = g_ads_raw - g_ads_raw_offset;
+							int32_t adj_uv = g_ads_uv - g_ads_uv_offset;
+							float temp_local = g_ads1220_temperature_c;
+							int32_t temp_centi_c = (int32_t)(temp_local * 100.0f);
+							LOG_INF("ADS sample raw_adj=%d uv_adj=%d temp_centiC=%d", adj_raw, adj_uv, temp_centi_c);
+							char rtt_buf[128];
+							snprintk(rtt_buf, sizeof(rtt_buf), "ADS sample raw=%d uv=%d temp_centiC=%d\n", adj_raw, adj_uv, temp_centi_c);
+							SEGGER_RTT_WriteString(0, rtt_buf);
+						}
+						k_msleep(sample_period_ms);
+					}
 				}
-			}
 		}
 		else
 		{

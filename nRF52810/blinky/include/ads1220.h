@@ -72,4 +72,10 @@ int ads1220_lib_write_regs(struct ads1220_dev *dev, uint8_t start_reg, const uin
 int ads1220_lib_calibrate(struct ads1220_dev *dev, size_t sample_count);
 int ads1220_lib_read_sample(struct ads1220_dev *dev, int32_t *raw_code, int32_t *voltage_uv, k_timeout_t timeout);
 
+/* Temperature sensor helpers */
+int ads1220_set_reg_bits(struct ads1220_dev *dev, uint8_t reg_addr, uint8_t mask, uint8_t value);
+int ads1220_enable_temperature(struct ads1220_dev *dev, bool enable);
+int ads1220_read_raw_temp(struct ads1220_dev *dev, int32_t *raw14_signed);
+int ads1220_read_temp_c(struct ads1220_dev *dev, float *celsius);
+
 #endif /* ADS1220_H_ */

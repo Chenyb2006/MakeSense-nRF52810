@@ -58,13 +58,14 @@ int ads1220_lib_init(struct ads1220_dev **out_dev, const struct ads1220_config *
     dev->vref_uv = cfg->vref_uv ? cfg->vref_uv : ADS1220_DEFAULT_VREF_UV;
     dev->offset_code = 0;
     k_sem_init(&dev->drdy_sem, 0, 1);
-    /* setup DRDY interrupt if available */
-        if (dev->drdy && gpio_is_ready_dt(dev->drdy))
+    /* DRDY handling: polling-only for robustness.
+     * Some board/DT setups can produce unstable IRQ behavior; polling is simpler
+     * and avoids hard-to-debug CPU exceptions around ISR return.
+     */
+    if (dev->drdy && gpio_is_ready_dt(dev->drdy))
     {
-        gpio_pin_configure_dt(dev->drdy, GPIO_INPUT);
-        gpio_pin_interrupt_configure_dt(dev->drdy, GPIO_INT_EDGE_TO_ACTIVE);
-        gpio_init_callback(&dev->drdy_cb, drdy_callback, BIT(dev->drdy->pin));
-        gpio_add_callback(dev->drdy->port, &dev->drdy_cb);
+        (void)gpio_pin_configure_dt(dev->drdy, GPIO_INPUT | GPIO_PULL_UP);
+        (void)gpio_pin_interrupt_configure_dt(dev->drdy, GPIO_INT_DISABLE);
     }
 
     /* Soft reset */
@@ -204,38 +205,21 @@ int ads1220_lib_calibrate(struct ads1220_dev *dev, size_t sample_count)
          * after START before DRDY can change. This increases robustness. */
         k_usleep(50);
 
-        /* wait for DRDY: prefer semaphore if interrupt configured, but if the
-         * semaphore times out fall back to polling. Some boards/DT setups may
-         * not generate interrupts reliably, so polling increases robustness. */
+        /* wait for DRDY (polling-only) */
         bool drdy_ok = false;
+        int attempts = 0;
+        const int max_attempts = (500 * 1000) / 50;
+        while (attempts++ < max_attempts)
+        {
             if (dev->drdy && gpio_is_ready_dt(dev->drdy))
-        {
-            if (k_sem_take(&dev->drdy_sem, K_MSEC(200)) == 0)
             {
-                drdy_ok = true;
-            }
-            else
-            {
-                LOG_WRN("DRDY sem timeout; falling back to poll");
-            }
-        }
-        if (!drdy_ok)
-        {
-            /* poll up to 500 ms in 50us steps */
-            int attempts = 0;
-            const int max_attempts = (500 * 1000) / 50;
-            while (attempts++ < max_attempts)
-            {
-                    if (dev->drdy && gpio_is_ready_dt(dev->drdy))
+                if (gpio_pin_get_dt(dev->drdy) == 0)
                 {
-                    if (gpio_pin_get_dt(dev->drdy) == 0)
-                    {
-                        drdy_ok = true;
-                        break;
-                    }
+                    drdy_ok = true;
+                    break;
                 }
-                k_usleep(50);
             }
+            k_usleep(50);
         }
         if (!drdy_ok)
         {
@@ -290,27 +274,17 @@ int ads1220_lib_read_sample(struct ads1220_dev *dev, int32_t *raw_code, int32_t 
     }
 
     bool drdy_ok = false;
-    /* try semaphore first, but limit single sem wait to 200 ms */
-    if (dev->drdy && gpio_is_ready_dt(dev->drdy)) {
-        k_timeout_t sem_to = K_MSEC(timeout_ms > 200 ? 200 : (uint32_t)timeout_ms);
-        if (k_sem_take(&dev->drdy_sem, sem_to) == 0) {
-            drdy_ok = true;
-        }
-    }
-
-    if (!drdy_ok) {
-        /* poll in 50us steps until timeout_ms */
-        int attempts = 0;
-        const int max_attempts = (int)((timeout_ms * 1000) / 50);
-        while (attempts++ < max_attempts) {
-            if (dev->drdy && gpio_is_ready_dt(dev->drdy)) {
-                if (gpio_pin_get_dt(dev->drdy) == 0) {
-                    drdy_ok = true;
-                    break;
-                }
+    /* poll in 50us steps until timeout_ms */
+    int attempts = 0;
+    const int max_attempts = (int)((timeout_ms * 1000) / 50);
+    while (attempts++ < max_attempts) {
+        if (dev->drdy && gpio_is_ready_dt(dev->drdy)) {
+            if (gpio_pin_get_dt(dev->drdy) == 0) {
+                drdy_ok = true;
+                break;
             }
-            k_usleep(50);
         }
+        k_usleep(50);
     }
 
     if (!drdy_ok) {
@@ -327,5 +301,127 @@ int ads1220_lib_read_sample(struct ads1220_dev *dev, int32_t *raw_code, int32_t 
     *raw_code = corrected;
     int64_t uv = (int64_t)corrected * dev->vref_uv / (1 << 23);
     *voltage_uv = (int32_t)uv;
+    return 0;
+}
+
+int ads1220_set_reg_bits(struct ads1220_dev *dev, uint8_t reg_addr, uint8_t mask, uint8_t value)
+{
+    if (!dev)
+        return -EINVAL;
+    uint8_t reg = 0;
+    int rc = ads1220_lib_read_regs(dev, reg_addr, &reg, 1);
+    if (rc)
+        return rc;
+    reg &= ~mask;
+    reg |= (value & mask);
+    rc = ads1220_lib_write_regs(dev, reg_addr, &reg, 1);
+    return rc;
+}
+
+int ads1220_enable_temperature(struct ads1220_dev *dev, bool enable)
+{
+    if (!dev)
+        return -EINVAL;
+    uint8_t mask = ADS1220_REG1_TS;
+    uint8_t val = enable ? ADS1220_REG1_TS : 0x00;
+    int rc = ads1220_set_reg_bits(dev, ADS1220_REG1_ADDR, mask, val);
+    if (rc)
+        return rc;
+    /* If enabling, give device time to settle and ensure one conversion is produced
+     * before user attempts to read. The caller should trigger START and wait for
+     * DRDY (or rely on read API that does this). */
+    k_usleep(50);
+    return 0;
+}
+
+int ads1220_read_raw_temp(struct ads1220_dev *dev, int32_t *raw14_signed)
+{
+    if (!dev || !raw14_signed)
+        return -EINVAL;
+    int32_t raw24 = 0;
+    int rc = ads1220_lib_read_rdata_raw(dev, &raw24);
+    if (rc)
+        return rc;
+    /* raw24 is a sign-extended 24-bit value; temperature is 14-bit left-aligned
+     * within the 24-bit field. Right-shift by 10 to obtain 14-bit value. Then
+     * interpret as 14-bit two's complement. */
+    uint32_t u24 = (uint32_t)raw24 & 0xFFFFFFu;
+    uint32_t v14 = (u24 >> 10) & 0x3FFFu;
+    int32_t signed14 = 0;
+    if (v14 & 0x2000u) {
+        /* negative */
+        signed14 = (int32_t)(v14) - 0x4000;
+    } else {
+        signed14 = (int32_t)v14;
+    }
+    *raw14_signed = signed14;
+    return 0;
+}
+
+int ads1220_read_temp_c(struct ads1220_dev *dev, float *celsius)
+{
+    if (!dev || !celsius)
+        return -EINVAL;
+    int32_t raw14 = 0;
+    /* Read-modify-write REG1: enable TS, trigger conversion, wait DRDY, read RDATA, then restore REG1 */
+    uint8_t reg1 = 0;
+    int rc = ads1220_lib_read_regs(dev, ADS1220_REG1_ADDR, &reg1, 1);
+    if (rc)
+        return rc;
+    uint8_t orig_reg1 = reg1;
+    /* set TS bit */
+    rc = ads1220_set_reg_bits(dev, ADS1220_REG1_ADDR, ADS1220_REG1_TS, ADS1220_REG1_TS);
+    if (rc)
+        return rc;
+
+    /* Trigger a conversion */
+    uint8_t start = ADS1220_CMD_START_SYNC;
+    struct spi_buf txs = {.buf = &start, .len = 1};
+    const struct spi_buf_set tx_set = {.buffers = &txs, .count = 1};
+    rc = spi_write_dt(dev->spi, &tx_set);
+    if (rc) {
+        /* attempt to restore reg1 before returning */
+        ads1220_lib_write_regs(dev, ADS1220_REG1_ADDR, &orig_reg1, 1);
+        return rc;
+    }
+
+    /* small settle */
+    k_usleep(50);
+
+    /* wait for DRDY similar to ads1220_lib_read_sample */
+    bool drdy_ok = false;
+    if (dev->drdy && gpio_is_ready_dt(dev->drdy)) {
+        if (k_sem_take(&dev->drdy_sem, K_MSEC(200)) == 0) {
+            drdy_ok = true;
+        }
+    }
+    if (!drdy_ok) {
+        int attempts = 0;
+        const int max_attempts = (500 * 1000) / 50;
+        while (attempts++ < max_attempts) {
+            if (dev->drdy && gpio_is_ready_dt(dev->drdy)) {
+                if (gpio_pin_get_dt(dev->drdy) == 0) {
+                    drdy_ok = true;
+                    break;
+                }
+            }
+            k_usleep(50);
+        }
+    }
+    if (!drdy_ok) {
+        /* restore REG1 */
+        ads1220_lib_write_regs(dev, ADS1220_REG1_ADDR, &orig_reg1, 1);
+        return -ETIMEDOUT;
+    }
+
+    rc = ads1220_read_raw_temp(dev, &raw14);
+    /* restore REG1 regardless of read result */
+    int rc2 = ads1220_lib_write_regs(dev, ADS1220_REG1_ADDR, &orig_reg1, 1);
+    if (rc)
+        return rc;
+    if (rc2)
+        return rc2;
+
+    *celsius = (float)raw14 * 0.03125f; /* 1 LSB = 0.03125 °C */
     return 0;
 }
