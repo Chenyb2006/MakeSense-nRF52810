@@ -74,40 +74,64 @@ static uint64_t g_last_log_ts = 0;
 /* Calibration offsets (software zero) */
 static int32_t g_ads_raw_offset = 0;
 static int32_t g_ads_uv_offset = 0;
+/* ==============================
+ * 可调参数（调试/优化时修改此处）
+ * All tunable parameters grouped here with Chinese comments to ease tuning.
+ * 说明：将常用的时间窗、阈值、以及采样节拍放在文件顶部，便于快速调整。
+ * ==============================
+*/
 
-/* =====================
- * App tuning parameters
- * =====================
- * Keep these near the top so you can quickly tune behavior.
- */
-static const uint32_t APP_CH_TICK_MS = 10;          /* channel sampling tick (~100Hz) */
-static const uint32_t APP_RTT_INTERVAL_MS = 5000;  /* RTT/log interval */
+/* 采样/输出节拍 */
+/* 通道采样节拍（毫秒），10ms -> 100Hz */
+static const uint32_t APP_CH_TICK_MS = 10;
+/* RTT/日志输出间隔（毫秒），默认每 5 秒输出一次 */
+static const uint32_t APP_RTT_INTERVAL_MS = 5000;
+/* 单次 ADS 读取超时时间（毫秒）——传给读取 API 的超时参数 */
 static const uint32_t APP_ADS_READ_TIMEOUT_MS = 100;
 
-/* Channel stability detection before one-time zeroing */
-static const uint32_t APP_STABLE_WINDOW_MS = 500;  /* window length */
-static const int APP_REQUIRED_STABLE_WINDOWS = 5;  /* consecutive windows */
-static const int APP_MIN_SAMPLES_PER_WINDOW = 10;  /* avoid false-stable */
-static const int32_t APP_STABLE_SPAN_UV = 100;     /* allowed peak-to-peak span in uV (100uV = 0.1mV) */
+/* 稳定性窗口（用于一次性去零检测） */
+/* 窗口长度（毫秒）：在该时间内收集样本用于计算峰峰值 */
+static const uint32_t APP_STABLE_WINDOW_MS = 500;
+/* 需要连续通过的稳定窗口个数，默认 5 个窗口连续合格才触发去零 */
+static const int APP_REQUIRED_STABLE_WINDOWS = 5;
+/* 每窗口最小样本数，避免样本太少导致误判 */
+static const int APP_MIN_SAMPLES_PER_WINDOW = 10;
+/* 稳定判定阈值，峰峰值允许范围（微伏）——目标 100 uV */
+static const int32_t APP_STABLE_SPAN_UV = 100; /* 100 µV */
 
-/* One-time zeroing (software offset) */
+/* 一次性去零（软件偏移） */
+/* 去零持续时间（毫秒），在此期间对原始样本做平均 */
 static const uint32_t APP_ZERO_DURATION_MS = 3000;
-static const uint32_t APP_ZERO_PERIOD_MS = 20;
+/* 去零采样间隔（毫秒），用于在去零期间的采样节拍 */
+static const uint32_t APP_ZERO_PERIOD_MS = 10;
 
-/* Startup temperature-only phase */
+/* 启动时温度测量阶段（仅上电一次） */
+/* 温度等待稳定的最长超时（毫秒） */
 static const uint32_t APP_TEMP_SETTLE_TIMEOUT_MS = 15000;
+/* 温度稳定性窗口长度（毫秒） */
 static const uint32_t APP_TEMP_WINDOW_MS = 500;
+/* 需要连续多少个稳定窗口才认为温度稳定 */
 static const int APP_REQUIRED_TEMP_STABLE_WINDOWS = 3;
-static const int32_t APP_TEMP_STABLE_SPAN_CENTI_C = 20; /* 0.20C peak-to-peak */
+/* 温度稳定阈值（厘摄氏度，1 = 0.01°C），例如 20 -> 0.20°C 峰峰 */
+static const int32_t APP_TEMP_STABLE_SPAN_CENTI_C = 20; /* 0.20 °C */
+/* 温度平均持续时间（毫秒） */
 static const uint32_t APP_TEMP_AVG_DURATION_MS = 3000;
-static const uint32_t APP_TEMP_PERIOD_MS = 50; /* 20 Hz */
+/* 温度采样周期（毫秒），50ms -> 20Hz */
+static const uint32_t APP_TEMP_PERIOD_MS = 50;
 
-/* Post-temperature recovery (Scheme 2 + Scheme 3)
- * After reading ADS internal temperature (TS mode), re-enter channel mode and
- * let the delta-sigma filter/input settle before running the stability window.
+/* Post-temperature 恢复（方案2 + 方案3）
+ * 在读完内部温度（TS）后，确保回到通道模式并等待 ADC+滤波器稳定。
+ * 两种保护措施：固定等待时间 + 丢弃一定数量的转换。
  */
+/* 固定等待时间（毫秒），用于让 ADC 滤波器 / 模拟节点恢复 */
 static const uint32_t APP_POST_TEMP_SETTLE_MS = 2000;
+/* 至少丢弃的转换次数（防止短期暂态影响） */
 static const int APP_POST_TEMP_DISCARD_SAMPLES = 50;
+
+/* 下面这些常量通常无需修改，但保留以便调试 */
+/* 用于降低 SPI 速度的备用值（仅用于探测/诊断） */
+static const uint32_t APP_ADS_SLOW_FREQ_HZ = 125000u;
+
 
 /* ADS1220 command bytes (please confirm with datasheet if comm looks wrong) */
 #define ADS1220_CMD_RESET 0x06
@@ -1210,7 +1234,7 @@ int main(void)
 						int32_t adj_raw = g_ads_raw - g_ads_raw_offset;
 						int32_t adj_uv = g_ads_uv - g_ads_uv_offset;
 						int32_t temp_centi_c = (int32_t)(g_ads1220_temperature_c * 100.0f);
-						LOG_INF("ADS sample raw_adj=%d uv_adj=%d temp_centiC=%d", adj_raw, adj_uv, temp_centi_c);
+						/* Send only via RTT to avoid duplicate LOG backend output */
 						char rtt_buf[128];
 						snprintk(rtt_buf, sizeof(rtt_buf), "ADS sample raw=%d uv=%d temp_centiC=%d\n", adj_raw, adj_uv, temp_centi_c);
 						SEGGER_RTT_WriteString(0, rtt_buf);
