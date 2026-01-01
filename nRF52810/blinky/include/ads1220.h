@@ -41,7 +41,10 @@
 /* Defaults */
 #define ADS1220_DEFAULT_DR_INDEX 0x03 /* 175 SPS */
 #define ADS1220_DEFAULT_GAIN 0x00     /* gain = 1 */
-#define ADS1220_DEFAULT_MODE 0x00     /* normal */
+/* 00：正常模式，20SPS 至 1kSPS；01：占空比模式，低功耗，5SPS 至 250SPS；10：Turbo模式，高精度高速率高功耗，40SPS 至 2kSPS*/
+#define ADS1220_DEFAULT_MODE 0x02     
+/* Default conversion mode: 0 = single-shot, 1 = continuous */
+#define ADS1220_DEFAULT_CM 1
 
 /* Calibration samples default */
 #define ADS1220_DEFAULT_CAL_SAMPLES 32

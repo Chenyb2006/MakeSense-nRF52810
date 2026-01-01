@@ -59,6 +59,16 @@ static const struct gpio_dt_spec ads1220_drdy = {0};
 
 LOG_MODULE_REGISTER(app, LOG_LEVEL_INF);
 
+// Add global variables for ADS1220 sample storage
+static int32_t g_ads_raw = 0;
+static int32_t g_ads_uv = 0;
+/* Last RTT/log timestamp (ms) */
+static uint64_t g_last_log_ts = 0;
+
+/* Calibration offsets (software zero) */
+static int32_t g_ads_raw_offset = 0;
+static int32_t g_ads_uv_offset = 0;
+
 /* ADS1220 command bytes (please confirm with datasheet if comm looks wrong) */
 #define ADS1220_CMD_RESET 0x06
 #define ADS1220_CMD_RREG(reg, n) (0x20u | (((reg) & 0x03u) << 2) | (((n) - 1u) & 0x03u))
@@ -884,20 +894,77 @@ int main(void)
 			static struct ads1220_dev *s_adsdev;
 			s_adsdev = adsdev;
 
-			/* Replace simple LED loop with sampling when ads is OK */
-			while (1)
+			/* Power-on settle: wait 2 seconds before starting calibration sampling */
+			k_msleep(2000);
+
+			/* Calibration sampling: collect samples for 3 seconds to compute offsets */
 			{
-				int32_t raw = 0, uv = 0;
-				int rc = ads1220_lib_read_sample(s_adsdev, &raw, &uv, K_MSEC(500));
-				if (rc == 0)
+				const uint32_t calib_duration_ms = 3000;   /* 3 seconds */
+				const uint32_t calib_period_ms = 20;       /* ~50 Hz */
+				uint64_t calib_end = k_uptime_get() + calib_duration_ms;
+				int64_t sum_raw = 0;
+				int64_t sum_uv = 0;
+				int64_t count = 0;
+
+				while (k_uptime_get() < calib_end)
 				{
-					LOG_INF("ADS sample raw=%d uv=%d", raw, uv);
+					int32_t tmp_raw = 0;
+					int32_t tmp_uv = 0;
+					int rc = ads1220_lib_read_sample(s_adsdev, &tmp_raw, &tmp_uv, K_MSEC(calib_period_ms));
+					if (rc == 0)
+					{
+						sum_raw += tmp_raw;
+						sum_uv += tmp_uv;
+						count++;
+					}
+					/* modest delay to maintain approx period */
+					k_msleep(calib_period_ms);
+				}
+
+				if (count > 0)
+				{
+					/* store integer average as offset */
+					g_ads_raw_offset = (int32_t)(sum_raw / count);
+					g_ads_uv_offset = (int32_t)(sum_uv / count);
+					LOG_INF("Calibration done: raw_offset=%d uv_offset=%d (samples=%lld)", g_ads_raw_offset, g_ads_uv_offset, count);
 				}
 				else
 				{
-					LOG_WRN("ads read failed: %d", rc);
+					LOG_WRN("Calibration collected no samples");
 				}
-				k_msleep(5000);
+			}
+
+			/* Replace simple LED loop with sampling when ads is OK */
+			{
+				const uint32_t sample_period_ms = 10;   // 100 Hz
+				const uint32_t rtt_interval_ms = 5000;  // RTT/log every 5s
+				g_last_log_ts = k_uptime_get();
+
+				while (1)
+				{
+					/* sample (timeout equal to period) */
+					int rc = ads1220_lib_read_sample(s_adsdev, &g_ads_raw, &g_ads_uv, K_MSEC(sample_period_ms));
+					if (rc != 0)
+					{
+						/* don't spam RTT every sample; keep as debug/warn (only useful if enabled) */
+						LOG_DBG("ads read failed: %d", rc);
+					}
+
+					/* RTT/log only every rtt_interval_ms (use offset-corrected values) */
+					uint64_t now = k_uptime_get();
+					if (now - g_last_log_ts >= rtt_interval_ms)
+					{
+						g_last_log_ts = now;
+						int32_t adj_raw = g_ads_raw - g_ads_raw_offset;
+						int32_t adj_uv = g_ads_uv - g_ads_uv_offset;
+						LOG_INF("ADS sample raw_adj=%d uv_adj=%d", adj_raw, adj_uv);
+						char rtt_buf[64];
+						snprintk(rtt_buf, sizeof(rtt_buf), "ADS sample raw=%d uv=%d\n", adj_raw, adj_uv);
+						SEGGER_RTT_WriteString(0, rtt_buf);
+					}
+
+					k_msleep(sample_period_ms);
+				}
 			}
 		}
 		else

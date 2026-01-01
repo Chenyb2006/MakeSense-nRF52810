@@ -75,6 +75,9 @@ int ads1220_lib_init(struct ads1220_dev **out_dev, const struct ads1220_config *
                    ((ADS1220_DEFAULT_GAIN << ADS1220_REG0_GAIN_SHIFT) & ADS1220_REG0_GAIN_MASK);
     uint8_t reg1 = ((ADS1220_DEFAULT_DR_INDEX << ADS1220_REG1_DR_SHIFT) & ADS1220_REG1_DR_MASK) |
                    ((ADS1220_DEFAULT_MODE << ADS1220_REG1_MODE_SHIFT) & ADS1220_REG1_MODE_MASK);
+#if (ADS1220_DEFAULT_CM)
+    reg1 |= ADS1220_REG1_CM;
+#endif
     uint8_t regs[2] = {reg0, reg1};
 
     int rc = ads1220_lib_write_regs(dev, ADS1220_REG0_ADDR, regs, 2);
