@@ -16,6 +16,7 @@
 #include <stdint.h>
 
 #include <ads1220.h>
+#include <lmp91000.h>
 
 /* 1000 msec = 1 sec */
 #define SLEEP_TIME_MS 1000
@@ -48,6 +49,19 @@ static const struct i2c_dt_spec lmp91000_i2c = I2C_DT_SPEC_GET(LMP91000_NODE);
 
 static const struct gpio_dt_spec lmp91000_en_dt =
 	GPIO_DT_SPEC_GET_OR(LMP91000_NODE, enable_gpios, {0});
+
+static const struct gpio_dt_spec *lmp91000_select_enable_gpio(void)
+{
+	if (lmp91000_en_dt.port != NULL && gpio_is_ready_dt(&lmp91000_en_dt))
+	{
+		return &lmp91000_en_dt;
+	}
+	if (lmp91000_en.port != NULL && gpio_is_ready_dt(&lmp91000_en))
+	{
+		return &lmp91000_en;
+	}
+	return NULL;
+}
 #if DT_NODE_HAS_PROP(ZEPHYR_USER_NODE, ads1220_drdy_gpios)
 static const struct gpio_dt_spec ads1220_drdy =
 	GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, ads1220_drdy_gpios);
@@ -681,98 +695,12 @@ static void i2c_scan_and_probe_basic(const struct device *i2c)
 	LOG_INF("I2C scan done (found=%d)", found);
 }
 
-/* LMP91000 register map (TI datasheet) */
-#define LMP91000_REG_STATUS 0x00
-#define LMP91000_REG_LOCK 0x01
-#define LMP91000_REG_TIACN 0x10
-#define LMP91000_REG_REFCN 0x11
-#define LMP91000_REG_MODECN 0x12
 
-static int lmp91000_reg_read(uint8_t reg, uint8_t *val)
+static void lmp91000_log_dt_config(void)
 {
-	if (val == NULL)
-	{
-		return -EINVAL;
-	}
-	return i2c_reg_read_byte_dt(&lmp91000_i2c, reg, val);
-}
-
-static int lmp91000_reg_write(uint8_t reg, uint8_t val)
-{
-	return i2c_reg_write_byte_dt(&lmp91000_i2c, reg, val);
-}
-
-static void lmp91000_dump_regs(const char *tag)
-{
-	uint8_t v = 0;
-	printk("%s\n", tag);
-	LOG_INF("%s", tag);
-
-	if (lmp91000_reg_read(LMP91000_REG_STATUS, &v) == 0)
-	{
-		printk("  STATUS 0x%02x\n", v);
-		LOG_INF("  STATUS 0x%02x", v);
-	}
-	if (lmp91000_reg_read(LMP91000_REG_LOCK, &v) == 0)
-	{
-		printk("  LOCK   0x%02x\n", v);
-		LOG_INF("  LOCK   0x%02x", v);
-	}
-	if (lmp91000_reg_read(LMP91000_REG_TIACN, &v) == 0)
-	{
-		printk("  TIACN  0x%02x\n", v);
-		LOG_INF("  TIACN  0x%02x", v);
-	}
-	if (lmp91000_reg_read(LMP91000_REG_REFCN, &v) == 0)
-	{
-		printk("  REFCN  0x%02x\n", v);
-		LOG_INF("  REFCN  0x%02x", v);
-	}
-	if (lmp91000_reg_read(LMP91000_REG_MODECN, &v) == 0)
-	{
-		printk("  MODECN 0x%02x\n", v);
-		LOG_INF("  MODECN 0x%02x", v);
-	}
-}
-
-static void lmp91000_apply_dt_config(void)
-{
-	const uint8_t tiacn = (uint8_t)DT_PROP(LMP91000_NODE, tiacn);
-	const uint8_t refcn = (uint8_t)DT_PROP(LMP91000_NODE, refcn);
-	const uint8_t modecn = (uint8_t)DT_PROP(LMP91000_NODE, modecn);
-
-	printk("LMP91000 DT cfg: TIACN=0x%02x REFCN=0x%02x MODECN=0x%02x\n", tiacn, refcn, modecn);
-	LOG_INF("LMP91000 DT cfg: TIACN=0x%02x REFCN=0x%02x MODECN=0x%02x", tiacn, refcn, modecn);
-
-	/* Unlock registers (datasheet: write 0x00 to LOCK to unlock). */
-	int uret = lmp91000_reg_write(LMP91000_REG_LOCK, 0x00);
-	if (uret != 0)
-	{
-		printk("LMP91000 unlock failed: %d\n", uret);
-		LOG_ERR("LMP91000 unlock failed: %d", uret);
-		return;
-	}
-
-	/* Apply configuration from devicetree. */
-	(void)lmp91000_reg_write(LMP91000_REG_TIACN, tiacn);
-	(void)lmp91000_reg_write(LMP91000_REG_REFCN, refcn);
-	(void)lmp91000_reg_write(LMP91000_REG_MODECN, modecn);
-
-	/* Read-back check. */
-	uint8_t r_tiacn = 0, r_refcn = 0, r_modecn = 0;
-	int r1 = lmp91000_reg_read(LMP91000_REG_TIACN, &r_tiacn);
-	int r2 = lmp91000_reg_read(LMP91000_REG_REFCN, &r_refcn);
-	int r3 = lmp91000_reg_read(LMP91000_REG_MODECN, &r_modecn);
-	if (r1 == 0 && r2 == 0 && r3 == 0)
-	{
-		printk("LMP91000 readback: TIACN=0x%02x REFCN=0x%02x MODECN=0x%02x\n", r_tiacn, r_refcn, r_modecn);
-		LOG_INF("LMP91000 readback: TIACN=0x%02x REFCN=0x%02x MODECN=0x%02x", r_tiacn, r_refcn, r_modecn);
-		if (r_tiacn != tiacn || r_refcn != refcn || r_modecn != modecn)
-		{
-			printk("LMP91000 cfg mismatch (maybe still locked?)\n");
-			LOG_WRN("LMP91000 cfg mismatch (maybe still locked?)");
-		}
-	}
+	const struct lmp91000_regs_config cfg = LMP91000_REGS_CONFIG_FROM_DT(LMP91000_NODE);
+	printk("LMP91000 DT cfg: TIACN=0x%02x REFCN=0x%02x MODECN=0x%02x\n", cfg.tiacn, cfg.refcn, cfg.modecn);
+	LOG_INF("LMP91000 DT cfg: TIACN=0x%02x REFCN=0x%02x MODECN=0x%02x", cfg.tiacn, cfg.refcn, cfg.modecn);
 }
 
 static void startup_simultaneous_blink(const struct gpio_dt_spec *a, const struct gpio_dt_spec *b, int cycles, int ms)
@@ -805,43 +733,30 @@ static void afe_i2c_bringup(void)
 		return;
 	}
 
-	/* Prefer enable-gpios on the device node; fall back to zephyr,user if present. */
-	const struct gpio_dt_spec *en = NULL;
-	if (lmp91000_en_dt.port != NULL && gpio_is_ready_dt(&lmp91000_en_dt))
-	{
-		en = &lmp91000_en_dt;
-	}
-	else if (lmp91000_en.port != NULL && gpio_is_ready_dt(&lmp91000_en))
-	{
-		en = &lmp91000_en;
-	}
-
-	if (en != NULL)
-	{
-		(void)gpio_pin_configure_dt(en, GPIO_OUTPUT_INACTIVE);
-		k_msleep(2);
-		/* Logical '1' means active, even if GPIO_ACTIVE_LOW. */
-		(void)gpio_pin_set_dt(en, 1);
-		k_msleep(10);
-		printk("LMP91000 enable asserted\n");
-		LOG_INF("LMP91000 enable asserted");
-	}
-
 	/* Optional bus scan to confirm the address wiring. */
 	i2c_scan_and_probe_basic(lmp91000_i2c.bus);
 
-	/* Probe the target device explicitly. */
-	int pret = i2c_write(lmp91000_i2c.bus, NULL, 0, lmp91000_i2c.addr);
-	if (pret != 0)
+	struct lmp91000_dev *dev = NULL;
+	const struct gpio_dt_spec *en = lmp91000_select_enable_gpio();
+	struct lmp91000_config cfg = {
+		.i2c = &lmp91000_i2c,
+		.enable = en,
+		.int_gpio = NULL,
+	};
+
+	int iret = lmp91000_lib_init(&dev, &cfg);
+	if (iret != 0)
 	{
-		printk("LMP91000 probe failed @0x%02x: %d\n", lmp91000_i2c.addr, pret);
-		LOG_ERR("LMP91000 probe failed @0x%02x: %d", lmp91000_i2c.addr, pret);
+		printk("LMP91000 init failed: %d\n", iret);
+		LOG_ERR("LMP91000 init failed: %d", iret);
 		return;
 	}
 
-	lmp91000_dump_regs("LMP91000 regs (before cfg)");
-	lmp91000_apply_dt_config();
-	lmp91000_dump_regs("LMP91000 regs (after cfg)");
+	lmp91000_log_dt_config();
+	lmp91000_lib_dump_regs(dev, "LMP91000 regs (before cfg)");
+	const struct lmp91000_regs_config rcfg = LMP91000_REGS_CONFIG_FROM_DT(LMP91000_NODE);
+	(void)lmp91000_lib_apply_config(dev, &rcfg, true);
+	lmp91000_lib_dump_regs(dev, "LMP91000 regs (after cfg)");
 }
 
 /*
@@ -920,17 +835,29 @@ int main(void)
 		}
 	}
 
-	/* LMP91000: quick I2C probe */
+	/* LMP91000: init + apply DT config (friend profile encoded in DTS) */
 	if (device_is_ready(lmp91000_i2c.bus))
 	{
-		int pret = i2c_write(lmp91000_i2c.bus, NULL, 0, lmp91000_i2c.addr);
-		if (pret == 0)
+		struct lmp91000_dev *lmpdev = NULL;
+		const struct gpio_dt_spec *en = lmp91000_select_enable_gpio();
+		struct lmp91000_config cfg = {
+			.i2c = &lmp91000_i2c,
+			.enable = en,
+			.int_gpio = NULL,
+		};
+		int lret = lmp91000_lib_init(&lmpdev, &cfg);
+		if (lret == 0 && lmpdev != NULL)
 		{
-			/* try a single status read */
-			uint8_t s = 0;
-			if (lmp91000_reg_read(LMP91000_REG_STATUS, &s) == 0)
+			lmp91000_log_dt_config();
+			const struct lmp91000_regs_config rcfg = LMP91000_REGS_CONFIG_FROM_DT(LMP91000_NODE);
+			int cret = lmp91000_lib_apply_config(lmpdev, &rcfg, true);
+			if (cret == 0)
 			{
-				lmp_ok = true;
+				uint8_t s = 0;
+				if (lmp91000_lib_read_status(lmpdev, &s) == 0)
+				{
+					lmp_ok = true;
+				}
 			}
 		}
 	}
@@ -1085,8 +1012,11 @@ int main(void)
 				uint8_t regs[2] = {reg0, reg1};
 				(void)ads1220_lib_write_regs(s_adsdev, ADS1220_REG0_ADDR, regs, 2);
 
-				/* Re-calibrate internal offset code (fast, and helps after mode switching). */
-				(void)ads1220_lib_calibrate(s_adsdev, ADS1220_DEFAULT_CAL_SAMPLES);
+				/* NOTE: Do not re-run offset calibration here. With the AFE enabled, the
+				 * channel can be biased (non-zero), which would make the library learn a
+				 * large offset_code and flatten subsequent samples to ~0 uV.
+				 * We rely on the existing one-time zeroing step later instead.
+				 */
 
 				/* Discard conversions until settle time elapses and we have enough samples. */
 				uint64_t settle_end = k_uptime_get() + APP_POST_TEMP_SETTLE_MS;

@@ -107,10 +107,10 @@
         reg = <0x48>;
         /* Optional: same net as zephyr,user lmp91000-en-gpios */
         enable-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
-        /* Default config (safe): keep in deep-sleep until you set these */
-        tiacn = <0x00>;
-        refcn = <0x00>;
-        modecn = <0x00>;
+        /* Friend-code default profile (TIACN/REFCN/MODECN) */
+        tiacn = <0x15>;
+        refcn = <0x90>;
+        modecn = <0x03>;
     };
 };
 
