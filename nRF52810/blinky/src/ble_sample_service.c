@@ -42,30 +42,9 @@ BT_GATT_SERVICE_DEFINE(sample_svc,
 
 #define SAMPLE_VALUE_ATTR_INDEX 2
 
-static void connected(struct bt_conn *conn, uint8_t err)
-{
-	if (err) {
-		LOG_WRN("connected: err=0x%02x", err);
-		return;
-	}
-	LOG_INF("connected");
-}
-
-static void disconnected(struct bt_conn *conn, uint8_t reason)
-{
-	ARG_UNUSED(conn);
-	LOG_INF("disconnected: reason=0x%02x", reason);
-}
-
-static struct bt_conn_cb conn_callbacks = {
-	.connected = connected,
-	.disconnected = disconnected,
-};
-
 int ble_sample_service_init(void)
 {
 	atomic_clear(&g_notify_enabled);
-	bt_conn_cb_register(&conn_callbacks);
 	return 0;
 }
 

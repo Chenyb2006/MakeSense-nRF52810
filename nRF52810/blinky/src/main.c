@@ -92,6 +92,82 @@ LOG_MODULE_REGISTER(app, LOG_LEVEL_INF);
 
 static bool s_ble_ready;
 
+static const uint8_t s_sample_svc_uuid128[16] = {
+	BT_UUID_128_ENCODE(0x12345678, 0x1234, 0x5678, 0x1234, 0x56789abcdef0)
+};
+static const uint8_t s_ad_flags[1] = { (BT_LE_AD_GENERAL | BT_LE_AD_NO_BREDR) };
+
+static const struct bt_data s_adv_ad[] = {
+	BT_DATA(BT_DATA_FLAGS, s_ad_flags, sizeof(s_ad_flags)),
+	BT_DATA(BT_DATA_UUID128_ALL, s_sample_svc_uuid128, sizeof(s_sample_svc_uuid128)),
+	BT_DATA(BT_DATA_NAME_COMPLETE, CONFIG_BT_DEVICE_NAME,
+		sizeof(CONFIG_BT_DEVICE_NAME) - 1),
+};
+
+static const struct bt_le_adv_param s_adv_param = {
+	.options = (BT_LE_ADV_OPT_CONNECTABLE | BT_LE_ADV_OPT_SCANNABLE),
+	.interval_min = BT_GAP_ADV_FAST_INT_MIN_2,
+	.interval_max = BT_GAP_ADV_FAST_INT_MAX_2,
+	.peer = NULL,
+};
+
+static struct k_work_delayable s_adv_restart_work;
+
+static int ble_adv_start(void);
+
+static void ble_adv_restart_work(struct k_work *work)
+{
+	ARG_UNUSED(work);
+
+	/* Be defensive: stop first (ignore errors), then start. */
+	(void)bt_le_adv_stop();
+	int err = ble_adv_start();
+	if (err) {
+		LOG_WRN("(work) Restart advertising failed (err %d)", err);
+		printk("BLE adv restart failed (err %d)\n", err);
+		return;
+	}
+	LOG_INF("(work) Advertising restarted");
+	SEGGER_RTT_WriteString(0, "BLE adv restarted\n");
+}
+
+static int ble_adv_start(void)
+{
+	int err = bt_le_adv_start(&s_adv_param, s_adv_ad, ARRAY_SIZE(s_adv_ad), NULL, 0);
+	if (err == -EALREADY) {
+		return 0;
+	}
+	return err;
+}
+
+static void ble_connected(struct bt_conn *conn, uint8_t err)
+{
+	ARG_UNUSED(conn);
+	if (err) {
+		LOG_WRN("BLE connected: err=0x%02x", err);
+		return;
+	}
+	LOG_INF("BLE connected");
+}
+
+static void ble_disconnected(struct bt_conn *conn, uint8_t reason)
+{
+	ARG_UNUSED(conn);
+	LOG_INF("BLE disconnected: reason=0x%02x", reason);
+	printk("BLE disconnected (reason 0x%02x)\n", reason);
+
+	/*
+	 * Connectable advertising stops when a connection is established.
+	 * Restart it asynchronously a moment later to avoid controller/host race.
+	 */
+	(void)k_work_reschedule(&s_adv_restart_work, K_MSEC(250));
+}
+
+static struct bt_conn_cb s_ble_conn_callbacks = {
+	.connected = ble_connected,
+	.disconnected = ble_disconnected,
+};
+
 static int ble_start(void)
 {
 	int err = bt_enable(NULL);
@@ -100,44 +176,12 @@ static int ble_start(void)
 		return err;
 	}
 
+	k_work_init_delayable(&s_adv_restart_work, ble_adv_restart_work);
+
 	(void)ble_sample_service_init();
+	bt_conn_cb_register(&s_ble_conn_callbacks);
 
-	/*
-	 * Start connectable advertising with flags + complete name + 128-bit UUID.
-	 *
-	 * Windows/bleak often fails to surface the local_name; advertising the service UUID
-	 * lets clients reliably identify the device.
-	 *
-	 * Size check (legacy adv payload is max 31 bytes):
-	 *  - Flags:                 3 bytes
-	 *  - UUID128 list (ALL):   18 bytes
-	 *  - Complete name:        10 bytes ("MakeSense" = 8 chars)
-	 *  Total:                 31 bytes
-	 */
-	static const uint8_t sample_svc_uuid128[16] = {
-		BT_UUID_128_ENCODE(0x12345678, 0x1234, 0x5678, 0x1234, 0x56789abcdef0)
-	};
-	static const uint8_t ad_flags[1] = { (BT_LE_AD_GENERAL | BT_LE_AD_NO_BREDR) };
-
-	const struct bt_data ad[] = {
-		BT_DATA(BT_DATA_FLAGS, ad_flags, sizeof(ad_flags)),
-		BT_DATA(BT_DATA_UUID128_ALL, sample_svc_uuid128, sizeof(sample_svc_uuid128)),
-		BT_DATA(BT_DATA_NAME_COMPLETE, CONFIG_BT_DEVICE_NAME,
-			sizeof(CONFIG_BT_DEVICE_NAME) - 1),
-	};
-
-	uint32_t adv_options = 0;
-	adv_options |= BT_LE_ADV_OPT_CONNECTABLE;
-	adv_options |= BT_LE_ADV_OPT_SCANNABLE;
-
-	const struct bt_le_adv_param adv_param = {
-		.options = adv_options,
-		.interval_min = BT_GAP_ADV_FAST_INT_MIN_2,
-		.interval_max = BT_GAP_ADV_FAST_INT_MAX_2,
-		.peer = NULL,
-	};
-
-	err = bt_le_adv_start(&adv_param, ad, ARRAY_SIZE(ad), NULL, 0);
+	err = ble_adv_start();
 	if (err) {
 		LOG_ERR("Advertising failed to start (err %d)", err);
 		return err;
@@ -216,11 +260,6 @@ static const uint32_t APP_POST_TEMP_SETTLE_MS = 2000;
 /* 至少丢弃的转换次数（防止短期暂态影响） */
 static const int APP_POST_TEMP_DISCARD_SAMPLES = 50;
 
-/* 下面这些常量通常无需修改，但保留以便调试 */
-/* 用于降低 SPI 速度的备用值（仅用于探测/诊断） */
-static const uint32_t APP_ADS_SLOW_FREQ_HZ = 125000u;
-
-
 /* ADS1220 command bytes (please confirm with datasheet if comm looks wrong) */
 #define ADS1220_CMD_RESET 0x06
 #define ADS1220_CMD_RREG(reg, n) (0x20u | (((reg) & 0x03u) << 2) | (((n) - 1u) & 0x03u))
@@ -230,7 +269,9 @@ static const uint32_t APP_ADS_SLOW_FREQ_HZ = 125000u;
 #define ADS1220_CMD_RDATA 0x10
 
 /* nRF SPIM lowest supported frequency is typically 125 kHz. */
+
 #define ADS1220_SLOW_FREQ_HZ 125000u
+
 
 static const struct spi_dt_spec ads1220_spi = SPI_DT_SPEC_GET(
 	ADS1220_NODE,
