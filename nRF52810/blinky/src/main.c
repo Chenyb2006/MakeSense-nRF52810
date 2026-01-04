@@ -11,12 +11,17 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/logging/log_ctrl.h>
 #include <zephyr/sys/printk.h>
+#include <zephyr/bluetooth/bluetooth.h>
+#include <zephyr/bluetooth/gap.h>
+#include <zephyr/bluetooth/hci.h>
+#include <zephyr/bluetooth/uuid.h>
 #include <SEGGER_RTT.h>
 
 #include <stdint.h>
 
 #include <ads1220.h>
 #include <lmp91000.h>
+#include <ble_sample_service.h>
 
 /* 1000 msec = 1 sec */
 #define SLEEP_TIME_MS 1000
@@ -74,6 +79,75 @@ static const struct gpio_dt_spec ads1220_drdy = {0};
 #endif
 
 LOG_MODULE_REGISTER(app, LOG_LEVEL_INF);
+
+/*
+ * Some NCS/Zephyr combinations used with the SoftDevice Controller expose
+ * BT_LE_ADV_OPT_SCANNABLE but not BT_LE_ADV_OPT_CONNECTABLE to the app.
+ * In Zephyr, the connectable bit is BIT(0). Provide a fallback so we can
+ * start connectable advertising reliably.
+ */
+#ifndef BT_LE_ADV_OPT_CONNECTABLE
+#define BT_LE_ADV_OPT_CONNECTABLE BIT(0)
+#endif
+
+static bool s_ble_ready;
+
+static int ble_start(void)
+{
+	int err = bt_enable(NULL);
+	if (err) {
+		LOG_ERR("Bluetooth init failed (err %d)", err);
+		return err;
+	}
+
+	(void)ble_sample_service_init();
+
+	/*
+	 * Start connectable advertising with flags + complete name + 128-bit UUID.
+	 *
+	 * Windows/bleak often fails to surface the local_name; advertising the service UUID
+	 * lets clients reliably identify the device.
+	 *
+	 * Size check (legacy adv payload is max 31 bytes):
+	 *  - Flags:                 3 bytes
+	 *  - UUID128 list (ALL):   18 bytes
+	 *  - Complete name:        10 bytes ("MakeSense" = 8 chars)
+	 *  Total:                 31 bytes
+	 */
+	static const uint8_t sample_svc_uuid128[16] = {
+		BT_UUID_128_ENCODE(0x12345678, 0x1234, 0x5678, 0x1234, 0x56789abcdef0)
+	};
+	static const uint8_t ad_flags[1] = { (BT_LE_AD_GENERAL | BT_LE_AD_NO_BREDR) };
+
+	const struct bt_data ad[] = {
+		BT_DATA(BT_DATA_FLAGS, ad_flags, sizeof(ad_flags)),
+		BT_DATA(BT_DATA_UUID128_ALL, sample_svc_uuid128, sizeof(sample_svc_uuid128)),
+		BT_DATA(BT_DATA_NAME_COMPLETE, CONFIG_BT_DEVICE_NAME,
+			sizeof(CONFIG_BT_DEVICE_NAME) - 1),
+	};
+
+	uint32_t adv_options = 0;
+	adv_options |= BT_LE_ADV_OPT_CONNECTABLE;
+	adv_options |= BT_LE_ADV_OPT_SCANNABLE;
+
+	const struct bt_le_adv_param adv_param = {
+		.options = adv_options,
+		.interval_min = BT_GAP_ADV_FAST_INT_MIN_2,
+		.interval_max = BT_GAP_ADV_FAST_INT_MAX_2,
+		.peer = NULL,
+	};
+
+	err = bt_le_adv_start(&adv_param, ad, ARRAY_SIZE(ad), NULL, 0);
+	if (err) {
+		LOG_ERR("Advertising failed to start (err %d)", err);
+		return err;
+	}
+	SEGGER_RTT_WriteString(0, "BLE adv started\n");
+
+	s_ble_ready = true;
+	LOG_INF("Bluetooth advertising started");
+	return 0;
+}
 
 // Add global variables for ADS1220 sample storage
 static int32_t g_ads_raw = 0;
@@ -815,6 +889,9 @@ int main(void)
 	/* Startup simultaneous blink to indicate detection starting */
 	startup_simultaneous_blink(&led, &led1, 3, 200);
 
+	/* Bring up BLE early so a central can connect during bring-up. */
+	(void)ble_start();
+
 	/* Quick health checks: ADS1220 (SPI) and LMP91000 (I2C). */
 	bool ads_ok = false;
 	bool lmp_ok = false;
@@ -1164,6 +1241,19 @@ int main(void)
 						int32_t adj_raw = g_ads_raw - g_ads_raw_offset;
 						int32_t adj_uv = g_ads_uv - g_ads_uv_offset;
 						int32_t temp_centi_c = (int32_t)(g_ads1220_temperature_c * 100.0f);
+
+						if (s_ble_ready)
+						{
+							struct makesense_sample_packet pkt = {
+								.uptime_ms = (uint32_t)now,
+								.adj_raw = adj_raw,
+								.adj_uv = adj_uv,
+								.temp_centi_c = (int16_t)temp_centi_c,
+								.flags = 0x0001u,
+							};
+							(void)ble_sample_notify(&pkt);
+						}
+
 						/* Send only via RTT to avoid duplicate LOG backend output */
 						char rtt_buf[128];
 						snprintk(rtt_buf, sizeof(rtt_buf), "ADS sample raw=%d uv=%d temp_centiC=%d\n", adj_raw, adj_uv, temp_centi_c);
