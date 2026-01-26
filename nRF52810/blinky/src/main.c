@@ -22,6 +22,8 @@
 #include <ads1220.h>
 #include <lmp91000.h>
 #include <ble_sample_service.h>
+#include "sense_task.h"
+#include "app_config.h"
 
 /* 1000 msec = 1 sec */
 #define SLEEP_TIME_MS 1000
@@ -196,69 +198,19 @@ static int ble_start(void)
 // Add global variables for ADS1220 sample storage
 static int32_t g_ads_raw = 0;
 static int32_t g_ads_uv = 0;
+
 /* Global temperature in Celsius (updated by 100Hz task) */
 volatile float g_ads1220_temperature_c = 0.0f;
 /* ADS device pointer used by temperature thread */
 static struct ads1220_dev *s_adsdev = NULL;
+/* LMP device pointer */
+static struct lmp91000_dev *s_lmpdev = NULL;
 /* Last RTT/log timestamp (ms) */
 static uint64_t g_last_log_ts = 0;
 
 /* Calibration offsets (software zero) */
 static int32_t g_ads_raw_offset = 0;
 static int32_t g_ads_uv_offset = 0;
-/* ==============================
- * 可调参数（调试/优化时修改此处）
- * All tunable parameters grouped here with Chinese comments to ease tuning.
- * 说明：将常用的时间窗、阈值、以及采样节拍放在文件顶部，便于快速调整。
- * ==============================
-*/
-
-/* 采样/输出节拍 */
-/* 通道采样节拍（毫秒），10ms -> 100Hz */
-static const uint32_t APP_CH_TICK_MS = 10;
-/* RTT/日志输出间隔（毫秒），默认每 5 秒输出一次 */
-static const uint32_t APP_RTT_INTERVAL_MS = 5000;
-/* 单次 ADS 读取超时时间（毫秒）——传给读取 API 的超时参数 */
-static const uint32_t APP_ADS_READ_TIMEOUT_MS = 100;
-
-/* 稳定性窗口（用于一次性去零检测） */
-/* 窗口长度（毫秒）：在该时间内收集样本用于计算峰峰值 */
-static const uint32_t APP_STABLE_WINDOW_MS = 500;
-/* 需要连续通过的稳定窗口个数，默认 5 个窗口连续合格才触发去零 */
-static const int APP_REQUIRED_STABLE_WINDOWS = 5;
-/* 每窗口最小样本数，避免样本太少导致误判 */
-static const int APP_MIN_SAMPLES_PER_WINDOW = 10;
-/* 稳定判定阈值，峰峰值允许范围（微伏）——目标 100 uV */
-static const int32_t APP_STABLE_SPAN_UV = 100; /* 100 µV */
-
-/* 一次性去零（软件偏移） */
-/* 去零持续时间（毫秒），在此期间对原始样本做平均 */
-static const uint32_t APP_ZERO_DURATION_MS = 3000;
-/* 去零采样间隔（毫秒），用于在去零期间的采样节拍 */
-static const uint32_t APP_ZERO_PERIOD_MS = 10;
-
-/* 启动时温度测量阶段（仅上电一次） */
-/* 温度等待稳定的最长超时（毫秒） */
-static const uint32_t APP_TEMP_SETTLE_TIMEOUT_MS = 15000;
-/* 温度稳定性窗口长度（毫秒） */
-static const uint32_t APP_TEMP_WINDOW_MS = 500;
-/* 需要连续多少个稳定窗口才认为温度稳定 */
-static const int APP_REQUIRED_TEMP_STABLE_WINDOWS = 3;
-/* 温度稳定阈值（厘摄氏度，1 = 0.01°C），例如 20 -> 0.20°C 峰峰 */
-static const int32_t APP_TEMP_STABLE_SPAN_CENTI_C = 20; /* 0.20 °C */
-/* 温度平均持续时间（毫秒） */
-static const uint32_t APP_TEMP_AVG_DURATION_MS = 3000;
-/* 温度采样周期（毫秒），50ms -> 20Hz */
-static const uint32_t APP_TEMP_PERIOD_MS = 50;
-
-/* Post-temperature 恢复（方案2 + 方案3）
- * 在读完内部温度（TS）后，确保回到通道模式并等待 ADC+滤波器稳定。
- * 两种保护措施：固定等待时间 + 丢弃一定数量的转换。
- */
-/* 固定等待时间（毫秒），用于让 ADC 滤波器 / 模拟节点恢复 */
-static const uint32_t APP_POST_TEMP_SETTLE_MS = 2000;
-/* 至少丢弃的转换次数（防止短期暂态影响） */
-static const int APP_POST_TEMP_DISCARD_SAMPLES = 50;
 
 /* ADS1220 command bytes (please confirm with datasheet if comm looks wrong) */
 #define ADS1220_CMD_RESET 0x06
@@ -975,6 +927,7 @@ int main(void)
 				if (lmp91000_lib_read_status(lmpdev, &s) == 0)
 				{
 					lmp_ok = true;
+                    s_lmpdev = lmpdev;
 				}
 			}
 		}
@@ -1156,165 +1109,26 @@ int main(void)
 			g_ads_uv_offset = 0;
 			LOG_INF("Channel phase: will zero once input is stable");
 
-			/* Phase 3: continuous ~100Hz channel sampling, RTT every 5 seconds. */
-			{
-				g_last_log_ts = k_uptime_get();
-				bool zeroed = false;
-				/* Stability detection (channel samples only, time-based window) */
-				int stable_windows = 0;
-				uint64_t window_start_ts = k_uptime_get();
-				int window_got = 0;
-				int32_t window_min_uv = INT32_MAX;
-				int32_t window_max_uv = INT32_MIN;
-				uint64_t next_tick = k_uptime_get();
-
-				while (1)
-				{
-					/* Channel sample */
-					int32_t tmp_raw = 0;
-					int32_t tmp_uv = 0;
-					int rc = ads1220_lib_read_sample(s_adsdev, &tmp_raw, &tmp_uv, K_MSEC(APP_ADS_READ_TIMEOUT_MS));
-					if (rc == 0)
-					{
-						g_ads_raw = tmp_raw;
-						g_ads_uv = tmp_uv;
-
-						if (!zeroed)
-						{
-							if (tmp_uv < window_min_uv)
-							{
-								window_min_uv = tmp_uv;
-							}
-							if (tmp_uv > window_max_uv)
-							{
-								window_max_uv = tmp_uv;
-							}
-							window_got++;
-						}
-					}
-					else
-					{
-						LOG_DBG("ads read failed: %d", rc);
-					}
-
-					/* Stable-window check and one-time zeroing */
-					if (!zeroed)
-					{
-						uint64_t now2 = k_uptime_get();
-						if ((now2 - window_start_ts) >= APP_STABLE_WINDOW_MS)
-						{
-							if (window_got >= APP_MIN_SAMPLES_PER_WINDOW)
-							{
-								int32_t span = window_max_uv - window_min_uv;
-								if (span <= APP_STABLE_SPAN_UV)
-								{
-									stable_windows++;
-									LOG_INF("Stable window ok: got=%d span_uv=%d stable=%d/%d",
-											window_got,
-											span,
-											stable_windows,
-											APP_REQUIRED_STABLE_WINDOWS);
-								}
-								else
-								{
-									stable_windows = 0;
-									LOG_INF("Stable window fail: got=%d span_uv=%d (reset)", window_got, span);
-								}
-							}
-							else
-							{
-								stable_windows = 0;
-								LOG_INF("Stable window insufficient samples: got=%d (need>=%d)", window_got, APP_MIN_SAMPLES_PER_WINDOW);
-							}
-
-							window_start_ts = now2;
-							window_got = 0;
-							window_min_uv = INT32_MAX;
-							window_max_uv = INT32_MIN;
-
-							if (stable_windows >= APP_REQUIRED_STABLE_WINDOWS)
-							{
-								LOG_INF("Input stabilized; performing one-time zeroing");
-								uint64_t calib_end = k_uptime_get() + APP_ZERO_DURATION_MS;
-								int64_t sum_raw = 0;
-								int64_t sum_uv = 0;
-								int64_t count = 0;
-
-								while (k_uptime_get() < calib_end)
-								{
-									int32_t z_raw = 0;
-									int32_t z_uv = 0;
-									int zrc = ads1220_lib_read_sample(s_adsdev, &z_raw, &z_uv, K_MSEC(APP_ADS_READ_TIMEOUT_MS));
-									if (zrc == 0)
-									{
-										sum_raw += z_raw;
-										sum_uv += z_uv;
-										count++;
-									}
-									k_msleep(APP_ZERO_PERIOD_MS);
-								}
-
-								if (count > 0)
-								{
-									g_ads_raw_offset = (int32_t)(sum_raw / count);
-									g_ads_uv_offset = (int32_t)(sum_uv / count);
-									LOG_INF("Zeroing done: raw_offset=%d uv_offset=%d (samples=%lld)",
-											g_ads_raw_offset,
-											g_ads_uv_offset,
-											count);
-								}
-								else
-								{
-									LOG_WRN("Zeroing collected no samples; leaving offsets unchanged");
-								}
-
-								zeroed = true;
-								stable_windows = 0;
-							}
-						}
-					}
-
-					/* RTT/log only every rtt_interval_ms (use offset-corrected values) */
-					uint64_t now = k_uptime_get();
-					if (zeroed && (now - g_last_log_ts >= APP_RTT_INTERVAL_MS))
-					{
-						g_last_log_ts = now;
-						int32_t adj_raw = g_ads_raw - g_ads_raw_offset;
-						int32_t adj_uv = g_ads_uv - g_ads_uv_offset;
-						int32_t temp_centi_c = (int32_t)(g_ads1220_temperature_c * 100.0f);
-
-						if (s_ble_ready)
-						{
-							struct makesense_sample_packet pkt = {
-								.uptime_ms = (uint32_t)now,
-								.adj_raw = adj_raw,
-								.adj_uv = adj_uv,
-								.temp_centi_c = (int16_t)temp_centi_c,
-								.flags = 0x0001u,
-							};
-							(void)ble_sample_notify(&pkt);
-						}
-
-						/* Send only via RTT to avoid duplicate LOG backend output */
-						char rtt_buf[128];
-						snprintk(rtt_buf, sizeof(rtt_buf), "ADS sample raw=%d uv=%d temp_centiC=%d\n", adj_raw, adj_uv, temp_centi_c);
-						SEGGER_RTT_WriteString(0, rtt_buf);
-					}
-
-					/* Best-effort 100Hz pacing */
-					next_tick += APP_CH_TICK_MS;
-					int32_t sleep_ms = (int32_t)(next_tick - k_uptime_get());
-					if (sleep_ms > 0)
-					{
-						k_msleep((uint32_t)sleep_ms);
-					}
-					else
-					{
-						/* behind schedule; don't sleep */
-						next_tick = k_uptime_get();
-					}
-				}
-			}
+			/* Phase 3: Run the Sense Task (Detection Algorithm) */
+			if (s_lmpdev && s_adsdev) 
+            {
+                LOG_INF("Starting Sense Task Loop");
+                while (1) {
+                    /* Run Common Sense Task: 7K gain, 0 Bias, 5 seconds loop, 100 samples ~ 50ms interval */
+                    /* Note: The task function blocks for 'time' ms. We loop it to run forever/continuously. */
+                    sense_task_run_common(s_lmpdev, s_adsdev,
+                                          APP_LMP_GAIN,           /* Gain */
+                                          APP_LMP_BIAS_MV,        /* Bias mV */
+                                          APP_LOOP_DURATION_MS,   /* Time ms per run */
+                                          APP_SAMPLES_PER_LOOP,   /* Samples */
+                                          6                       /* Range (uA) - for logging unit */
+                    );
+                    /* Optional delay between runs if needed, or just loop immediately */
+                }
+            } else {
+                LOG_ERR("LMP or ADS dev missing, cannot run sense task");
+                while(1) k_msleep(1000);
+            }
 		}
 		else
 		{
