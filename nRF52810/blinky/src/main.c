@@ -170,6 +170,20 @@ static struct bt_conn_cb s_ble_conn_callbacks = {
 	.disconnected = ble_disconnected,
 };
 
+/* BLE Command callback handler */
+static void ble_command_handler(uint8_t cmd)
+{
+	switch (cmd) {
+	case BLE_CMD_TRIGGER_ZERO:
+		LOG_INF("BLE: Trigger Zero command received");
+		sense_task_request_zero();
+		break;
+	default:
+		LOG_WRN("BLE: Unknown command 0x%02x", cmd);
+		break;
+	}
+}
+
 static int ble_start(void)
 {
 	int err = bt_enable(NULL);
@@ -181,6 +195,7 @@ static int ble_start(void)
 	k_work_init_delayable(&s_adv_restart_work, ble_adv_restart_work);
 
 	(void)ble_sample_service_init();
+	ble_set_command_callback(ble_command_handler);  /* Register command callback */
 	bt_conn_cb_register(&s_ble_conn_callbacks);
 
 	err = ble_adv_start();
@@ -938,6 +953,9 @@ int main(void)
 	char combined[96];
 	snprintk(combined, sizeof(combined), "ADS1220 %s\nLMP91000 %s\n", ads_ok ? "OK" : "FAIL", lmp_ok ? "OK" : "FAIL");
 	SEGGER_RTT_WriteString(0, combined);
+	
+	/* Send startup status via BLE */
+	ble_string_notify("Loading...");
 
 	/* If ADS1220 probe succeeded, initialize our lightweight ADS1220 library
 	 * and perform calibration + periodic sampling. This uses the DT alias
@@ -970,6 +988,7 @@ int main(void)
 			 */
 			{
 				LOG_INF("Temp phase: waiting for stability");
+				ble_string_notify("测温中...");
 				uint64_t deadline = k_uptime_get() + APP_TEMP_SETTLE_TIMEOUT_MS;
 				uint64_t window_start = k_uptime_get();
 				int stable_windows = 0;
@@ -1112,7 +1131,9 @@ int main(void)
 			/* Phase 3: Run the Sense Task (Detection Algorithm) */
 			if (s_lmpdev && s_adsdev) 
             {
+                sense_task_init_led();  /* Initialize LED for zero-complete feedback */
                 LOG_INF("Starting Sense Task Loop");
+                ble_string_notify("就绪");
                 while (1) {
                     /* Run Common Sense Task: 7K gain, 0 Bias, 5 seconds loop, 100 samples ~ 50ms interval */
                     /* Note: The task function blocks for 'time' ms. We loop it to run forever/continuously. */

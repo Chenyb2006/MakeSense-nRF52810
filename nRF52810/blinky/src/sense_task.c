@@ -5,6 +5,7 @@
 
 #include "sense_task.h"
 #include <zephyr/kernel.h>
+#include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
 #include <stdio.h>
 #include <math.h>
@@ -12,6 +13,36 @@
 #include "ble_sample_service.h" /* For notifying BLE if needed, or we just RTT */
 
 LOG_MODULE_REGISTER(sense_task, LOG_LEVEL_INF);
+
+/* LED for visual feedback */
+#define LED0_NODE DT_ALIAS(led0)
+#if DT_NODE_EXISTS(LED0_NODE)
+static const struct gpio_dt_spec s_led = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
+#else
+static const struct gpio_dt_spec s_led = {0};
+#endif
+static bool s_led_ready = false;
+
+/* Blink LED twice for visual feedback */
+static void blink_led_twice(void)
+{
+    if (!s_led_ready || s_led.port == NULL) return;
+    for (int i = 0; i < 2; i++) {
+        gpio_pin_set_dt(&s_led, 1);
+        k_msleep(100);
+        gpio_pin_set_dt(&s_led, 0);
+        k_msleep(100);
+    }
+}
+
+void sense_task_init_led(void)
+{
+    if (s_led.port != NULL && gpio_is_ready_dt(&s_led)) {
+        gpio_pin_configure_dt(&s_led, GPIO_OUTPUT_INACTIVE);
+        s_led_ready = true;
+        LOG_INF("Sense task LED initialized");
+    }
+}
 
 /* Global variable for J-Scope monitoring (1-second average) */
 volatile float g_sense_current_avg_ua = 0.0f;
@@ -21,6 +52,25 @@ volatile float g_sense_current_ua = 0.0f;
 /* Auto-Zero state variables */
 static float s_zero_offset_ua = 0.0f;
 static bool s_zero_done = false;
+
+/* Sliding window buffer for auto-zero (declared here for reset access) */
+static float s_win_buf[APP_AUTO_ZERO_SAMPLES];
+static int s_win_idx = 0;
+static int s_win_count = 0;
+static uint32_t s_zero_start_ms = 0;
+
+void sense_task_request_zero(void)
+{
+    LOG_INF("Zero requested via BLE");
+    SEGGER_RTT_WriteString(0, "Zero requested via BLE\n");
+    
+    /* Reset auto-zero state */
+    s_zero_done = false;
+    s_zero_offset_ua = 0.0f;
+    s_win_idx = 0;
+    s_win_count = 0;
+    s_zero_start_ms = 0;
+}
 
 /* Helper to get R_TIA from gain bits */
 static uint32_t get_tia_ohm(uint8_t gain_bits)
@@ -230,26 +280,27 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
 #if APP_ENABLE_AUTO_ZERO
         /* Calibration Logic */
         if (!s_zero_done) {
-            static float win_buf[APP_AUTO_ZERO_SAMPLES]; /* Window Buffer */
-            static int win_idx = 0;
-            static int win_count = 0;
-            static uint32_t zero_start_ms = 0;
+            /* Use global variables (s_win_buf, s_win_idx, s_win_count, s_zero_start_ms)
+             * to allow BLE command to reset the auto-zero process */
 
-            if (zero_start_ms == 0) zero_start_ms = k_uptime_get_32();
+            if (s_zero_start_ms == 0) {
+                s_zero_start_ms = k_uptime_get_32();
+                ble_string_notify("调零中...");  /* Notify BLE: zeroing in progress */
+            }
 
             /* Add sample to sliding window */
-            win_buf[win_idx] = current_uA;
-            win_idx = (win_idx + 1) % APP_AUTO_ZERO_SAMPLES;
-            if (win_count < APP_AUTO_ZERO_SAMPLES) win_count++;
+            s_win_buf[s_win_idx] = current_uA;
+            s_win_idx = (s_win_idx + 1) % APP_AUTO_ZERO_SAMPLES;
+            if (s_win_count < APP_AUTO_ZERO_SAMPLES) s_win_count++;
 
             /* Only check stability if window is full */
-            if (win_count >= APP_AUTO_ZERO_SAMPLES) {
+            if (s_win_count >= APP_AUTO_ZERO_SAMPLES) {
                  float w_min = 100000.0f;
                  float w_max = -100000.0f;
                  float w_sum = 0.0f;
                  
                  for(int i=0; i<APP_AUTO_ZERO_SAMPLES; i++) {
-                     float v = win_buf[i];
+                     float v = s_win_buf[i];
                      if(v < w_min) w_min = v;
                      if(v > w_max) w_max = v;
                      w_sum += v;
@@ -265,10 +316,12 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
                      char msg[96];
                      snprintf(msg, sizeof(msg), "Stable! P-P=%.3f, Offset=%.3f uA\n", (double)peak_to_peak, (double)s_zero_offset_ua);
                      SEGGER_RTT_WriteString(0, msg);
+                     ble_string_notify("调零完成");  /* Notify BLE: zeroing complete */
+                     blink_led_twice();  /* Visual feedback */
                  }
                  /* Check 2: Timeout? Force use average if verified */
                  else {
-                     uint32_t elapsed = k_uptime_get_32() - zero_start_ms;
+                     uint32_t elapsed = k_uptime_get_32() - s_zero_start_ms;
                      if (elapsed > APP_AUTO_ZERO_TIMEOUT_MS) {
                          s_zero_offset_ua = w_sum / (float)APP_AUTO_ZERO_SAMPLES;
                          s_zero_done = true;
@@ -276,18 +329,17 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
                          char msg[96];
                          snprintf(msg, sizeof(msg), "Timeout (%dms)! Forced Offset=%.3f uA\n", elapsed, (double)s_zero_offset_ua);
                          SEGGER_RTT_WriteString(0, msg);
+                         ble_string_notify("调零超时");  /* Notify BLE: zeroing timeout */
+                         blink_led_twice();  /* Visual feedback */
                      }
                  }
             }
 
-            /* Log status periodically (e.g. every 10 samples) to see drift */
-            if (win_count >= APP_AUTO_ZERO_SAMPLES && (win_idx % 20 == 0)) {
-                 /* Optional: print debug info about current stability */
-                 // SEGGER_RTT_WriteString(0, "Stabilizing...\n");
+            /* Only continue (skip normal processing) if still zeroing */
+            if (!s_zero_done) {
+                k_msleep(interval);
+                continue;
             }
-
-            k_msleep(interval);
-            continue; 
         }
 
         /* Apply Offset */
@@ -321,23 +373,33 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
             /* Reset accumulator */
             sum_val_print = 0.0f;
             acc_count = 0;
-        }
 
-        if (1) { /* Check if BLE connected? s_ble_ready is static in main... need a way to know. */
-             /* We can just call ble_sample_notify. It checks internally usually, or we invoke a helper. 
-              * But ble_sample_notify is in ble_sample_service.c.
-              * Let's assume we can call it.
-              */
-             struct makesense_sample_packet pkt = {
+            /* Notify BLE at 1Hz (Average data) */
+            /* 1. Binary Packet (Original) */
+            struct makesense_sample_packet pkt = {
                 .uptime_ms = k_uptime_get_32(),
-                .adj_raw = raw,
-                .adj_uv = uv,
-                /* We don't have temp here easily unless we read it or pass it. Using 0 for now or global? */
+                .adj_raw = raw,  /* Note: using last raw sample, ideally should use avg raw but uv is more important */
+                .adj_uv = (int32_t)(avg * r_tia), /* Back-calculate UV or just use current? constructing packet using Avg Current is weird.
+                                                     Better to send Avg Current in a new field? 
+                                                     Actually user wants 1Hz update. Let's send the last Packet but maybe we should send Avg?
+                                                     Let's stick to what structure supports. 
+                                                     "adj_uv" is usually what we send. Let's send (avg * r) as uv.
+                                                   */
                 .temp_centi_c = 0, 
                 .flags = 0x0001
              };
              ble_sample_notify(&pkt);
+
+             /* 2. String Packet (Pure number for Plotter compatibility) */
+             char str_buf[32];
+             snprintf(str_buf, sizeof(str_buf), "%.3f", (double)avg);
+             ble_string_notify(str_buf);
         }
+
+        /* 
+         * REMOVED per-sample notification to satisfy "1Hz update" requirement.
+         * The BLE update is now handled inside the 1-second average block above.
+         */
 
         k_msleep(interval);
     }

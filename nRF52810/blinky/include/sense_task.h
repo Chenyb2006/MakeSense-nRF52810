@@ -58,4 +58,16 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
                            uint8_t gain, int16_t bias, uint32_t time, 
                            uint16_t samples, uint8_t range);
 
+/**
+ * @brief 初始化 Sense Task 使用的 LED（用于调零成功反馈）
+ */
+void sense_task_init_led(void);
+
+/**
+ * @brief 请求重新执行调零（可由 BLE 命令触发）
+ * 
+ * 调用此函数会重置调零状态，下一个采样周期会重新执行自动调零逻辑
+ */
+void sense_task_request_zero(void);
+
 #endif /* SENSE_TASK_H_ */
