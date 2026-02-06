@@ -186,7 +186,7 @@ void sense_task_run_multivolts(struct lmp91000_dev *lmp, struct ads1220_dev *ads
     /* 3-lead, Internal Zero 50%, Ref Source Internal (assuming), FET Short Disable */
     struct lmp91000_regs_config cfg;
     cfg.tiacn = gain | LMP91000_TIACN_RLOAD_10; /* default Rload 10 ohm */
-    cfg.refcn = LMP91000_REFCN_SOURCE_INT | LMP91000_REFCN_INTZ_50; /* Base refcn */
+    cfg.refcn = LMP91000_REFCN_SOURCE_EXT | LMP91000_REFCN_INTZ_20; /* Base refcn */
     cfg.modecn = LMP91000_MODECN_FET_SHORT_DIS | LMP91000_MODECN_OP_MODE_AMPEROMETRIC;
     
     lmp91000_lib_apply_config(lmp, &cfg, true);
@@ -247,17 +247,23 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
 
     struct lmp91000_regs_config cfg;
     cfg.tiacn = gain | LMP91000_TIACN_RLOAD_10;
-    cfg.refcn = LMP91000_REFCN_SOURCE_INT | LMP91000_REFCN_INTZ_50;
+    cfg.refcn = LMP91000_REFCN_SOURCE_EXT | LMP91000_REFCN_INTZ_20;
     cfg.modecn = LMP91000_MODECN_FET_SHORT_DIS | LMP91000_MODECN_OP_MODE_AMPEROMETRIC;
 
     lmp91000_lib_apply_config(lmp, &cfg, true);
 
-    char header[64];
+    char header[128];
     const char *unit = (range == 12) ? "pA" : (range == 9) ? "nA" : (range == 6) ? "uA" : (range == 3) ? "mA" : "?";
-    snprintf(header, sizeof(header), "Voltage(mV),Time(ms),AvgCurrent(%s)\n", unit);
+    snprintf(header, sizeof(header), "Bias(mV),Time(ms),AvgCur(uA),AvgVolts(mV),AdjCur(uA),AdjVolts(mV)\n");
     SEGGER_RTT_WriteString(0, header);
     
+    /* Internal Zero voltage in mV (VREF_EXT=2.5V, INTZ=20%) */
+    const float internal_zero_mv = 2500.0f * 0.20f;  /* 500 mV */
+    
     set_bias_helper(lmp, bias);
+    
+    /* Debug: Dump registers to confirm configuration */
+    lmp91000_lib_dump_regs(lmp, "LMP Regs Check");
     
     uint32_t interval = 100;
     if (samples > 0) interval = time / samples;
@@ -365,35 +371,46 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
             
             /* Update global variable for J-Scope */
             g_sense_current_avg_ua = avg; 
+            
+            float avg_mv = (avg * (float)r_tia) / 1000.0f;
 
-            char buf[64];
-            snprintf(buf, sizeof(buf), "%d,%u,%.3f\n", bias, k_uptime_get_32(), (double)avg);
+            /* Calculate adjusted values (subtract Internal Zero offset) */
+            float adj_mv = avg_mv - internal_zero_mv;
+            float adj_ua = (adj_mv * 1000.0f) / (float)r_tia;  /* mV to uV, then divide by R */
+
+            char buf[128];
+            snprintf(buf, sizeof(buf), "%d,%u,%.3f,%.3f,%.3f,%.3f\n", bias, k_uptime_get_32(), (double)avg, (double)avg_mv, (double)adj_ua, (double)adj_mv);
             SEGGER_RTT_WriteString(0, buf);
 
             /* Reset accumulator */
             sum_val_print = 0.0f;
             acc_count = 0;
 
-            /* Notify BLE at 1Hz (Average data) */
-            /* 1. Binary Packet (Original) */
-            struct makesense_sample_packet pkt = {
-                .uptime_ms = k_uptime_get_32(),
-                .adj_raw = raw,  /* Note: using last raw sample, ideally should use avg raw but uv is more important */
-                .adj_uv = (int32_t)(avg * r_tia), /* Back-calculate UV or just use current? constructing packet using Avg Current is weird.
-                                                     Better to send Avg Current in a new field? 
-                                                     Actually user wants 1Hz update. Let's send the last Packet but maybe we should send Avg?
-                                                     Let's stick to what structure supports. 
-                                                     "adj_uv" is usually what we send. Let's send (avg * r) as uv.
-                                                   */
-                .temp_centi_c = 0, 
-                .flags = 0x0001
-             };
-             ble_sample_notify(&pkt);
-
-             /* 2. String Packet (Pure number for Plotter compatibility) */
-             char str_buf[32];
-             snprintf(str_buf, sizeof(str_buf), "%.3f", (double)avg);
-             ble_string_notify(str_buf);
+             /* Notify BLE at 1Hz (Average data) */
+             /* 1. Binary Packet - send adjusted values */
+             struct makesense_sample_packet pkt = {
+                 .uptime_ms = k_uptime_get_32(),
+                 .adj_raw = raw,
+                 .adj_uv = (int32_t)(adj_mv * 1000.0f),  /* Adjusted voltage in uV */
+                 .temp_centi_c = 0, 
+                 .flags = 0x0001
+              };
+              int err = ble_sample_notify(&pkt);
+              if (err == -EACCES) {
+                  LOG_DBG("Binary notify skipped: not subscribed");
+              } else if (err < 0) {
+                  LOG_WRN("Binary notify failed: %d", err);
+              }
+ 
+              /* 2. String Packet - send adjusted current for Plotter compatibility */
+              char str_buf[32];
+              snprintf(str_buf, sizeof(str_buf), "%.3f", (double)adj_ua);
+              err = ble_string_notify(str_buf);
+              if (err == -EACCES) {
+                  LOG_DBG("String notify skipped: not subscribed");
+              } else if (err < 0) {
+                  LOG_WRN("String notify failed: %d", err);
+              }
         }
 
         /* 

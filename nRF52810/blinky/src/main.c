@@ -970,7 +970,7 @@ int main(void)
 		acfg.spi = &ads_spi;
 		acfg.drdy = &ads1220_drdy;
 		/* External VREF on this board is 2.5 V */
-		acfg.vref_uv = 2500000u;
+		acfg.vref_uv = 2048000u;
 		int ainit = ads1220_lib_init(&adsdev, &acfg);
 		if (ainit == 0 && adsdev != NULL)
 		{

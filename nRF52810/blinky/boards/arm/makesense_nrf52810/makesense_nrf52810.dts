@@ -109,7 +109,7 @@
         enable-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
         /* Friend-code default profile (TIACN/REFCN/MODECN) */
         tiacn = <0x15>;
-        refcn = <0x90>;
+        refcn = <0x93>;
         modecn = <0x03>;
     };
 };
