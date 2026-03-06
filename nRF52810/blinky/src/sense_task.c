@@ -9,7 +9,7 @@
 #include <zephyr/logging/log.h>
 #include <stdio.h>
 #include <math.h>
-#include <SEGGER_RTT.h>
+
 #include "ble_sample_service.h" /* For notifying BLE if needed, or we just RTT */
 
 LOG_MODULE_REGISTER(sense_task, LOG_LEVEL_INF);
@@ -62,7 +62,7 @@ static uint32_t s_zero_start_ms = 0;
 void sense_task_request_zero(void)
 {
     LOG_INF("Zero requested via BLE");
-    SEGGER_RTT_WriteString(0, "Zero requested via BLE\n");
+    printk("%s", "Zero requested via BLE\n");
     
     /* Reset auto-zero state */
     s_zero_done = false;
@@ -202,7 +202,7 @@ void sense_task_run_multivolts(struct lmp91000_dev *lmp, struct ads1220_dev *ads
     /* In ref: current = pow(10, range) * measured. */
     const char *unit = (range == 12) ? "pA" : (range == 9) ? "nA" : (range == 6) ? "uA" : (range == 3) ? "mA" : "?";
     snprintf(header, sizeof(header), "Voltage(mV),Time(ms),Current(%s)\n", unit);
-    SEGGER_RTT_WriteString(0, header);
+    printk("%s", header);
 
     uint32_t r_tia = get_tia_ohm(gain);
     if (r_tia == 0) r_tia = 2750; /* avoid div by 0, default */
@@ -229,7 +229,7 @@ void sense_task_run_multivolts(struct lmp91000_dev *lmp, struct ads1220_dev *ads
 
             char buf[64];
             snprintf(buf, sizeof(buf), "%d,%u,%.3f\n", voltages[i], k_uptime_get_32(), (double)val_to_print);
-            SEGGER_RTT_WriteString(0, buf);
+            printk("%s", buf);
             
             k_msleep(interval);
         }
@@ -255,7 +255,7 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
     char header[128];
     const char *unit = (range == 12) ? "pA" : (range == 9) ? "nA" : (range == 6) ? "uA" : (range == 3) ? "mA" : "?";
     snprintf(header, sizeof(header), "Bias(mV),Time(ms),AvgCur(uA),AvgVolts(mV),AdjCur(uA),AdjVolts(mV)\n");
-    SEGGER_RTT_WriteString(0, header);
+    printk("%s", header);
     
     /* Internal Zero voltage in mV (VREF_EXT=2.5V, INTZ=50%) */
     const float internal_zero_mv = 2500.0f * 0.50f;  /* 1250 mV */
@@ -291,7 +291,7 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
 
             if (s_zero_start_ms == 0) {
                 s_zero_start_ms = k_uptime_get_32();
-                ble_string_notify("调零中...");  /* Notify BLE: zeroing in progress */
+                ble_string_notify("调零�?..");  /* Notify BLE: zeroing in progress */
             }
 
             /* Add sample to sliding window */
@@ -321,7 +321,7 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
                      
                      char msg[96];
                      snprintf(msg, sizeof(msg), "Stable! P-P=%.3f, Offset=%.3f uA\n", (double)peak_to_peak, (double)s_zero_offset_ua);
-                     SEGGER_RTT_WriteString(0, msg);
+                     printk("%s", msg);
                      ble_string_notify("调零完成");  /* Notify BLE: zeroing complete */
                      blink_led_twice();  /* Visual feedback */
                  }
@@ -334,7 +334,7 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
                          
                          char msg[96];
                          snprintf(msg, sizeof(msg), "Timeout (%dms)! Forced Offset=%.3f uA\n", elapsed, (double)s_zero_offset_ua);
-                         SEGGER_RTT_WriteString(0, msg);
+                         printk("%s", msg);
                          ble_string_notify("调零超时");  /* Notify BLE: zeroing timeout */
                          blink_led_twice();  /* Visual feedback */
                      }
@@ -386,7 +386,7 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
 
             char buf[128];
             snprintf(buf, sizeof(buf), "%d,%u,%.3f,%.3f,%.3f,%.3f\n", bias, k_uptime_get_32(), (double)avg, (double)avg_mv, (double)adj_ua, (double)adj_mv);
-            SEGGER_RTT_WriteString(0, buf);
+            printk("%s", buf);
 
             /* Reset accumulator */
             sum_val_print = 0.0f;

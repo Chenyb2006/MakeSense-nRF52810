@@ -1,0 +1,3 @@
+@echo off
+echo Flashing firmware with J-Link...
+"C:\Program Files\SEGGER\JLink\JLink.exe" -device nRF52810_xxAA -if SWD -speed 4000 -autoconnect 1 -CommanderScript flash.jlink

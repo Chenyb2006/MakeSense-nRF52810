@@ -15,7 +15,7 @@
 #include <zephyr/bluetooth/gap.h>
 #include <zephyr/bluetooth/hci.h>
 #include <zephyr/bluetooth/uuid.h>
-#include <SEGGER_RTT.h>
+
 
 #include <stdint.h>
 
@@ -130,7 +130,7 @@ static void ble_adv_restart_work(struct k_work *work)
 		return;
 	}
 	LOG_INF("(work) Advertising restarted");
-	SEGGER_RTT_WriteString(0, "BLE adv restarted\n");
+	printk("%s", "BLE adv restarted\n");
 }
 
 static int ble_adv_start(void)
@@ -203,7 +203,7 @@ static int ble_start(void)
 		LOG_ERR("Advertising failed to start (err %d)", err);
 		return err;
 	}
-	SEGGER_RTT_WriteString(0, "BLE adv started\n");
+	printk("%s", "BLE adv started\n");
 
 	s_ble_ready = true;
 	LOG_INF("Bluetooth advertising started");
@@ -440,7 +440,7 @@ static void fail_forever(const struct gpio_dt_spec *led_spec, int code)
 		/* Keep emitting something so late-attaching RTT viewers still see it. */
 		char msg[48];
 		snprintk(msg, sizeof(msg), "FAIL code=%d\n", code);
-		SEGGER_RTT_WriteString(0, msg);
+		printk("%s", msg);
 		printk("FAIL code=%d\n", code);
 		blink_pattern(led_spec, code, 120, 120);
 		k_msleep(700);
@@ -904,7 +904,7 @@ int main(void)
 	bool ads_ok = false;
 	bool lmp_ok = false;
 
-	/* ADS1220: quick probe — check SPI ready and DRDY line if present */
+	/* ADS1220: quick probe �?check SPI ready and DRDY line if present */
 	if (spi_is_ready_dt(&ads1220_spi))
 	{
 		ads_ok = true;
@@ -952,7 +952,7 @@ int main(void)
 	/* single RTT write with both status lines to avoid duplication */
 	char combined[96];
 	snprintk(combined, sizeof(combined), "ADS1220 %s\nLMP91000 %s\n", ads_ok ? "OK" : "FAIL", lmp_ok ? "OK" : "FAIL");
-	SEGGER_RTT_WriteString(0, combined);
+	printk("%s", combined);
 	
 	/* Send startup status via BLE */
 	ble_string_notify("Loading...");
@@ -988,7 +988,7 @@ int main(void)
 			 */
 			{
 				LOG_INF("Temp phase: waiting for stability");
-				ble_string_notify("测温中...");
+				ble_string_notify("测温�?..");
 				uint64_t deadline = k_uptime_get() + APP_TEMP_SETTLE_TIMEOUT_MS;
 				uint64_t window_start = k_uptime_get();
 				int stable_windows = 0;
@@ -1074,7 +1074,7 @@ int main(void)
 					LOG_INF("ADS temp_centiC=%d", temp_centi_c);
 					char rtt_buf[96];
 					snprintk(rtt_buf, sizeof(rtt_buf), "ADS temp_centiC=%d\n", temp_centi_c);
-					SEGGER_RTT_WriteString(0, rtt_buf);
+					printk("%s", rtt_buf);
 				}
 			}
 
