@@ -107,9 +107,14 @@
         reg = <0x48>;
         /* Optional: same net as zephyr,user lmp91000-en-gpios */
         enable-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
-        /* Friend-code default profile (TIACN/REFCN/MODECN) */
-        tiacn = <0x15>;
-        refcn = <0x93>;
+        /* LMP91000 register defaults — must match sense_task runtime config:
+         *   TIACN  0x0C : TIA_GAIN=7kΩ (011), RLOAD=10Ω (00)
+         *   REFCN  0xB3 : REF_SOURCE=ext (1), INT_Z=50% (01),
+         *                  BIAS_SIGN=pos (1), BIAS=4% (0011)
+         *   MODECN 0x03 : 3-lead amperometric cell
+         */
+        tiacn = <0x0C>;
+        refcn = <0xB3>;
         modecn = <0x03>;
     };
 };

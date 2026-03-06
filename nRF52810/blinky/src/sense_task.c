@@ -186,7 +186,7 @@ void sense_task_run_multivolts(struct lmp91000_dev *lmp, struct ads1220_dev *ads
     /* 3-lead, Internal Zero 50%, Ref Source Internal (assuming), FET Short Disable */
     struct lmp91000_regs_config cfg;
     cfg.tiacn = gain | LMP91000_TIACN_RLOAD_10; /* default Rload 10 ohm */
-    cfg.refcn = LMP91000_REFCN_SOURCE_EXT | LMP91000_REFCN_INTZ_20; /* Base refcn */
+    cfg.refcn = LMP91000_REFCN_SOURCE_EXT | LMP91000_REFCN_INTZ_50; /* Base refcn */
     cfg.modecn = LMP91000_MODECN_FET_SHORT_DIS | LMP91000_MODECN_OP_MODE_AMPEROMETRIC;
     
     lmp91000_lib_apply_config(lmp, &cfg, true);
@@ -247,7 +247,7 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
 
     struct lmp91000_regs_config cfg;
     cfg.tiacn = gain | LMP91000_TIACN_RLOAD_10;
-    cfg.refcn = LMP91000_REFCN_SOURCE_EXT | LMP91000_REFCN_INTZ_20;
+    cfg.refcn = LMP91000_REFCN_SOURCE_EXT | LMP91000_REFCN_INTZ_50;
     cfg.modecn = LMP91000_MODECN_FET_SHORT_DIS | LMP91000_MODECN_OP_MODE_AMPEROMETRIC;
 
     lmp91000_lib_apply_config(lmp, &cfg, true);
@@ -257,8 +257,8 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
     snprintf(header, sizeof(header), "Bias(mV),Time(ms),AvgCur(uA),AvgVolts(mV),AdjCur(uA),AdjVolts(mV)\n");
     SEGGER_RTT_WriteString(0, header);
     
-    /* Internal Zero voltage in mV (VREF_EXT=2.5V, INTZ=20%) */
-    const float internal_zero_mv = 2500.0f * 0.20f;  /* 500 mV */
+    /* Internal Zero voltage in mV (VREF_EXT=2.5V, INTZ=50%) */
+    const float internal_zero_mv = 2500.0f * 0.50f;  /* 1250 mV */
     
     set_bias_helper(lmp, bias);
     
@@ -374,9 +374,15 @@ void sense_task_run_common(struct lmp91000_dev *lmp, struct ads1220_dev *ads,
             
             float avg_mv = (avg * (float)r_tia) / 1000.0f;
 
-            /* Calculate adjusted values (subtract Internal Zero offset) */
+#if APP_ENABLE_AUTO_ZERO
+            /* Auto-zero already subtracted the Internal Zero + sensor baseline
+             * from current_uA, so avg/avg_mv are pure signal values. */
+            float adj_ua = avg;
+            float adj_mv = avg_mv;
+#else
             float adj_mv = avg_mv - internal_zero_mv;
-            float adj_ua = (adj_mv * 1000.0f) / (float)r_tia;  /* mV to uV, then divide by R */
+            float adj_ua = (adj_mv * 1000.0f) / (float)r_tia;
+#endif
 
             char buf[128];
             snprintf(buf, sizeof(buf), "%d,%u,%.3f,%.3f,%.3f,%.3f\n", bias, k_uptime_get_32(), (double)avg, (double)avg_mv, (double)adj_ua, (double)adj_mv);

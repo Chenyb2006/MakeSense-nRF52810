@@ -2183,3 +2183,57 @@
 [2025-Dec-27 13:17:33] [debug] [ Client] - Child process terminated with result 0
 [2025-Dec-27 13:17:33] [trace] [ Client] - Executed 6 commands for 249 milliseconds
 [2025-Dec-27 13:17:33] [debug] [ Client] - terminate
+[2026-Feb-07 02:41:36] [debug] --------------------------------------------------------------------------------
+[2026-Feb-07 02:41:36] [debug] C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.exe --log 
+[2026-Feb-07 02:41:36] [debug] nrfjprog version 10.24.2 external
+[2026-Feb-07 02:41:36] [debug] --------------------------------------------------------------------------------
+[2026-Feb-07 02:41:36] [ info] Load library at C:\Program Files\Nordic Semiconductor\nrf-command-line-tools\bin\nrfjprog.dll.
+[2026-Feb-07 02:41:36] [ info] Library loaded, loading member functions.
+[2026-Feb-07 02:41:36] [ info] Member functions succesfully loaded.
+[2026-Feb-07 02:41:36] [debug] [ Client] - open
+[2026-Feb-07 02:41:36] [debug] [ Client] - start
+[2026-Feb-07 02:41:36] [ info] [ Client] - stdout: Jlinkarm nRF Worker ready. Handling sequence 7d83e98d-92af-4d6a-88e0-98e123488e3a.
+[2026-Feb-07 02:41:36] [trace] [ Client] - Command open executed for 37 milliseconds with result 0
+[2026-Feb-07 02:41:36] [debug] [ Client] - config
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - Logger sink registered in Segger backend logger
+[2026-Feb-07 02:41:36] [debug] [  JLink] - Logger sink registered in JLink logger
+[2026-Feb-07 02:41:36] [debug] [  nRFXX] - open
+[2026-Feb-07 02:41:36] [debug] [  nRFXX] - just_check_family
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - open_dll
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - No J-Link DLL path was provided. Attempting to auto detect.
+[2026-Feb-07 02:41:36] [ info] [SeggerBackend] - Load library at C:\Program Files\SEGGER\JLink_V876\JLink_x64.dll.
+[2026-Feb-07 02:41:36] [ info] [SeggerBackend] - Library loaded, loading member functions.
+[2026-Feb-07 02:41:36] [ info] [SeggerBackend] - Member functions succesfully loaded.
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - Set batch mode
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - dll_version
+[2026-Feb-07 02:41:36] [ info] [SeggerBackend] - Segger dll version 8.76.  loaded.
+[2026-Feb-07 02:41:36] [trace] [ Worker] - Command open executed for 4 milliseconds with result 0
+[2026-Feb-07 02:41:36] [trace] [ Client] - Command config executed for 15 milliseconds with result 0
+[2026-Feb-07 02:41:36] [debug] [ Client] - enum_emu_snr
+[2026-Feb-07 02:41:36] [debug] [  nRFXX] - config
+[2026-Feb-07 02:41:36] [trace] [ Client] - Command enum_emu_con_info executed for 15 milliseconds with result 0
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - enum_emu_snr
+[2026-Feb-07 02:41:36] [trace] [ Worker] - Command config executed for 2 milliseconds with result 0
+[2026-Feb-07 02:41:36] [debug] [  nRFXX] - enum_emu_con_info
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - is_connected_to_emu
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - enum_emu_con_info
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - is_connected_to_emu
+[2026-Feb-07 02:41:36] [trace] [ Worker] - Command enum_emu_con_info executed for 7 milliseconds with result 0
+[2026-Feb-07 02:41:36] [debug] [  nRFXX] - close
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - is_connected_to_emu
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - close
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - disconnect_from_emu
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - is_connected_to_emu
+[2026-Feb-07 02:41:36] [debug] [SeggerBackend] - Segger Backend closed.
+[2026-Feb-07 02:41:36] [debug] [  nRFXX] - nRF family DLL closed
+[2026-Feb-07 02:41:36] [trace] [ Client] - Command close executed for 31 milliseconds with result 0
+[2026-Feb-07 02:41:36] [debug] [ Client] - terminate
+[2026-Feb-07 02:41:36] [trace] [ Worker] - Command close executed for 14 milliseconds with result 0
+[2026-Feb-07 02:41:36] [trace] [ Client] - Command terminate executed for 0 milliseconds with result 0
+[2026-Feb-07 02:41:36] [trace] [ Worker] - Command terminate executed for 0 milliseconds with result 0
+[2026-Feb-07 02:41:36] [trace] [ Worker] - Executed 5 commands for 27 milliseconds
+[2026-Feb-07 02:41:36] [debug] [ Client] - Worker process exited with code: 0
+[2026-Feb-07 02:41:36] [debug] [ Client] - Worker process exited with code: 0
+[2026-Feb-07 02:41:36] [debug] [ Client] - Child process terminated with result 0
+[2026-Feb-07 02:41:36] [trace] [ Client] - Executed 5 commands for 98 milliseconds
+[2026-Feb-07 02:41:36] [debug] [ Client] - terminate

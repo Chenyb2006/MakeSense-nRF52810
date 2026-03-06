@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la:*)",
+      "WebSearch",
+      "WebFetch(domain:docs.nordicsemi.com)",
+      "Bash(powershell.exe:*)",
+      "Bash(JLinkRTTViewer.exe:*)",
+      "Bash(\"C:\\\\Program Files\\\\SEGGER\\\\JLink\\\\JLinkRTTLogger.exe\":*)",
+      "Bash(\"C:\\\\Program Files\\\\SEGGER\\\\JLink\\\\JLink.exe\":*)",
+      "Bash(\"C:\\\\Program Files\\\\SEGGER\\\\JLink_V810b\\\\JLinkRTTViewer.exe\" --help)",
+      "Bash(\"C:\\\\Program Files\\\\Nordic Semiconductor\\\\nrf-command-line-tools\\\\bin\\\\nrfjprog.exe\" --log:*)",
+      "Bash(\"C:\\\\Program Files\\\\SEGGER\\\\JLink_V810b\\\\JLink.exe\":*)",
+      "Bash(\"C:\\\\Program Files\\\\SEGGER\\\\JLink_V810b\\\\JLinkRTTClient.exe\":*)"
+    ]
+  }
+}
