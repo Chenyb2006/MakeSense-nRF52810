@@ -53,3 +53,4 @@ venv/
 **/build/
 /nRF52810/blinky/build/
 nRF52810/blinky/build/
+nRF52810/blinky/webapp/
