@@ -1,6 +1,6 @@
 r
 h
-loadfile build\zephyr\zephyr.hex
+loadfile build/zephyr/zephyr.hex
 r
 g
 q
